@@ -1,0 +1,136 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: 400;
+  color: #f0e6e6;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background-color: #000216;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  cursor: default;
+}
+
+body.background::before {
+  content: "";
+  position: fixed;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+  background-image: url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px);
+  z-index: -10;
+  transition: filter 0.8s ease;
+}
+
+body.noblur::before {
+  filter: blur(0px);
+}
+
+.header {
+  transition: opacity 0.4s ease;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.img-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 45%;
+}
+
+img.logo {
+  width: auto;
+  display: block;
+  height: 85%;
+}
+
+.moving,
+.smallmoving {
+  width: 100%;
+  height: 3px;
+  margin-top: 10px;
+  display: block;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 208, 245, 0.25) 30%,
+    #03acfa 50%,
+    #22b6b6 60%,
+    rgba(13, 197, 230, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 8px rgba(13, 197, 230, 0.18);
+  animation: move 2.2s ease-in-out infinite;
+}
+
+.moving {
+  min-width: 160px;
+}
+
+.smallcontainer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 7vw;
+  min-width: 85px;
+  margin: 0;
+}
+
+.smallogo {
+  width: 100%;
+  display: block;
+}
+
+@keyframes move {
+  0% {
+    background-position: 200% 0;
+  }
+  30% {
+    background-position: -50% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes accountPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cloudFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
