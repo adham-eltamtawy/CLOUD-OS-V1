@@ -453,6 +453,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  height: 40vh;
   overflow: hidden;
 }
 
@@ -1446,4 +1447,92 @@
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(46, 181, 242, 0.35);
   transform: scale(1.06);
+}
+
+.camera-app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.camera-app #video {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.camera-controls #captureBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 0;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.camera-controls #captureBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(1.06);
+}
+
+.camera-controls #captureBtn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.camera-controls #captureBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.camera-gallery {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.camera-gallery:empty {
+  display: none;
+}
+
+.camera-gallery img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform 0.15s ease,
+    border-color 0.2s ease;
+}
+
+.camera-gallery img:hover {
+  transform: scale(1.08);
+  border-color: #ffffff;
 }

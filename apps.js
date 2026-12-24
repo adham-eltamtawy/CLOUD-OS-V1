@@ -359,6 +359,60 @@ function buildtimer(body) {
   };
 }
 
+function buildcam(body) {
+  body.innerHTML =
+    '<div class="camera-app">' +
+    '<video id="video" autoplay playsinline></video>' +
+    '<canvas id="photocanvas" style="display: none;"></canvas>' +
+    '<p class="cammsg" style="color: #ff6b6b; text-align: center; padding: 20px; display: none;">Unable to connect with camera</p>' +
+    '<div class="camera-controls">' +
+    '<button type="button" id="captureBtn" disabled>Take Photo</button>' +
+    "</div>" +
+    '<div id="gallery" class="camera-gallery"></div>' +
+    "</div>";
+
+  let video = body.querySelector("#video");
+  let canvas = body.querySelector("#photocanvas");
+  let capturebtn = body.querySelector("#captureBtn");
+  let gallery = body.querySelector("#gallery");
+  let msg = body.querySelector(".cammsg");
+
+  let timer = setInterval(() => {
+    navigator.mediaDevices
+      .getUserMedia({ video: true, audio: false })
+      .then(function (stream) {
+        video.style.display = "block";
+        msg.style.display = "none";
+        video.srcObject = stream;
+        capturebtn.disabled = false;
+        body._camStream = stream;
+        clearInterval(timer);
+      })
+      .catch(function (err) {
+        video.style.display = "none";
+        msg.style.display = "block";
+        console.error(err);
+      });
+  }, 1000);
+
+  capturebtn.onclick = function () {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    let img = document.createElement("img");
+    img.src = canvas.toDataURL("image/png");
+    img.onclick = function () {
+      let link = document.createElement("a");
+      link.href = img.src;
+      link.download = "photo.png";
+      link.click();
+    };
+    gallery.prepend(img);
+  };
+}
+
 function openappwindow(id, user) {
   if (openwins[id]) {
     openwins[id].el.style.display = "flex";
@@ -399,11 +453,22 @@ function openappwindow(id, user) {
     "</div>" +
     '<div class="winbody"></div>';
 
-  let size = winsize[id] || { w: 440, h: 340 };
+  let winsize = {
+    notes: { w: "50vw", h: "70vh" },
+    calc: { w: "50vw", h: "70vh" },
+    clock: { w: "50vw", h: "70vh" },
+    todo: { w: "50vw", h: "70vh" },
+    paint: { w: "50vw", h: "70vh" },
+    timer: { w: "50vw", h: "70vh" },
+    camera: { w: "50vw", h: "70vh" },
+  };
+
+  let size = winsize[id] || { w: "50vw", h: "70vh" };
   let step = windowcount % 6;
   windowcount = windowcount + 1;
-  win.style.width = size.w + "px";
-  win.style.height = size.h + "px";
+  win.style.width = size.w;
+  win.style.height = size.h;
+
   win.style.left = 190 + step * 30 + "px";
   win.style.top = 110 + step * 30 + "px";
 
@@ -417,7 +482,7 @@ function openappwindow(id, user) {
   if (id == "todo") buildtodo(body, user);
   if (id == "paint") buildpaint(body);
   if (id == "timer") buildtimer(body);
-
+  if (id == "camera") buildcam(body);
   openwins[id] = { el: win };
 
   win.onmousedown = function () {

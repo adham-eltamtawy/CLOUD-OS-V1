@@ -254,4 +254,5 @@ let builtinapps = [
   { id: "timer", name: "Timer", img: "timer.png" },
   { id: "todo", name: "Tasks", img: "tasks.png" },
   { id: "clock", name: "Clock", img: "clock.png" },
+  { id: "camera", name: "Camera", img: "camera.png" },
 ];
