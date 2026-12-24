@@ -14,18 +14,15 @@
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   align-items: center;
   justify-content: center;
   gap: 14px;
   width: fit-content;
   max-width: 92vw;
-  height: 84px;
+  height: 64px;
   padding: 0 24px;
-  background: linear-gradient(
-    145deg,
-    rgba(24, 48, 115, 0.9),
-    rgba(10, 18, 48, 0.94)
-  );
   border: 1px solid rgba(175, 222, 248, 0.28);
   border-radius: 30px;
   box-shadow:
@@ -35,6 +32,13 @@
   transition:
     bottom 0.5s ease,
     opacity 0.4s ease;
+}
+
+.iconbg .icons {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 20px;
 }
 
 .taskbar .thepng {
@@ -52,8 +56,8 @@
 
 .iconbg {
   position: relative;
-  height: 58px;
-  width: 58px;
+  height: 49px;
+  width: 49px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,8 +76,9 @@
 }
 
 .iconbg .icons {
-  width: 38px;
-  height: 38px;
+  filter: blur(0px);
+  width: 40px;
+  height: 40px;
   object-fit: cover;
   border-radius: 11px;
 }
@@ -278,6 +283,7 @@
 
 .desktopicons {
   position: fixed;
+  font-size: 18px;
   top: 105px;
   left: 22px;
   bottom: 120px;
@@ -293,11 +299,11 @@
 
 .deskicon {
   pointer-events: auto;
-  width: 102px;
+  max-width: 9vw;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 20px;
   padding: 10px 6px;
   background: transparent;
   border: 1px solid transparent;
@@ -314,15 +320,13 @@
 }
 
 .deskicon:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(178, 224, 248, 0.45);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 .deskimg {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: 54px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -342,14 +346,9 @@
   box-shadow: 0 12px 24px rgba(48, 182, 242, 0.32);
 }
 
-.deskimg svg {
-  width: 32px;
-  height: 32px;
-}
-
 .deskimg img {
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   object-fit: cover;
   border-radius: 10px;
 }

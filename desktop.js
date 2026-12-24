@@ -356,52 +356,40 @@ function opendesktop() {
       updateclock();
       let clockinterval = setInterval(updateclock, 1000);
 
-      async function renderdeviceinfo() {
+      function renderdeviceinfo() {
         let sysel = document.getElementById("sysinfo");
         if (!sysel) return;
+        let cores = navigator.hardwareConcurrency || "N/A";
+        let ram = navigator.deviceMemory || "N/A";
+        let screenres = window.screen.width + "x" + window.screen.height;
+        setInterval(async function () {
+          let status = navigator.onLine ? "Online" : "Offline";
+          let battery = "";
 
-        let cores = "N/A";
-        if (navigator.hardwareConcurrency) {
-          cores = navigator.hardwareConcurrency + " Cores";
-        }
-        let ram = "N/A";
-        if (navigator.deviceMemory) {
-          ram = "~" + navigator.deviceMemory + " GB";
-        }
-        let screenres = window.screen.width + "×" + window.screen.height;
-        let status = "Offline";
-        if (navigator.onLine) {
-          status = "Online";
-        }
-        let battery = "";
-
-        if (navigator.getBattery) {
-          try {
+          if (navigator.getBattery) {
             let bat = await navigator.getBattery();
-            let bolt = "";
-            if (bat.charging) bolt = "⚡";
+            let bolt = bat.charging ? "⚡" : "";
             battery =
               "<div><span>Battery:</span> <b>" +
               Math.round(bat.level * 100) +
               "% " +
               bolt +
               "</b></div>";
-          } catch (e) {}
-        }
-
-        sysel.innerHTML =
-          "<div><span>CPU / RAM:</span> <b>" +
-          cores +
-          " • " +
-          ram +
-          "</b></div>" +
-          "<div><span>Display:</span> <b>" +
-          screenres +
-          "</b></div>" +
-          "<div><span>Network:</span> <b>" +
-          status +
-          "</b></div>" +
-          battery;
+          }
+          sysel.innerHTML =
+            "<div><span>CPU / RAM:</span> <b>" +
+            cores +
+            " Cores • " +
+            ram +
+            " GB</b></div>" +
+            "<div><span>Display:</span> <b>" +
+            screenres +
+            "</b></div>" +
+            "<div><span>Network:</span> <b>" +
+            status +
+            "</b></div>" +
+            battery;
+        }, 1000);
       }
       renderdeviceinfo();
 
@@ -858,16 +846,14 @@ function opendesktop() {
         }, 400);
       };
     }
-
-    let bar = document.querySelector(".taskbar");
-    let edgebtn = document.querySelector(".cloudedge");
     setTimeout(function () {
       document.body.classList.add("noblur");
+      const bar = document.querySelector(".taskbar");
       if (bar) {
         bar.style.bottom = "20px";
         bar.style.opacity = 1;
       }
-
+      const edgebtn = document.querySelector(".cloudedge");
       if (edgebtn) edgebtn.style.opacity = 1;
       let deskel = document.getElementById("desktopicons");
       if (deskel) deskel.classList.add("show");
