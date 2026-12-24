@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/cloud-os-logo.png"
+      class="top-logo"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/accounts.css" />
+    <link rel="stylesheet" href="css/desktop.css" />
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <title>Cloud OS</title>
+  </head>
+
+  <body>
+    <div class="header" style="display: flex">
+      <div class="img-container">
+        <img src="assets/cloud-os-logo.png" alt="Cloud OS Logo" class="logo" />
+        <div class="moving"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="add">
+        <div>+</div>
+      </div>
+    </div>
+
+    <div class="sign">
+      <img class="png" src="assets/cloud-os-logo.png" alt="Cloud OS" />
+
+      <div class="name">
+        <p>Username</p>
+        <input
+          class="input"
+          type="text"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="password">
+        <p>Password</p>
+        <input
+          id="passwordInput"
+          class="input"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <button type="button" id="loginbtn" class="loginbtn">Sign In</button>
+
+      <div class="divider">
+        <div class="br"></div>
+        <p class="or">OR</p>
+        <div class="br"></div>
+      </div>
+
+      <div class="google">
+        <button type="button" id="googlebutton">
+          <img src="assets/google.png" alt="Google" />
+          <p class="continue">Continue With Google</p>
+        </button>
+      </div>
+      <div class="user-profile"></div>
+    </div>
+
+    <div class="back">← Back</div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/apps.js"></script>
+    <script src="js/desktop.js"></script>
+    <script src="js/account.js"></script>
+  </body>
+</html>
+
+<!--
+
+function signinwithgoogle() {
+  if (!window.google?.accounts?.oauth2) {
+    alert("Google is still loading. Try again.");
+    return;
+  }
+
+  if (!googleLogin) {
+    googleLogin = google.accounts.oauth2.initTokenClient({
+      client_id:
+        "643163978114-u88lhj4itn23djdsq64m8a3ed5b469q3.apps.googleusercontent.com",
+      scope: "openid email profile",
+
+      callback: async (response) => {
+        if (response.error) {
+          console.log(response.error);
+          alert("Google login failed.");
+          return;
+        }
+
+        try {
+          const result = await fetch(
+            "https://www.googleapis.com/oauth2/v3/userinfo",
+            {
+              headers: {
+                Authorization: `Bearer ${response.access_token}`,
+              },
+            },
+          );
+
+
+
+          -->
