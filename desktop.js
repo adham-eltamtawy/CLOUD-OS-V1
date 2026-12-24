@@ -211,11 +211,17 @@ function opendesktop() {
       document.body.insertAdjacentHTML(
         "beforeend",
         `<div class="desktopicons" id="desktopicons"></div>
-        <div class="topbar-right">
+        <div class="righttaskbar">
+          <button type="button" class="brightness-btn" id="brightbtn">☀️</button>
           <div class="os-clock" id="osclock">--:--</div>
           <div class="accountview">
             <img src="${replace(userpic)}" onerror="this.src='default-user-img.png';" />
           </div>
+        </div>
+        <div class="brightness-popup" id="brightpopup">
+          <span>☀️</span>
+          <input type="range" id="brightslider" min="30" max="120" value="100" />
+          <span class="brightness-val" id="brightval">100%</span>
         </div>
         <div class="accountmenu" id="accountmenu">
           <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='default-user-img.png';" />
@@ -247,7 +253,7 @@ function opendesktop() {
             <div class="searchrow">
               <div class="searchwrap">
                 <input type="search" placeholder="Search CloudEdge" />
-                <div class="suggestions" style="display:none;"></div>
+                <div class="suggestions"></div>
               </div>
               <div class="custom-select" id="langSelect">
                 <button type="button" class="select-trigger">
@@ -309,7 +315,11 @@ function opendesktop() {
       let png = document.querySelector(".thepng");
       let bar = document.querySelector(".taskbar");
       let edgebtn = document.querySelector(".cloudedge");
-      let topbarright = document.querySelector(".topbar-right");
+      let rightbar = document.querySelector(".righttaskbar");
+      let brightbtn = document.getElementById("brightbtn");
+      let brightpopup = document.getElementById("brightpopup");
+      let brightslider = document.getElementById("brightslider");
+      let brightval = document.getElementById("brightval");
       let pic = document.querySelector(".accountview");
       let menu = document.getElementById("accountmenu");
       let switchbtn = document.getElementById("switchaccbtn");
@@ -328,6 +338,25 @@ function opendesktop() {
       let clockel = document.getElementById("osclock");
       let locktimeel = document.getElementById("locktime");
       let lockdateel = document.getElementById("lockdate");
+
+      let savedbright = localStorage.getItem("cloudbrightness") || "100";
+      brightslider.value = savedbright;
+      brightval.textContent = savedbright + "%";
+      document.documentElement.style.filter =
+        "brightness(" + savedbright + "%)";
+
+      brightbtn.onclick = function (e) {
+        e.stopPropagation();
+        menu.classList.remove("active");
+        brightpopup.classList.toggle("active");
+      };
+
+      brightslider.oninput = function () {
+        let val = this.value;
+        brightval.textContent = val + "%";
+        document.documentElement.style.filter = "brightness(" + val + "%)";
+        localStorage.setItem("cloudbrightness", val);
+      };
 
       function updateclock() {
         let now = new Date();
@@ -355,6 +384,7 @@ function opendesktop() {
       }
       updateclock();
       let clockinterval = setInterval(updateclock, 1000);
+      let deviceinterval = null;
 
       function renderdeviceinfo() {
         let sysel = document.getElementById("sysinfo");
@@ -362,7 +392,7 @@ function opendesktop() {
         let cores = navigator.hardwareConcurrency || "N/A";
         let ram = navigator.deviceMemory || "N/A";
         let screenres = window.screen.width + "x" + window.screen.height;
-        setInterval(async function () {
+        deviceinterval = setInterval(async function () {
           let status = navigator.onLine ? "Online" : "Offline";
           let battery = "";
 
@@ -446,9 +476,11 @@ function opendesktop() {
 
       function cleanupdesktop() {
         clearInterval(clockinterval);
+        if (deviceinterval) clearInterval(deviceinterval);
         bar.remove();
         edgebtn.remove();
-        topbarright.remove();
+        rightbar.remove();
+        brightpopup.remove();
         menu.remove();
         web.remove();
         desk.remove();
@@ -470,6 +502,7 @@ function opendesktop() {
         powermenu.classList.remove("active");
         web.classList.remove("active");
         menu.classList.remove("active");
+        brightpopup.classList.remove("active");
         blackscreen.classList.add("active");
       };
 
@@ -486,6 +519,7 @@ function opendesktop() {
         powermenu.classList.remove("active");
         web.classList.remove("active");
         menu.classList.remove("active");
+        brightpopup.classList.remove("active");
         blackscreen.classList.add("active");
         setTimeout(function () {
           cleanupdesktop();
@@ -784,12 +818,16 @@ function opendesktop() {
 
       pic.onclick = function (e) {
         e.stopPropagation();
+        brightpopup.classList.remove("active");
         menu.classList.toggle("active");
       };
 
       document.onclick = function (e) {
         if (!menu.contains(e.target) && !pic.contains(e.target)) {
           menu.classList.remove("active");
+        }
+        if (!brightpopup.contains(e.target) && !brightbtn.contains(e.target)) {
+          brightpopup.classList.remove("active");
         }
         if (!powermenu.contains(e.target) && !png.contains(e.target)) {
           powermenu.classList.remove("active");
@@ -808,12 +846,13 @@ function opendesktop() {
 
       switchbtn.onclick = function () {
         menu.classList.remove("active");
+        brightpopup.classList.remove("active");
         web.classList.remove("active");
         document.body.classList.remove("noblur");
         bar.style.bottom = "-100px";
         bar.style.opacity = 0;
         edgebtn.style.opacity = 0;
-        topbarright.style.opacity = 0;
+        rightbar.style.opacity = 0;
         desk.style.opacity = 0;
         closeallappwindows();
         setTimeout(function () {
