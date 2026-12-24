@@ -200,8 +200,48 @@ function renderaccount() {
 
   let hintspan = document.createElement("span");
   hintspan.className = "addhint";
-  hintspan.textContent = "add new account";
+  hintspan.textContent = "new account";
   content.appendChild(hintspan);
+}
+
+function showgooglealert() {
+  let oldalert = document.querySelector(".googlealert");
+  if (oldalert) oldalert.remove();
+
+  let googlealert = document.createElement("div");
+  googlealert.className = "googlealert";
+  googlealert.innerHTML =
+    '<div class="error">' +
+    '<img src="google.png" style="width:50px;height:50px;">' +
+    '<p class="err404" style="font-size:25px;">Unable to connect with server 404</p>' +
+    '<p style="opacity:0.6;font-size:18px;color:gray">WE ARE SORRY MAY BE THAT IS OUR MISTAKE TRY TO RECONNECT</p>' +
+    '<button type="button" class="OK">OK</button>' +
+    "</div>";
+
+  document.body.appendChild(googlealert);
+
+  setTimeout(function () {
+    if (sign) sign.style.opacity = "0.7";
+    googlealert.style.opacity = "0.5";
+    setTimeout(function () {
+      if (sign) sign.style.opacity = "0.5";
+      googlealert.style.opacity = "1";
+    }, 50);
+  }, 40);
+
+  let okbtn = googlealert.querySelector(".OK");
+  okbtn.onclick = function () {
+    setTimeout(function () {
+      if (sign) sign.style.opacity = "0.7";
+      googlealert.style.opacity = "0.5";
+      setTimeout(function () {
+        if (sign) sign.style.opacity = "1";
+        googlealert.style.opacity = "0";
+        googlealert.style.display = "none";
+        googlealert.remove();
+      }, 50);
+    }, 40);
+  };
 }
 
 function signinwithgoogle() {
@@ -210,7 +250,7 @@ function signinwithgoogle() {
     !window.google.accounts ||
     !window.google.accounts.oauth2
   ) {
-    alert("Google is still loading. Try again.");
+    showgooglealert();
     return;
   }
 
@@ -223,7 +263,7 @@ function signinwithgoogle() {
       callback: function (response) {
         if (response.error) {
           console.log(response.error);
-          alert("Google login failed.");
+          showgooglealert();
           return;
         }
 
@@ -234,7 +274,7 @@ function signinwithgoogle() {
         })
           .then(function (result) {
             if (!result.ok) {
-              alert("login error");
+              showgooglealert();
               return null;
             }
             return result.json();
@@ -255,7 +295,7 @@ function signinwithgoogle() {
           })
           .catch(function (err) {
             console.log(err);
-            alert("something went wrong");
+            showgooglealert();
           });
       },
     });
@@ -263,7 +303,9 @@ function signinwithgoogle() {
   googlelogin.requestAccessToken();
 }
 
-googlebutton.onclick = signinwithgoogle;
+if (googlebutton) {
+  googlebutton.onclick = signinwithgoogle;
+}
 
 function signinbyname() {
   let username = "";
@@ -287,6 +329,7 @@ function signinbyname() {
   localStorage.setItem("guestaccount", "true");
   Towelcome();
 }
+
 if (loginbtn) {
   loginbtn.onclick = signinbyname;
 }
