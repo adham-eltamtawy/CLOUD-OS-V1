@@ -532,6 +532,10 @@ function opendesktop() {
         let app = defaultapps[i];
         let iconbg = document.createElement("div");
         iconbg.className = "iconbg";
+        if (app.id) {
+          iconbg.setAttribute("data-app", app.id);
+          if (openwins[app.id]) iconbg.classList.add("running");
+        }
         iconbg.innerHTML =
           '<img src="' +
           replace(app.icon) +

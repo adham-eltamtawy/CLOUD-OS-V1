@@ -1440,3 +1440,8 @@
 .camera-gallery img:hover {
   transform: scale(1.08);
 }
+
+.running {
+  margin-bottom: 10px;
+  border: 1px solid rgba(17, 228, 239, 0.95);
+}

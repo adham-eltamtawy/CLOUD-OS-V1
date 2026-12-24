@@ -412,8 +412,19 @@ function buildcam(body) {
     gallery.prepend(img);
   };
 }
+function addpoint(id, isopen) {
+  let icon = document.querySelector('.iconbg[data-app="' + id + '"]');
+  if (icon) {
+    if (isopen == true) {
+      icon.classList.add("running");
+    } else {
+      icon.classList.remove("running");
+    }
+  }
+}
 
 function openappwindow(id, user) {
+  addpoint(id, true);
   if (openwins[id]) {
     openwins[id].el.style.display = "flex";
     bringtofront(openwins[id].el);
