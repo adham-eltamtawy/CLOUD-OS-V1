@@ -241,11 +241,11 @@ function savetasks(user, tasks) {
 }
 
 let builtinapps = [
-  { id: "notes", name: "Notes", img: "assets/notes.png" },
-  { id: "calc", name: "Calculator", img: "assets/calculator.png" },
-  { id: "paint", name: "Paint", img: "assets/painter.png" },
-  { id: "timer", name: "Timer", img: "assets/timer.png" },
-  { id: "todo", name: "Tasks", img: "assets/tasks.png" },
-  { id: "clock", name: "Clock", img: "assets/clock.png" },
-  { id: "camera", name: "Camera", img: "assets/camera.png" },
+  { id: "notes", name: "Notes", img: "../assets/notes.png" },
+  { id: "calc", name: "Calculator", img: "../assets/calculator.png" },
+  { id: "paint", name: "Paint", img: "../assets/painter.png" },
+  { id: "timer", name: "Timer", img: "../assets/timer.png" },
+  { id: "todo", name: "Tasks", img: "../assets/tasks.png" },
+  { id: "clock", name: "Clock", img: "../assets/clock.png" },
+  { id: "camera", name: "Camera", img: "../assets/camera.png" },
 ];
