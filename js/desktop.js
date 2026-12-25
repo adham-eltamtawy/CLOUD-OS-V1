@@ -189,7 +189,7 @@ function opendesktop() {
       if (user.type == "google") {
         badge = "● google";
       }
-      let userpic = user.picture || "../assets/default-user-img.png";
+      let userpic = user.picture || "assets/default-user-img.png";
 
       document.body.insertAdjacentHTML(
         "beforeend",
@@ -203,7 +203,7 @@ function opendesktop() {
       >
       <img class="settings" src="assets/settings.png" alt="">
       </button>
-      <div style="display:none" class="fastsettings-panel" id="fastsettingspanel">
+      <div style="display:none ; width:fit-content;" class="fastsettings-panel" id="fastsettingspanel">
         <div class="fastsettings-grid">
           <button type="button" class="fs-tile wifi active" id="wifibtn">
             <span><img src="assets/wifi.png" alt="" ></span>
@@ -229,7 +229,11 @@ function opendesktop() {
           />
           <span class="brightness-val" id="brightval">100%</span>
           <div class="wifi-nearby-list" id="wifinearby"></div>
+          <button type="button" class="moresettings" id="opensettingsbtn">
+          <span>More</span>
+          </button>
         </div>
+
       </div>
           <div class="os-clock" id="osclock">--:--</div>
           <div class="accountview">
@@ -238,7 +242,7 @@ function opendesktop() {
         </div>
 
         <div class="accountmenu" id="accountmenu">
-          <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='../assets/default-user-img.png';" />
+          <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='assets/default-user-img.png';" />
           <div class="menuinfo">
             <h3>${replace(user.name)}</h3>
             <p>${replace(user.email || "guest account")}</p>
@@ -315,7 +319,7 @@ function opendesktop() {
             <div class="time" id="locktime"></div>
           </div>
           <div class="lockbottom">
-            <img src="${replace(userpic)}" class="lockavatar" onerror="this.src='../assets/default-user-img.png';" />
+            <img src="${replace(userpic)}" class="lockavatar" onerror="this.src='assets/default-user-img.png';" />
             <div class="lockuser">${replace(user.name)}</div>
             <button class="wakebtn" id="wakebtn">⏻ Turn On</button>
           </div>
@@ -574,7 +578,6 @@ function opendesktop() {
                   html +=
                     '<div class="nearby-item"><span> ' +
                     replace(net.name) +
-                    "</span><b>" +
                     replace(net.signal) +
                     "</b></div>";
                 }
