@@ -86,35 +86,35 @@
 
 <!--
 
-function signinwithgoogle() {
-  if (!window.google?.accounts?.oauth2) {
-    alert("Google is still loading. Try again.");
-    return;
-  }
+              function signinwithgoogle() {
+                if (!window.google?.accounts?.oauth2) {
+                  alert("Google is still loading. Try again.");
+                  return;
+                }
 
-  if (!googleLogin) {
-    googleLogin = google.accounts.oauth2.initTokenClient({
-      client_id:
-        "643163978114-u88lhj4itn23djdsq64m8a3ed5b469q3.apps.googleusercontent.com",
-      scope: "openid email profile",
+                if (!googleLogin) {
+                  googleLogin = google.accounts.oauth2.initTokenClient({
+                    client_id:
+                      "643163978114-u88lhj4itn23djdsq64m8a3ed5b469q3.apps.googleusercontent.com",
+                    scope: "openid email profile",
 
-      callback: async (response) => {
-        if (response.error) {
-          console.log(response.error);
-          alert("Google login failed.");
-          return;
-        }
+                    callback: async (response) => {
+                      if (response.error) {
+                        console.log(response.error);
+                        alert("Google login failed.");
+                        return;
+                      }
 
-        try {
-          const result = await fetch(
-            "https://www.googleapis.com/oauth2/v3/userinfo",
-            {
-              headers: {
-                Authorization: `Bearer ${response.access_token}`,
-              },
-            },
-          );
+                      try {
+                        const result = await fetch(
+                          "https://www.googleapis.com/oauth2/v3/userinfo",
+                          {
+                            headers: {
+                              Authorization: `Bearer ${response.access_token}`,
+                            },
+                          },
+                        );
 
 
 
-          -->
+                        -->

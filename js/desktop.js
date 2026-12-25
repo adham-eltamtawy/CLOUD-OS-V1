@@ -1,6 +1,11 @@
 function replace(str) {
   if (!str) return "";
-  return String(str).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function openapp(app) {
@@ -10,9 +15,9 @@ function openapp(app) {
 }
 
 function showelcomescreen() {
-  content.style.display = "none";
-  sign.style.display = "none";
-  back.style.display = "none";
+  if (content) content.style.display = "none";
+  if (sign) sign.style.display = "none";
+  if (back) back.style.display = "none";
   document.body.style.backgroundColor = "black";
   document.body.insertAdjacentHTML(
     "beforeend",
@@ -57,14 +62,16 @@ async function searchcloudedge(query, webresults, lang) {
 
   let q = encodeURIComponent(text);
   let ddgurl =
-    "https://duckduckgo.com" + q + "&format=json&no_html=1&skip_disambig=1";
+    "https://api.duckduckgo.com/?q=" +
+    q +
+    "&format=json&no_html=1&skip_disambig=1";
+  let googleurl = "https://www.google.com/search?q=" + q;
   let wikiurl =
     "https://" +
     lang +
     ".wikipedia.org/w/api.php?action=query&origin=*&format=json&generator=search&gsrlimit=6&gsrsearch=" +
     q +
     "&prop=extracts|pageimages&exintro=1&explaintext=1&exchars=220&piprop=thumbnail&pithumbsize=200";
-  let googleurl = "https://google.com" + q;
 
   let items = [];
 
@@ -172,7 +179,7 @@ async function searchcloudedge(query, webresults, lang) {
 
 function opendesktop() {
   setTimeout(function () {
-    content.style.display = "none";
+    if (content) content.style.display = "none";
     if (profile) profile.style.display = "none";
     document.body.classList.add("background");
     let user = getactiveaccount();
@@ -182,7 +189,7 @@ function opendesktop() {
       if (user.type == "google") {
         badge = "● google";
       }
-      let userpic = user.picture || "assets/default-user-img.png";
+      let userpic = user.picture || "../assets/default-user-img.png";
 
       document.body.insertAdjacentHTML(
         "beforeend",
@@ -206,7 +213,6 @@ function opendesktop() {
           </button>
           <button type="button" class="fs-tile energysaver" id="saverbtn">
           <img src="assets/battery-saver.png" alt="" >
-
           </button>
           <button type="button" class="fs-tile mode" id="modebtn">
             <img src="assets/dark-light-mode.png" alt="" >
@@ -222,6 +228,7 @@ function opendesktop() {
             value="100"
           />
           <span class="brightness-val" id="brightval">100%</span>
+          <div class="wifi-nearby-list" id="wifinearby"></div>
         </div>
       </div>
           <div class="os-clock" id="osclock">--:--</div>
@@ -231,7 +238,7 @@ function opendesktop() {
         </div>
 
         <div class="accountmenu" id="accountmenu">
-          <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='assets/default-user-img.png';" />
+          <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='../assets/default-user-img.png';" />
           <div class="menuinfo">
             <h3>${replace(user.name)}</h3>
             <p>${replace(user.email || "guest account")}</p>
@@ -308,7 +315,7 @@ function opendesktop() {
             <div class="time" id="locktime"></div>
           </div>
           <div class="lockbottom">
-            <img src="${replace(userpic)}" class="lockavatar" onerror="this.src='assets/default-user-img.png';" />
+            <img src="${replace(userpic)}" class="lockavatar" onerror="this.src='../assets/default-user-img.png';" />
             <div class="lockuser">${replace(user.name)}</div>
             <button class="wakebtn" id="wakebtn">⏻ Turn On</button>
           </div>
@@ -316,7 +323,6 @@ function opendesktop() {
 
         <div class="taskbar" style="bottom: -100px; opacity: 0">
           <img class="thepng" src="assets/cloud-os-logo.png" alt="Cloud OS" />
-
         </div>`,
       );
 
@@ -348,43 +354,68 @@ function opendesktop() {
       let lockdateel = document.getElementById("lockdate");
 
       let savedbright = localStorage.getItem("cloudbrightness") || "100";
-      brightslider.value = savedbright;
-      brightval.textContent = savedbright + "%";
+      if (brightslider && brightval) {
+        brightslider.value = savedbright;
+        brightval.textContent = savedbright + "%";
+      }
       document.documentElement.style.filter =
         "brightness(" + savedbright + "%)";
-      fastbtn.onclick = function (e) {
-        e.stopPropagation();
-        menu.classList.remove("active");
-        if (
-          fastpanel.style.display === "none" ||
-          !fastpanel.classList.contains("active")
-        ) {
-          fastpanel.style.display = "flex";
-          setTimeout(function () {
-            fastpanel.classList.add("active");
-          }, 10);
-        } else {
-          fastpanel.classList.remove("active");
-          setTimeout(function () {
-            fastpanel.style.display = "none";
-          }, 250);
-        }
-      };
 
-      let fstiles = fastpanel.querySelectorAll(".fs-tile");
-      for (let i = 0; i < fstiles.length; i++) {
-        fstiles[i].onclick = function (e) {
+      if (fastbtn && fastpanel) {
+        fastbtn.onclick = function (e) {
           e.stopPropagation();
-          this.classList.toggle("active");
+          if (menu) menu.classList.remove("active");
+          if (
+            fastpanel.style.display === "none" ||
+            !fastpanel.classList.contains("active")
+          ) {
+            fastpanel.style.display = "flex";
+            setTimeout(function () {
+              fastpanel.classList.add("active");
+            }, 10);
+          } else {
+            fastpanel.classList.remove("active");
+            setTimeout(function () {
+              fastpanel.style.display = "none";
+            }, 250);
+          }
         };
       }
 
-      brightslider.oninput = function () {
-        let val = this.value;
-        brightval.textContent = val + "%";
-        document.documentElement.style.filter = "brightness(" + val + "%)";
-        localStorage.setItem("cloudbrightness", val);
-      };
+      let saverTimer = null;
+      let fstiles = fastpanel ? fastpanel.querySelectorAll(".fs-tile") : [];
+      for (let i = 0; i < fstiles.length; i++) {
+        fstiles[i].onclick = function (e) {
+          e.stopPropagation();
+          if (this.id === "wifibtn") return;
+          this.classList.toggle("active");
+
+          if (this.id === "saverbtn") {
+            if (saverTimer) {
+              clearInterval(saverTimer);
+              saverTimer = null;
+            }
+            let targetBright = this.classList.contains("active") ? "50" : "100";
+            savedbright = targetBright;
+            if (brightslider) brightslider.value = targetBright;
+            if (brightval) brightval.textContent = targetBright + "%";
+            document.documentElement.style.transition = "filter 0.4s ease";
+            document.documentElement.style.filter =
+              "brightness(" + targetBright + "%)";
+            localStorage.setItem("cloudbrightness", targetBright);
+          }
+        };
+      }
+
+      if (brightslider) {
+        brightslider.oninput = function () {
+          document.documentElement.style.transition = "none";
+          let val = this.value;
+          if (brightval) brightval.textContent = val + "%";
+          document.documentElement.style.filter = "brightness(" + val + "%)";
+          localStorage.setItem("cloudbrightness", val);
+        };
+      }
 
       function updateclock() {
         let now = new Date();
@@ -425,14 +456,16 @@ function opendesktop() {
           let battery = "";
 
           if (navigator.getBattery) {
-            let bat = await navigator.getBattery();
-            let bolt = bat.charging ? "⚡" : "";
-            battery =
-              "<div><span>Battery:</span> <b>" +
-              Math.round(bat.level * 100) +
-              "% " +
-              bolt +
-              "</b></div>";
+            try {
+              let bat = await navigator.getBattery();
+              let bolt = bat.charging ? "⚡" : "";
+              battery =
+                "<div><span>Battery:</span> <b>" +
+                Math.round(bat.level * 100) +
+                "% " +
+                bolt +
+                "</b></div>";
+            } catch (e) {}
           }
           sysel.innerHTML =
             "<div><span>CPU / RAM:</span> <b>" +
@@ -499,61 +532,156 @@ function opendesktop() {
             openappwindow(item.id, user);
           }
         };
-        desk.appendChild(el);
+        if (desk) desk.appendChild(el);
       }
+
+      let hwInterval = null;
+
+      async function updateHardwareInfo() {
+        try {
+          let res = await fetch("http://localhost:8085/");
+          let data = await res.json();
+
+          let wifibtn = document.getElementById("wifibtn");
+          let nearbylist = document.getElementById("wifinearby");
+
+          if (wifibtn && data.wifi) {
+            if (data.wifi.enabled) {
+              wifibtn.classList.add("active");
+              let label =
+                data.wifi.ssid !== "Disconnected"
+                  ? data.wifi.ssid + " (" + data.wifi.signal + ")"
+                  : "Wi-Fi On (Not Connected)";
+              wifibtn.innerHTML =
+                `<img src="assets/wifi.png" alt=""><small>` +
+                replace(label) +
+                "</small>";
+            } else {
+              wifibtn.classList.remove("active");
+              wifibtn.innerHTML =
+                '<img src="assets/wifi.png" alt=""><small>Wi-Fi Off</small>';
+            }
+
+            if (nearbylist) {
+              if (
+                data.wifi.enabled &&
+                data.wifi.nearby &&
+                data.wifi.nearby.length > 0
+              ) {
+                let html = '<div class="nearby-title">Available Networks</div>';
+                for (let i = 0; i < data.wifi.nearby.length; i++) {
+                  let net = data.wifi.nearby[i];
+                  html +=
+                    '<div class="nearby-item"><span> ' +
+                    replace(net.name) +
+                    "</span><b>" +
+                    replace(net.signal) +
+                    "</b></div>";
+                }
+                nearbylist.innerHTML = html;
+                nearbylist.style.display = "flex";
+              } else {
+                nearbylist.style.display = "none";
+              }
+            }
+          }
+
+          let btbtn = document.getElementById("btbtn");
+          if (btbtn && data.bluetooth) {
+            let btText =
+              data.bluetooth.length > 0 ? data.bluetooth[0] : "Bluetooth On";
+            btbtn.innerHTML =
+              '<img src="assets/bluetooth.png" alt=""><small>' +
+              replace(btText) +
+              "</small>";
+          }
+        } catch (e) {}
+      }
+
+      let wifibtn = document.getElementById("wifibtn");
+      if (wifibtn) {
+        wifibtn.onclick = async function (e) {
+          e.stopPropagation();
+          let turnOn = !this.classList.contains("active");
+          try {
+            let res = await fetch(
+              `http://localhost:8085/wifi/${turnOn ? "on" : "off"}`,
+            );
+            if (!res.ok) throw new Error("Bridge error");
+            setTimeout(updateHardwareInfo, 1000);
+          } catch (error) {
+            console.error("WiFi Error:", error);
+          }
+        };
+      }
+
+      updateHardwareInfo();
+      hwInterval = setInterval(updateHardwareInfo, 3000);
 
       function cleanupdesktop() {
         clearInterval(clockinterval);
         if (deviceinterval) clearInterval(deviceinterval);
-        bar.remove();
-        edgebtn.remove();
-        rightbar.remove();
-        fastpanel.remove();
-        menu.remove();
-        web.remove();
-        desk.remove();
+        if (hwInterval) clearInterval(hwInterval);
+        if (saverTimer) clearInterval(saverTimer);
+        if (bar) bar.remove();
+        if (edgebtn) edgebtn.remove();
+        if (rightbar) rightbar.remove();
+        if (fastpanel) fastpanel.remove();
+        if (menu) menu.remove();
+        if (web) web.remove();
+        if (desk) desk.remove();
         closeallappwindows();
-        powermenu.remove();
-        blackscreen.remove();
+        if (powermenu) powermenu.remove();
+        if (blackscreen) blackscreen.remove();
       }
 
-      png.onclick = function (e) {
-        e.stopPropagation();
-        powermenu.classList.toggle("active");
-      };
+      if (png && powermenu) {
+        png.onclick = function (e) {
+          e.stopPropagation();
+          powermenu.classList.toggle("active");
+        };
+      }
 
-      cancelpowerbtn.onclick = function () {
-        powermenu.classList.remove("active");
-      };
+      if (cancelpowerbtn && powermenu) {
+        cancelpowerbtn.onclick = function () {
+          powermenu.classList.remove("active");
+        };
+      }
 
-      poweroffbtn.onclick = function () {
-        powermenu.classList.remove("active");
-        web.classList.remove("active");
-        menu.classList.remove("active");
-        fastpanel.classList.remove("active");
-        fastpanel.style.display = "none";
-        blackscreen.classList.add("active");
-      };
+      if (poweroffbtn) {
+        poweroffbtn.onclick = function () {
+          powermenu.classList.remove("active");
+          web.classList.remove("active");
+          menu.classList.remove("active");
+          fastpanel.classList.remove("active");
+          fastpanel.style.display = "none";
+          blackscreen.classList.add("active");
+        };
+      }
 
-      wakebtn.onclick = function () {
-        setTimeout(function () {
-          blackscreen.classList.remove("active");
-        }, 400);
-      };
+      if (wakebtn) {
+        wakebtn.onclick = function () {
+          setTimeout(function () {
+            blackscreen.classList.remove("active");
+          }, 400);
+        };
+      }
 
-      restartbtn.onclick = function () {
-        powermenu.classList.remove("active");
-        web.classList.remove("active");
-        menu.classList.remove("active");
-        fastpanel.classList.remove("active");
-        fastpanel.style.display = "none";
-        blackscreen.classList.add("active");
-        setTimeout(function () {
-          cleanupdesktop();
-          document.body.classList.remove("background", "noblur");
-          showelcomescreen();
-        }, 650);
-      };
+      if (restartbtn) {
+        restartbtn.onclick = function () {
+          powermenu.classList.remove("active");
+          web.classList.remove("active");
+          menu.classList.remove("active");
+          fastpanel.classList.remove("active");
+          fastpanel.style.display = "none";
+          blackscreen.classList.add("active");
+          setTimeout(function () {
+            cleanupdesktop();
+            document.body.classList.remove("background", "noblur");
+            showelcomescreen();
+          }, 650);
+        };
+      }
 
       for (let i = 0; i < defaultapps.length; i++) {
         let app = defaultapps[i];
@@ -576,7 +704,7 @@ function opendesktop() {
             openappwindow(app.id, user);
           }
         };
-        bar.appendChild(iconbg);
+        if (bar) bar.appendChild(iconbg);
       }
 
       let searchbtn = web.querySelector(".searchbtn");
@@ -847,28 +975,47 @@ function opendesktop() {
         }, 40);
       };
 
-      pic.onclick = function (e) {
-        e.stopPropagation();
-        fastpanel.classList.remove("active");
-        fastpanel.style.display = "none";
-        menu.classList.toggle("active");
-      };
+      if (pic && menu) {
+        pic.onclick = function (e) {
+          e.stopPropagation();
+          fastpanel.classList.remove("active");
+          fastpanel.style.display = "none";
+          menu.classList.toggle("active");
+        };
+      }
 
       document.onclick = function (e) {
-        if (!menu.contains(e.target) && !pic.contains(e.target)) {
+        if (
+          menu &&
+          pic &&
+          !menu.contains(e.target) &&
+          !pic.contains(e.target)
+        ) {
           menu.classList.remove("active");
         }
-        if (!fastpanel.contains(e.target) && !fastbtn.contains(e.target)) {
+        if (
+          fastpanel &&
+          fastbtn &&
+          !fastpanel.contains(e.target) &&
+          !fastbtn.contains(e.target)
+        ) {
           fastpanel.classList.remove("active");
           fastpanel.style.display = "none";
         }
-        if (!powermenu.contains(e.target) && !png.contains(e.target)) {
+        if (
+          powermenu &&
+          png &&
+          !powermenu.contains(e.target) &&
+          !png.contains(e.target)
+        ) {
           powermenu.classList.remove("active");
         }
-        if (!langselect.contains(e.target)) {
+        if (langselect && !langselect.contains(e.target)) {
           langselect.classList.remove("open");
         }
         if (
+          web &&
+          edgebtn &&
           web.classList.contains("active") &&
           !web.contains(e.target) &&
           !edgebtn.contains(e.target)
@@ -877,38 +1024,44 @@ function opendesktop() {
         }
       };
 
-      switchbtn.onclick = function () {
-        menu.classList.remove("active");
-        fastpanel.classList.remove("active");
-        fastpanel.style.display = "none";
-        web.classList.remove("active");
-        document.body.classList.remove("noblur");
-        bar.style.bottom = "-100px";
-        bar.style.opacity = 0;
-        edgebtn.style.opacity = 0;
-        rightbar.style.opacity = 0;
-        desk.style.opacity = 0;
-        closeallappwindows();
-        setTimeout(function () {
-          cleanupdesktop();
-          document.body.classList.remove("background");
-          document.body.style.backgroundColor = "black";
-          content.style.opacity = 0;
-          renderaccount();
+      if (switchbtn) {
+        switchbtn.onclick = function () {
+          menu.classList.remove("active");
+          fastpanel.classList.remove("active");
+          fastpanel.style.display = "none";
+          web.classList.remove("active");
+          document.body.classList.remove("noblur");
+          bar.style.bottom = "-100px";
+          bar.style.opacity = 0;
+          edgebtn.style.opacity = 0;
+          rightbar.style.opacity = 0;
+          desk.style.opacity = 0;
+          closeallappwindows();
           setTimeout(function () {
-            content.style.transition = "opacity 0.5s ease";
-            content.style.opacity = 1;
-          }, 50);
-        }, 450);
-      };
+            cleanupdesktop();
+            document.body.classList.remove("background");
+            document.body.style.backgroundColor = "black";
+            if (content) content.style.opacity = 0;
+            renderaccount();
+            setTimeout(function () {
+              if (content) {
+                content.style.transition = "opacity 0.5s ease";
+                content.style.opacity = 1;
+              }
+            }, 50);
+          }, 450);
+        };
+      }
 
-      outbtn.onclick = function () {
-        deleteactiveaccount(user);
-        document.body.style.opacity = 0;
-        setTimeout(function () {
-          location.reload();
-        }, 400);
-      };
+      if (outbtn) {
+        outbtn.onclick = function () {
+          deleteactiveaccount(user);
+          document.body.style.opacity = 0;
+          setTimeout(function () {
+            location.reload();
+          }, 400);
+        };
+      }
     }
     setTimeout(function () {
       document.body.classList.add("noblur");

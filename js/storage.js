@@ -179,7 +179,7 @@ function getactiveaccount() {
   return {
     name: "Cloud User",
     email: "Guest Mode",
-    picture: "assets/default-user-img.png",
+    picture: "../assets/default-user-img.png",
     type: "guest",
   };
 }
