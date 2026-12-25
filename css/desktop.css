@@ -1446,3 +1446,140 @@
   margin-bottom: 10px;
   border: 1px solid rgba(17, 228, 239, 0.95);
 }
+
+.settings {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.fastsettings-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.fastsettings-btn:hover {
+  background: rgba(46, 181, 242, 0.25);
+  border-color: #2eb5f2;
+  transform: scale(1.06);
+}
+
+.fastsettings-btn img {
+  transition: transform 0.35s ease;
+}
+
+.fastsettings-btn:focus img,
+.fastsettings-btn:active img {
+  transform: rotate(90deg);
+}
+.fastsettings-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 280px;
+  padding: 18px;
+  background: rgba(12, 24, 62, 0.65);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: 0.25s ease;
+}
+
+.fastsettings-panel.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.fastsettings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.fs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e6f0;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.fs-tile span {
+  font-size: 20px;
+}
+
+.fs-tile small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fs-tile img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.fs-tile:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(46, 181, 242, 0.5);
+}
+
+.fs-tile.active {
+  background: rgba(46, 181, 242, 0.28);
+  border-color: #2eb5f2;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(46, 181, 242, 0.25);
+}
+
+.fs-brightness {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.fs-brightness img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.fs-brightness input[type="range"] {
+  flex: 1;
+  cursor: pointer;
+}

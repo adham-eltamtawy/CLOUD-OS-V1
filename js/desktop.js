@@ -188,17 +188,48 @@ function opendesktop() {
         "beforeend",
         `<div class="desktopicons" id="desktopicons"></div>
         <div class="righttaskbar">
-          <button type="button" class="brightness-btn" id="brightbtn">☀️</button>
+         <button
+        type="button"
+        class="fastsettings-btn"
+        id="fastsettingsbtn"
+        title="Quick Settings"
+      >
+      <img class="settings" src="assets/settings.png" alt="">
+      </button>
+      <div style="display:none" class="fastsettings-panel" id="fastsettingspanel">
+        <div class="fastsettings-grid">
+          <button type="button" class="fs-tile wifi active" id="wifibtn">
+            <span><img src="assets/wifi.png" alt="" ></span>
+          </button>
+          <button type="button" class="fs-tile bluetooth" id="btbtn">
+            <small><img src="assets/bluetooth.png" alt="" ></small>
+          </button>
+          <button type="button" class="fs-tile energysaver" id="saverbtn">
+          <img src="assets/battery-saver.png" alt="" >
+
+          </button>
+          <button type="button" class="fs-tile mode" id="modebtn">
+            <img src="assets/dark-light-mode.png" alt="" >
+          </button>
+        </div>
+        <div class="fs-brightness" id="brightpopup">
+          <img src="assets/brightness.png" alt="" >
+          <input
+            type="range"
+            id="brightslider"
+            min="30"
+            max="120"
+            value="100"
+          />
+          <span class="brightness-val" id="brightval">100%</span>
+        </div>
+      </div>
           <div class="os-clock" id="osclock">--:--</div>
           <div class="accountview">
             <img src="${replace(userpic)}" onerror="this.src='assets/default-user-img.png';" />
           </div>
         </div>
-        <div class="brightness-popup" id="brightpopup">
-          <span>☀️</span>
-          <input type="range" id="brightslider" min="30" max="120" value="100" />
-          <span class="brightness-val" id="brightval">100%</span>
-        </div>
+
         <div class="accountmenu" id="accountmenu">
           <img src="${replace(userpic)}" class="menuavatar" onerror="this.src='assets/default-user-img.png';" />
           <div class="menuinfo">
@@ -285,6 +316,7 @@ function opendesktop() {
 
         <div class="taskbar" style="bottom: -100px; opacity: 0">
           <img class="thepng" src="assets/cloud-os-logo.png" alt="Cloud OS" />
+
         </div>`,
       );
 
@@ -292,8 +324,8 @@ function opendesktop() {
       let bar = document.querySelector(".taskbar");
       let edgebtn = document.querySelector(".cloudedge");
       let rightbar = document.querySelector(".righttaskbar");
-      let brightbtn = document.getElementById("brightbtn");
-      let brightpopup = document.getElementById("brightpopup");
+      let fastbtn = document.getElementById("fastsettingsbtn");
+      let fastpanel = document.getElementById("fastsettingspanel");
       let brightslider = document.getElementById("brightslider");
       let brightval = document.getElementById("brightval");
       let pic = document.querySelector(".accountview");
@@ -320,12 +352,32 @@ function opendesktop() {
       brightval.textContent = savedbright + "%";
       document.documentElement.style.filter =
         "brightness(" + savedbright + "%)";
-
-      brightbtn.onclick = function (e) {
+      fastbtn.onclick = function (e) {
         e.stopPropagation();
         menu.classList.remove("active");
-        brightpopup.classList.toggle("active");
+        if (
+          fastpanel.style.display === "none" ||
+          !fastpanel.classList.contains("active")
+        ) {
+          fastpanel.style.display = "flex";
+          setTimeout(function () {
+            fastpanel.classList.add("active");
+          }, 10);
+        } else {
+          fastpanel.classList.remove("active");
+          setTimeout(function () {
+            fastpanel.style.display = "none";
+          }, 250);
+        }
       };
+
+      let fstiles = fastpanel.querySelectorAll(".fs-tile");
+      for (let i = 0; i < fstiles.length; i++) {
+        fstiles[i].onclick = function (e) {
+          e.stopPropagation();
+          this.classList.toggle("active");
+        };
+      }
 
       brightslider.oninput = function () {
         let val = this.value;
@@ -456,7 +508,7 @@ function opendesktop() {
         bar.remove();
         edgebtn.remove();
         rightbar.remove();
-        brightpopup.remove();
+        fastpanel.remove();
         menu.remove();
         web.remove();
         desk.remove();
@@ -478,7 +530,8 @@ function opendesktop() {
         powermenu.classList.remove("active");
         web.classList.remove("active");
         menu.classList.remove("active");
-        brightpopup.classList.remove("active");
+        fastpanel.classList.remove("active");
+        fastpanel.style.display = "none";
         blackscreen.classList.add("active");
       };
 
@@ -492,7 +545,8 @@ function opendesktop() {
         powermenu.classList.remove("active");
         web.classList.remove("active");
         menu.classList.remove("active");
-        brightpopup.classList.remove("active");
+        fastpanel.classList.remove("active");
+        fastpanel.style.display = "none";
         blackscreen.classList.add("active");
         setTimeout(function () {
           cleanupdesktop();
@@ -795,7 +849,8 @@ function opendesktop() {
 
       pic.onclick = function (e) {
         e.stopPropagation();
-        brightpopup.classList.remove("active");
+        fastpanel.classList.remove("active");
+        fastpanel.style.display = "none";
         menu.classList.toggle("active");
       };
 
@@ -803,8 +858,9 @@ function opendesktop() {
         if (!menu.contains(e.target) && !pic.contains(e.target)) {
           menu.classList.remove("active");
         }
-        if (!brightpopup.contains(e.target) && !brightbtn.contains(e.target)) {
-          brightpopup.classList.remove("active");
+        if (!fastpanel.contains(e.target) && !fastbtn.contains(e.target)) {
+          fastpanel.classList.remove("active");
+          fastpanel.style.display = "none";
         }
         if (!powermenu.contains(e.target) && !png.contains(e.target)) {
           powermenu.classList.remove("active");
@@ -823,7 +879,8 @@ function opendesktop() {
 
       switchbtn.onclick = function () {
         menu.classList.remove("active");
-        brightpopup.classList.remove("active");
+        fastpanel.classList.remove("active");
+        fastpanel.style.display = "none";
         web.classList.remove("active");
         document.body.classList.remove("noblur");
         bar.style.bottom = "-100px";

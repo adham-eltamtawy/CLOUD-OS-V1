@@ -43,7 +43,7 @@ let defaultapps = [
   {
     name: "Ghost",
     icon: "assets/G.png",
-    url: "https://github.io",
+    url: "https://adham-eltamtawy.github.io/GHOST.github.io/",
   },
 ];
 
