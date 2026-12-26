@@ -24,7 +24,7 @@ function showelcomescreen() {
     '<div class="smallcontainer"><img src="assets/cloud-os-logo.png" alt="logo" class="smallogo" /><div class="smallmoving"></div></div>',
   );
 
-  setTimeout(function () {
+  setTimeout(() => {
     let sc = document.querySelector(".smallcontainer");
     if (sc) sc.remove();
     opendesktop();
@@ -33,34 +33,30 @@ function showelcomescreen() {
 
 function detectlang(text) {
   for (let i = 0; i < text.length; i++) {
-    let code = text.charCodeAt(i);
-    if (code >= 0x0600 && code <= 0x06ff) {
-      return "ar";
-    }
+    let c = text.charCodeAt(i);
+    if (c >= 0x0600 && c <= 0x06ff) return "ar";
   }
   return "en";
 }
 
 function blockedhost(url) {
   for (let i = 0; i < noframe.length; i++) {
-    if (url.includes(noframe[i])) {
-      return true;
-    }
+    if (url.includes(noframe[i])) return true;
   }
   return false;
 }
 
 async function searchcloudedge(query, webresults, lang) {
-  let text = query.trim();
-  if (!text || !webresults) return;
+  let txt = query.trim();
+  if (!txt || !webresults) return;
 
   lastsearchid++;
-  let currentid = lastsearchid;
+  let myid = lastsearchid;
 
   webresults.innerHTML =
     '<div class="moving" style="width:60%; margin: 0 20%;"></div>';
 
-  let q = encodeURIComponent(text);
+  let q = encodeURIComponent(txt);
   let ddgurl =
     "https://duckduckgo.com" + q + "&format=json&no_html=1&skip_disambig=1";
   let googleurl = "https://google.com" + q;
@@ -75,15 +71,15 @@ async function searchcloudedge(query, webresults, lang) {
 
   if (lang == "en") {
     try {
-      let res = await fetch(ddgurl);
-      let ddg = await res.json();
-      if (currentid != lastsearchid) return;
-      if (ddg.AbstractText && ddg.AbstractURL) {
+      let r = await fetch(ddgurl);
+      let d = await r.json();
+      if (myid != lastsearchid) return;
+      if (d.AbstractText && d.AbstractURL) {
         items.push({
-          title: ddg.Heading || text,
-          link: ddg.AbstractURL,
-          displaylink: ddg.AbstractSource || "DuckDuckGo",
-          snippet: ddg.AbstractText,
+          title: d.Heading || txt,
+          link: d.AbstractURL,
+          displaylink: d.AbstractSource || "DuckDuckGo",
+          snippet: d.AbstractText,
           image: "",
         });
       }
@@ -91,13 +87,13 @@ async function searchcloudedge(query, webresults, lang) {
   }
 
   try {
-    let res = await fetch(wikiurl);
-    let wiki = await res.json();
-    if (currentid != lastsearchid) return;
-    if (wiki.query && wiki.query.pages) {
+    let r2 = await fetch(wikiurl);
+    let w = await r2.json();
+    if (myid != lastsearchid) return;
+    if (w.query && w.query.pages) {
       let pages = [];
-      for (let key in wiki.query.pages) {
-        pages.push(wiki.query.pages[key]);
+      for (let k in w.query.pages) {
+        pages.push(w.query.pages[k]);
       }
       pages.sort(function (a, b) {
         return a.index - b.index;
@@ -113,10 +109,7 @@ async function searchcloudedge(query, webresults, lang) {
           }
         }
         if (!found) {
-          let pic = "";
-          if (p.thumbnail) {
-            pic = p.thumbnail.source;
-          }
+          let pic = p.thumbnail ? p.thumbnail.source : "";
           items.push({
             title: p.title,
             link: "https://" + lang + ".wikipedia.org/?curid=" + p.pageid,
@@ -129,49 +122,39 @@ async function searchcloudedge(query, webresults, lang) {
     }
   } catch (e) {}
 
-  let html = "";
+  let out = "";
   if (items.length == 0) {
-    html +=
+    out +=
       '<div class="webstatus">No results found here, try Google below.</div>';
   }
 
   for (let i = 0; i < items.length; i++) {
-    let item = items[i];
-    let img = "";
-    if (item.image) {
-      img = '<img src="' + replace(item.image) + '" alt="" />';
-    }
-    html +=
+    let it = items[i];
+    let img = it.image ? '<img src="' + replace(it.image) + '" alt="" />' : "";
+    out +=
       '<a class="webcard" href="' +
-      replace(item.link) +
+      replace(it.link) +
       '" target="_blank">' +
       img +
-      '<div class="cardbody">' +
-      "<h4>" +
-      replace(item.title) +
-      "</h4>" +
-      "<span>" +
-      replace(item.displaylink) +
-      "</span>" +
-      "<p>" +
-      replace(item.snippet) +
-      "</p>" +
-      "</div></a>";
+      '<div class="cardbody"><h4>' +
+      replace(it.title) +
+      "</h4><span>" +
+      replace(it.displaylink) +
+      "</span><p>" +
+      replace(it.snippet) +
+      "</p></div></a>";
   }
 
-  html +=
+  out +=
     '<a class="webcard" data-external="1" href="' +
     googleurl +
     '" target="_blank">' +
-    '<div class="cardbody">' +
-    '<h4>Search "' +
-    replace(text) +
+    '<div class="cardbody"><h4>Search "' +
+    replace(txt) +
     '" on Google</h4>' +
-    "<span>google.com</span>" +
-    "<p>Open full web results in a new tab.</p>" +
-    "</div></a>";
+    "<span>google.com</span><p>Open full web results in a new tab.</p></div></a>";
 
-  webresults.innerHTML = html;
+  webresults.innerHTML = out;
   webresults.scrollTop = 0;
 }
 
@@ -184,9 +167,7 @@ function opendesktop() {
 
     if (!document.querySelector(".taskbar")) {
       let badge = "○ guest";
-      if (user.type == "google") {
-        badge = "● google";
-      }
+      if (user.type == "google") badge = "● google";
       let userpic = user.picture || "assets/default-user-img.png";
 
       document.body.insertAdjacentHTML(
@@ -358,37 +339,38 @@ function opendesktop() {
       let locktimeel = document.getElementById("locktime");
       let lockdateel = document.getElementById("lockdate");
 
+      let selssid = "";
+      let wifierr = "";
+
       function closefastpanel() {
         if (!fastpanel) return;
         fastpanel.classList.remove("active");
         fastpanel.classList.remove("wifi-view");
         fastpanel.classList.remove("bt-view");
+        selssid = "";
+        wifierr = "";
         if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
         if (btarrowbtn) btarrowbtn.classList.remove("open");
       }
 
-      let savedbright = localStorage.getItem("cloudbrightness") || "100";
-      let numbright = Number(savedbright);
-      if (isNaN(numbright) || numbright < 30) numbright = 30;
-      if (numbright > 100) numbright = 100;
-      savedbright = String(numbright);
+      let savedb = localStorage.getItem("cloudbrightness") || "100";
+      let numb = Number(savedb);
+      if (isNaN(numb) || numb < 30) numb = 30;
+      if (numb > 100) numb = 100;
+      savedb = String(numb);
 
       if (brightslider && brightval) {
-        brightslider.value = savedbright;
-        brightval.textContent = savedbright + "%";
+        brightslider.value = savedb;
+        brightval.textContent = savedb + "%";
       }
-      document.documentElement.style.filter =
-        "brightness(" + savedbright + "%)";
+      document.documentElement.style.filter = "brightness(" + savedb + "%)";
 
       if (fastbtn && fastpanel) {
         fastbtn.onclick = function (e) {
           e.stopPropagation();
           if (menu) menu.classList.remove("active");
-          if (fastpanel.classList.contains("active")) {
-            closefastpanel();
-          } else {
-            fastpanel.classList.add("active");
-          }
+          if (fastpanel.classList.contains("active")) closefastpanel();
+          else fastpanel.classList.add("active");
         };
       }
 
@@ -396,9 +378,11 @@ function opendesktop() {
         wifiarrowbtn.onclick = function (e) {
           e.stopPropagation();
           fastpanel.classList.remove("bt-view");
+          selssid = "";
+          wifierr = "";
           if (btarrowbtn) btarrowbtn.classList.remove("open");
-          let isOpen = fastpanel.classList.toggle("wifi-view");
-          if (isOpen) {
+          let open = fastpanel.classList.toggle("wifi-view");
+          if (open) {
             wifiarrowbtn.classList.add("open");
             if (opensettingsbtn)
               opensettingsbtn.querySelector("span").textContent =
@@ -413,13 +397,15 @@ function opendesktop() {
         btarrowbtn.onclick = function (e) {
           e.stopPropagation();
           fastpanel.classList.remove("wifi-view");
+          selssid = "";
+          wifierr = "";
           if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
-          let isOpen = fastpanel.classList.toggle("bt-view");
-          if (isOpen) {
+          let open = fastpanel.classList.toggle("bt-view");
+          if (open) {
             btarrowbtn.classList.add("open");
             if (opensettingsbtn)
               opensettingsbtn.querySelector("span").textContent =
-                "More Bluetooth settings";
+                "Add or manage Bluetooth";
           } else {
             btarrowbtn.classList.remove("open");
           }
@@ -429,11 +415,11 @@ function opendesktop() {
       if (opensettingsbtn) {
         opensettingsbtn.onclick = async function (e) {
           e.stopPropagation();
-          let targetRoute = fastpanel.classList.contains("bt-view")
+          let route = fastpanel.classList.contains("bt-view")
             ? "/settings/bluetooth"
             : "/settings/wifi";
           try {
-            await fetch("http://localhost:8085" + targetRoute);
+            await fetch("http://localhost:8085" + route);
           } catch (err) {}
         };
       }
@@ -445,14 +431,13 @@ function opendesktop() {
           if (this.id == "wifibtn" || this.id == "btbtn") return;
           this.classList.toggle("active");
 
-          if (this.id == "saverbtn") {
-            let targetBright = this.classList.contains("active") ? "50" : "100";
-            if (brightslider) brightslider.value = targetBright;
-            if (brightval) brightval.textContent = targetBright + "%";
+          if (this.id === "saverbtn") {
+            let tb = this.classList.contains("active") ? "50" : "100";
+            if (brightslider) brightslider.value = tb;
+            if (brightval) brightval.textContent = tb + "%";
             document.documentElement.style.transition = "filter 0.4s ease";
-            document.documentElement.style.filter =
-              "brightness(" + targetBright + "%)";
-            localStorage.setItem("cloudbrightness", targetBright);
+            document.documentElement.style.filter = "brightness(" + tb + "%)";
+            localStorage.setItem("cloudbrightness", tb);
           }
         };
       }
@@ -460,12 +445,12 @@ function opendesktop() {
       if (brightslider) {
         brightslider.oninput = function () {
           document.documentElement.style.transition = "none";
-          let val = Number(this.value);
-          if (val < 30) val = 30;
-          if (val > 100) val = 100;
-          if (brightval) brightval.textContent = val + "%";
-          document.documentElement.style.filter = "brightness(" + val + "%)";
-          localStorage.setItem("cloudbrightness", String(val));
+          let v = Number(this.value);
+          if (v < 30) v = 30;
+          if (v > 100) v = 100;
+          if (brightval) brightval.textContent = v + "%";
+          document.documentElement.style.filter = "brightness(" + v + "%)";
+          localStorage.setItem("cloudbrightness", String(v));
         };
       }
 
@@ -494,26 +479,26 @@ function opendesktop() {
         }
       }
       updateclock();
-      let clockinterval = setInterval(updateclock, 1000);
-      let deviceinterval = null;
+      let clockint = setInterval(updateclock, 1000);
+      let devint = null;
 
       function renderdeviceinfo() {
         let sysel = document.getElementById("sysinfo");
         if (!sysel) return;
         let cores = navigator.hardwareConcurrency || "N/A";
         let ram = navigator.deviceMemory || "N/A";
-        let screenres = window.screen.width + "x" + window.screen.height;
-        deviceinterval = setInterval(async function () {
-          let status = navigator.onLine ? "Online" : "Offline";
-          let battery = "";
+        let scr = window.screen.width + "x" + window.screen.height;
+        devint = setInterval(async () => {
+          let st = navigator.onLine ? "Online" : "Offline";
+          let bathtml = "";
 
           if (navigator.getBattery) {
             try {
-              let bat = await navigator.getBattery();
-              let bolt = bat.charging ? "⚡" : "";
-              battery =
+              let b = await navigator.getBattery();
+              let bolt = b.charging ? "⚡" : "";
+              bathtml =
                 "<div><span>Battery:</span> <b>" +
-                Math.round(bat.level * 100) +
+                Math.round(b.level * 100) +
                 "% " +
                 bolt +
                 "</b></div>";
@@ -526,20 +511,19 @@ function opendesktop() {
             ram +
             " GB</b></div>" +
             "<div><span>Display:</span> <b>" +
-            screenres +
+            scr +
             "</b></div>" +
             "<div><span>Network:</span> <b>" +
-            status +
+            st +
             "</b></div>" +
-            battery;
+            bathtml;
         }, 1000);
       }
       renderdeviceinfo();
 
       let deskitems = [];
-      for (let i = 0; i < builtinapps.length; i++) {
+      for (let i = 0; i < builtinapps.length; i++)
         deskitems.push(builtinapps[i]);
-      }
       for (let i = 0; i < otherapps.length; i++) {
         let a = otherapps[i];
         deskitems.push({
@@ -554,78 +538,95 @@ function opendesktop() {
       }
 
       for (let i = 0; i < deskitems.length; i++) {
-        let item = deskitems[i];
+        let it = deskitems[i];
         let el = document.createElement("button");
         el.type = "button";
         el.className = "deskicon";
 
         let tile = document.createElement("span");
         tile.className = "deskimg";
-        if (item.tint) {
-          tile.style.color = item.tint;
+        if (it.tint) {
+          tile.style.color = it.tint;
         } else {
           tile.innerHTML =
-            '<img src="' + replace(item.img || item.icon) + '" alt="app" />';
+            '<img src="' + replace(it.img || it.icon) + '" alt="app" />';
         }
 
-        let label = document.createElement("span");
-        label.className = "desklabel";
-        label.textContent = item.name;
+        let lbl = document.createElement("span");
+        lbl.className = "desklabel";
+        lbl.textContent = it.name;
 
         el.appendChild(tile);
-        el.appendChild(label);
+        el.appendChild(lbl);
 
         el.onclick = function () {
-          if (item.web) {
-            openapp(item);
-          } else if (item.id == "edge") {
+          if (it.web) openapp(it);
+          else if (it.id == "edge") {
             if (!web.classList.contains("active")) edgebtn.click();
           } else {
-            openappwindow(item.id, user);
+            openappwindow(it.id, user);
           }
         };
         if (desk) desk.appendChild(el);
       }
 
-      function renderWifiPanel(wifi) {
+      function renderwifipanel(wifi) {
         if (!nearbylist || !wifi) return;
+        if (
+          document.activeElement &&
+          document.activeElement.id == "wifipassinput"
+        )
+          return;
 
-        let statusText = wifi.enabled ? "On" : "Off";
+        let st = wifi.enabled ? "On" : "Off";
         let html =
-          '<div class="wifi-header">' +
-          '<button type="button" class="wifi-back-btn" id="wifibackbtn">← Wi-Fi</button>' +
+          '<div class="wifi-header"><button type="button" class="wifi-back-btn" id="wifibackbtn">← Wi-Fi</button>' +
           '<span class="wifi-status-tag">' +
-          statusText +
-          "</span>" +
-          "</div>";
+          st +
+          "</span></div>";
 
         if (wifi.enabled && wifi.ssid && wifi.ssid != "Disconnected") {
           html +=
-            '<div class="wifi-connected-card">' +
-            '<div class="wifi-net-info"><strong>' +
+            '<div class="wifi-connected-card"><div class="wifi-net-info"><strong>' +
             replace(wifi.ssid) +
             "</strong><span>Connected • " +
             replace(wifi.signal) +
             "</span></div>" +
-            '<button type="button" class="wifi-disconnect-btn" id="wifidisconnectbtn">Disconnect</button>' +
-            "</div>";
+            '<button type="button" class="wifi-disconnect-btn" id="wifidisconnectbtn">Disconnect</button></div>';
         }
 
         if (wifi.enabled && wifi.nearby && wifi.nearby.length > 0) {
           html += '<div class="nearby-title">Available Networks</div>';
           for (let i = 0; i < wifi.nearby.length; i++) {
-            let net = wifi.nearby[i];
+            let n = wifi.nearby[i];
+            let picked = selssid == n.name;
             html +=
               '<button type="button" class="nearby-item" data-ssid="' +
-              replace(net.name) +
+              replace(n.name) +
               '">' +
               '<div class="net-left"><span class="net-dot"></span><span>' +
-              replace(net.name) +
+              replace(n.name) +
               "</span></div>" +
               "<b>" +
-              replace(net.signal) +
-              "</b>" +
-              "</button>";
+              replace(n.signal) +
+              "</b></button>";
+
+            if (picked) {
+              html +=
+                '<div class="wifi-pass-box">' +
+                '<input type="password" id="wifipassinput" placeholder="Enter Wi-Fi password" class="' +
+                (wifierr ? "input-error" : "") +
+                '" />' +
+                (wifierr
+                  ? '<div class="wifi-err-text">' + replace(wifierr) + "</div>"
+                  : "") +
+                '<div class="wifi-pass-actions">' +
+                '<button type="button" class="wifi-cancel-btn" id="wificancelpass">Cancel</button>' +
+                '<button type="button" class="wifi-connect-btn" id="wificonnectsubmit" data-ssid="' +
+                replace(n.name) +
+                '">Connect</button>' +
+                "</div></div>";
+            }
           }
         } else if (wifi.enabled) {
           html +=
@@ -637,71 +638,127 @@ function opendesktop() {
 
         nearbylist.innerHTML = html;
 
-        let backBtn = document.getElementById("wifibackbtn");
-        if (backBtn) {
-          backBtn.onclick = function (e) {
+        let bbtn = document.getElementById("wifibackbtn");
+        if (bbtn) {
+          bbtn.onclick = (e) => {
             e.stopPropagation();
+            selssid = "";
+            wifierr = "";
             fastpanel.classList.remove("wifi-view");
             if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
           };
         }
 
-        let discBtn = document.getElementById("wifidisconnectbtn");
-        if (discBtn) {
-          discBtn.onclick = async function (e) {
+        let dbtn = document.getElementById("wifidisconnectbtn");
+        if (dbtn) {
+          dbtn.onclick = async function (e) {
             e.stopPropagation();
             try {
               await fetch("http://localhost:8085/wifi/off");
-              setTimeout(updateHardwareInfo, 800);
+              setTimeout(updatehardwareinfo, 800);
             } catch (err) {}
           };
         }
 
-        let netBtns = nearbylist.querySelectorAll(".nearby-item");
-        for (let i = 0; i < netBtns.length; i++) {
-          netBtns[i].onclick = async function (e) {
+        let pinput = document.getElementById("wifipassinput");
+        if (pinput) {
+          pinput.onclick = (e) => e.stopPropagation();
+          pinput.onkeydown = function (e) {
+            if (e.key == "Enter") {
+              e.preventDefault();
+              let sub = document.getElementById("wificonnectsubmit");
+              if (sub) sub.click();
+            }
+          };
+          pinput.focus();
+        }
+
+        let cbtn = document.getElementById("wificancelpass");
+        if (cbtn) {
+          cbtn.onclick = function (e) {
+            e.stopPropagation();
+            selssid = "";
+            wifierr = "";
+            updatehardwareinfo();
+          };
+        }
+
+        let subbtn = document.getElementById("wificonnectsubmit");
+        if (subbtn) {
+          subbtn.onclick = async function (e) {
+            e.stopPropagation();
+            let target = this.getAttribute("data-ssid");
+            let pwd = pinput ? pinput.value : "";
+            this.textContent = "Checking...";
+            this.disabled = true;
+            try {
+              let r = await fetch(
+                "http://localhost:8085/wifi/connect?ssid=" +
+                  encodeURIComponent(target) +
+                  "&pass=" +
+                  encodeURIComponent(pwd),
+              );
+              let res = await r.json();
+              if (res.success) {
+                selssid = "";
+                wifierr = "";
+                updatehardwareinfo();
+              } else {
+                wifierr = res.error || "Incorrect password";
+                updatehardwareinfo();
+              }
+            } catch (err) {
+              wifierr = "Bridge connection error";
+              updatehardwareinfo();
+            }
+          };
+        }
+
+        let nbtns = nearbylist.querySelectorAll(".nearby-item");
+        for (let i = 0; i < nbtns.length; i++) {
+          nbtns[i].onclick = function (e) {
             e.stopPropagation();
             let target = this.getAttribute("data-ssid");
             if (!target) return;
-            this.querySelector("b").textContent = "Connecting...";
-            try {
-              await fetch(
-                "http://localhost:8085/wifi/connect?ssid=" +
-                  encodeURIComponent(target),
-              );
-              setTimeout(updateHardwareInfo, 1500);
-            } catch (err) {}
+            wifierr = "";
+            selssid = selssid == target ? "" : target;
+            updatehardwareinfo();
           };
         }
       }
 
-      function renderBluetoothPanel(bt) {
+      function renderbluetoothpanel(bt) {
         if (!btnearbylist || !bt) return;
 
-        let statusText = bt.enabled ? "On" : "Off";
+        let st = bt.enabled ? "On" : "Off";
         let html =
-          '<div class="wifi-header">' +
-          '<button type="button" class="wifi-back-btn" id="btbackbtn">← Bluetooth</button>' +
+          '<div class="wifi-header"><button type="button" class="wifi-back-btn" id="btbackbtn">← Bluetooth</button>' +
           '<span class="wifi-status-tag">' +
-          statusText +
-          "</span>" +
-          "</div>";
+          st +
+          "</span></div>";
 
         if (bt.enabled && bt.devices && bt.devices.length > 0) {
-          html += '<div class="nearby-title">Paired & Connected Devices</div>';
+          html +=
+            '<div class="nearby-title">Your Devices (Click to Connect)</div>';
           for (let i = 0; i < bt.devices.length; i++) {
-            let devName = bt.devices[i];
+            let d = bt.devices[i];
+            let lbl = d.connected ? "Connected" : "Connect";
             html +=
-              '<div class="nearby-item">' +
-              '<div class="net-left"><span class="net-dot"></span><span>' +
-              replace(devName) +
+              '<button type="button" class="nearby-item bt-device-item" data-id="' +
+              replace(d.id) +
+              '">' +
+              '<div class="net-left"><span class="net-dot' +
+              (d.connected ? " connected" : "") +
+              '"></span><span>' +
+              replace(d.name) +
               "</span></div>" +
-              "<b>Ready</b>" +
-              "</div>";
+              "<b>" +
+              lbl +
+              "</b></button>";
           }
         } else if (bt.enabled) {
           html +=
-            '<div class="nearby-empty">No Bluetooth devices connected</div>';
+            '<div class="nearby-empty">No paired Bluetooth devices found</div>';
         } else {
           html +=
             '<div class="nearby-empty">Turn on Bluetooth to see devices</div>';
@@ -709,59 +766,79 @@ function opendesktop() {
 
         btnearbylist.innerHTML = html;
 
-        let backBtn = document.getElementById("btbackbtn");
-        if (backBtn) {
-          backBtn.onclick = function (e) {
+        let bbtn = document.getElementById("btbackbtn");
+        if (bbtn) {
+          bbtn.onclick = function (e) {
             e.stopPropagation();
             fastpanel.classList.remove("bt-view");
             if (btarrowbtn) btarrowbtn.classList.remove("open");
           };
         }
+
+        let dbtns = btnearbylist.querySelectorAll(".bt-device-item");
+        for (let i = 0; i < dbtns.length; i++) {
+          dbtns[i].onclick = async function (e) {
+            e.stopPropagation();
+            let id = this.getAttribute("data-id");
+            this.querySelector("b").textContent = "Opening...";
+            try {
+              await fetch(
+                "http://localhost:8085/bluetooth/connect?id=" +
+                  encodeURIComponent(id),
+              );
+              setTimeout(updatehardwareinfo, 1500);
+            } catch (err) {}
+          };
+        }
       }
 
-      let hwInterval = null;
+      let hwint = null;
 
-      async function updateHardwareInfo() {
+      async function updatehardwareinfo() {
         try {
-          let res = await fetch("http://localhost:8085/");
-          let data = await res.json();
+          let r = await fetch("http://localhost:8085/");
+          let data = await r.json();
 
           if (wifibtn && data.wifi) {
             if (data.wifi.enabled) {
               wifibtn.classList.add("active");
-              let label = "Wi-Fi On";
-              if (data.wifi.ssid != "Disconnected") {
-                label = data.wifi.ssid + " (" + data.wifi.signal + ")";
-              }
+              let lbl = "Wi-Fi On";
+              if (data.wifi.ssid != "Disconnected")
+                lbl = data.wifi.ssid + " (" + data.wifi.signal + ")";
               wifibtn.innerHTML =
                 '<img src="assets/wifi.png" alt=""><small>' +
-                replace(label) +
+                replace(lbl) +
                 "</small>";
             } else {
               wifibtn.classList.remove("active");
               wifibtn.innerHTML =
                 '<img src="assets/wifi.png" alt=""><small>Wi-Fi Off</small>';
             }
-            renderWifiPanel(data.wifi);
+            renderwifipanel(data.wifi);
           }
 
           if (btbtn && data.bluetooth) {
             if (data.bluetooth.enabled) {
               btbtn.classList.add("active");
-              let btText = "Bluetooth On";
+              let txt = "Bluetooth On";
               if (data.bluetooth.devices && data.bluetooth.devices.length > 0) {
-                btText = data.bluetooth.devices[0];
+                for (let i = 0; i < data.bluetooth.devices.length; i++) {
+                  if (data.bluetooth.devices[i].connected) {
+                    txt = data.bluetooth.devices[i].name;
+                    break;
+                  }
+                }
               }
               btbtn.innerHTML =
                 '<img src="assets/bluetooth.png" alt=""><small>' +
-                replace(btText) +
+                replace(txt) +
                 "</small>";
             } else {
               btbtn.classList.remove("active");
               btbtn.innerHTML =
                 '<img src="assets/bluetooth.png" alt=""><small>Bluetooth Off</small>';
             }
-            renderBluetoothPanel(data.bluetooth);
+            renderbluetoothpanel(data.bluetooth);
           }
         } catch (e) {}
       }
@@ -769,10 +846,10 @@ function opendesktop() {
       if (wifibtn) {
         wifibtn.onclick = async function (e) {
           e.stopPropagation();
-          let action = this.classList.contains("active") ? "off" : "on";
+          let act = this.classList.contains("active") ? "off" : "on";
           try {
-            await fetch("http://localhost:8085/wifi/" + action);
-            setTimeout(updateHardwareInfo, 1000);
+            await fetch("http://localhost:8085/wifi/" + act);
+            setTimeout(updatehardwareinfo, 1000);
           } catch (error) {}
         };
       }
@@ -780,21 +857,21 @@ function opendesktop() {
       if (btbtn) {
         btbtn.onclick = async function (e) {
           e.stopPropagation();
-          let action = this.classList.contains("active") ? "off" : "on";
+          let act = this.classList.contains("active") ? "off" : "on";
           try {
-            await fetch("http://localhost:8085/bluetooth/" + action);
-            setTimeout(updateHardwareInfo, 1000);
+            await fetch("http://localhost:8085/bluetooth/" + act);
+            setTimeout(updatehardwareinfo, 1000);
           } catch (err) {}
         };
       }
 
-      updateHardwareInfo();
-      hwInterval = setInterval(updateHardwareInfo, 3000);
+      updatehardwareinfo();
+      hwint = setInterval(updatehardwareinfo, 3000);
 
       function cleanupdesktop() {
-        clearInterval(clockinterval);
-        if (deviceinterval) clearInterval(deviceinterval);
-        if (hwInterval) clearInterval(hwInterval);
+        clearInterval(clockint);
+        if (devint) clearInterval(devint);
+        if (hwint) clearInterval(hwint);
         if (bar) bar.remove();
         if (edgebtn) edgebtn.remove();
         if (rightbar) rightbar.remove();
@@ -808,7 +885,7 @@ function opendesktop() {
       }
 
       if (png && powermenu) {
-        png.onclick = function (e) {
+        png.onclick = (e) => {
           e.stopPropagation();
           powermenu.classList.toggle("active");
         };
@@ -832,7 +909,7 @@ function opendesktop() {
 
       if (wakebtn) {
         wakebtn.onclick = function () {
-          setTimeout(function () {
+          setTimeout(() => {
             blackscreen.classList.remove("active");
           }, 400);
         };
@@ -868,11 +945,8 @@ function opendesktop() {
           replace(app.name) +
           '" class="icons"/>';
         iconbg.onclick = function () {
-          if (app.url) {
-            openapp(app);
-          } else {
-            openappwindow(app.id, user);
-          }
+          if (app.url) openapp(app);
+          else openappwindow(app.id, user);
         };
         if (bar) bar.appendChild(iconbg);
       }
@@ -891,26 +965,26 @@ function opendesktop() {
       let weblogo = web.querySelector(".webheader > img");
 
       let sugitems = [];
-      let sugindex = -1;
-      let suggesttimer = null;
-      let currentlang = localStorage.getItem(langkey) || "auto";
+      let sugidx = -1;
+      let sugtimer = null;
+      let curlang = localStorage.getItem(langkey) || "auto";
 
       function updatelang(val) {
-        currentlang = val;
+        curlang = val;
         for (let i = 0; i < langopts.length; i++) {
-          let opt = langopts[i];
-          if (opt.getAttribute("data-value") == val) {
-            opt.classList.add("active");
-            langtext.textContent = opt.textContent;
+          let o = langopts[i];
+          if (o.getAttribute("data-value") == val) {
+            o.classList.add("active");
+            langtext.textContent = o.textContent;
           } else {
-            opt.classList.remove("active");
+            o.classList.remove("active");
           }
         }
       }
 
-      updatelang(currentlang);
+      updatelang(curlang);
 
-      langtrigger.onclick = function (e) {
+      langtrigger.onclick = (e) => {
         e.stopPropagation();
         langselect.classList.toggle("open");
       };
@@ -918,31 +992,31 @@ function opendesktop() {
       for (let i = 0; i < langopts.length; i++) {
         langopts[i].onclick = function (e) {
           e.stopPropagation();
-          let val = this.getAttribute("data-value");
-          updatelang(val);
-          localStorage.setItem(langkey, val);
+          let v = this.getAttribute("data-value");
+          updatelang(v);
+          localStorage.setItem(langkey, v);
           langselect.classList.remove("open");
           if (webinput.value.trim()) runsearch(webinput.value);
         };
       }
 
       function getlang(text) {
-        if (currentlang == "auto") return detectlang(text);
-        return currentlang;
+        if (curlang == "auto") return detectlang(text);
+        return curlang;
       }
 
       function showhome() {
         let tiles = "";
         for (let i = 0; i < otherapps.length; i++) {
-          let app = otherapps[i];
+          let a = otherapps[i];
           tiles +=
             '<a class="quicktile" href="' +
-            replace(app.url) +
+            replace(a.url) +
             '" target="_blank">' +
             '<img src="' +
-            replace(app.icon) +
+            replace(a.icon) +
             '" alt="" /> <span>' +
-            replace(app.name) +
+            replace(a.name) +
             "</span></a>";
         }
         webresults.innerHTML =
@@ -953,9 +1027,8 @@ function opendesktop() {
 
       function openviewer(url, title) {
         viewtitle.textContent = title;
-        for (let i = 0; i < viewopenlinks.length; i++) {
+        for (let i = 0; i < viewopenlinks.length; i++)
           viewopenlinks[i].href = url;
-        }
         if (blockedhost(url)) {
           viewframe.src = "about:blank";
           webview.classList.add("blocked");
@@ -975,29 +1048,28 @@ function opendesktop() {
       function hidesuggestions() {
         sug.classList.remove("show");
         sugitems = [];
-        sugindex = -1;
+        sugidx = -1;
       }
 
-      function showsuggestions(list, ishistory) {
+      function showsuggestions(list, ishist) {
         sugitems = list;
-        sugindex = -1;
+        sugidx = -1;
         if (list.length == 0) {
           sug.classList.remove("show");
           return;
         }
         let html = "";
-        if (ishistory) {
+        if (ishist) {
           html +=
             '<div class="sugheader"><span>Recent searches</span><span class="sugclear">Clear</span></div>';
         }
         for (let i = 0; i < list.length; i++) {
-          let icon = "🔍";
-          if (ishistory) icon = "🕘";
+          let ic = ishist ? "🕘" : "🔍";
           html +=
             '<div class="sugitem" data-i="' +
             i +
             '"><span>' +
-            icon +
+            ic +
             "</span><span>" +
             replace(list[i]) +
             "</span></div>";
@@ -1013,11 +1085,9 @@ function opendesktop() {
           ".wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=6&search=" +
           encodeURIComponent(text);
         try {
-          let res = await fetch(url);
-          let data = await res.json();
-          if (webinput.value.trim() == text) {
-            showsuggestions(data[1] || [], false);
-          }
+          let r = await fetch(url);
+          let d = await r.json();
+          if (webinput.value.trim() == text) showsuggestions(d[1] || [], false);
         } catch (e) {
           hidesuggestions();
         }
@@ -1026,7 +1096,7 @@ function opendesktop() {
       function runsearch(text) {
         text = (text || "").trim();
         if (!text) return;
-        clearTimeout(suggesttimer);
+        clearTimeout(sugtimer);
         webinput.value = text;
         hidesuggestions();
         closeviewer();
@@ -1037,15 +1107,15 @@ function opendesktop() {
       showhome();
 
       webinput.oninput = function () {
-        clearTimeout(suggesttimer);
-        let text = webinput.value.trim();
-        if (!text) {
+        clearTimeout(sugtimer);
+        let t = webinput.value.trim();
+        if (!t) {
           showsuggestions(gethistory(), true);
           return;
         }
         hidesuggestions();
-        suggesttimer = setTimeout(function () {
-          fetchsuggestions(text);
+        sugtimer = setTimeout(() => {
+          fetchsuggestions(t);
         }, 300);
       };
 
@@ -1061,26 +1131,22 @@ function opendesktop() {
         if (e.key == "ArrowDown" || e.key == "ArrowUp") {
           if (sugitems.length == 0) return;
           e.preventDefault();
-          if (e.key == "ArrowDown") {
-            sugindex = (sugindex + 1) % sugitems.length;
-          } else {
-            sugindex = sugindex - 1;
-            if (sugindex < 0) sugindex = 0;
+          if (e.key == "ArrowDown") sugidx = (sugidx + 1) % sugitems.length;
+          else {
+            sugidx = sugidx - 1;
+            if (sugidx < 0) sugidx = 0;
           }
-          let allsug = sug.querySelectorAll(".sugitem");
-          for (let i = 0; i < allsug.length; i++) {
-            if (i == sugindex) {
-              allsug[i].classList.add("selected");
-            } else {
-              allsug[i].classList.remove("selected");
-            }
+          let all = sug.querySelectorAll(".sugitem");
+          for (let i = 0; i < all.length; i++) {
+            if (i == sugidx) all[i].classList.add("selected");
+            else all[i].classList.remove("selected");
           }
         }
         if (e.key == "Enter") {
           e.preventDefault();
-          let val = webinput.value;
-          if (sugindex >= 0) val = sugitems[sugindex];
-          runsearch(val);
+          let v = webinput.value;
+          if (sugidx >= 0) v = sugitems[sugidx];
+          runsearch(v);
         }
       };
 
@@ -1091,23 +1157,16 @@ function opendesktop() {
           return;
         }
         let el = e.target;
-        while (el && !el.classList.contains("sugitem")) {
-          el = el.parentElement;
-        }
-        if (el) {
-          runsearch(sugitems[el.getAttribute("data-i")]);
-        }
+        while (el && !el.classList.contains("sugitem")) el = el.parentElement;
+        if (el) runsearch(sugitems[el.getAttribute("data-i")]);
       };
 
-      searchbtn.onclick = function () {
-        runsearch(webinput.value);
-      };
+      searchbtn.onclick = () => runsearch(webinput.value);
 
       webresults.onclick = function (e) {
         let card = e.target;
-        while (card && !card.classList.contains("webcard")) {
+        while (card && !card.classList.contains("webcard"))
           card = card.parentElement;
-        }
         if (!card || card.getAttribute("data-external")) return;
         e.preventDefault();
         openviewer(card.href, card.querySelector("h4").textContent);
@@ -1139,7 +1198,7 @@ function opendesktop() {
           return;
         }
         web.style.display = "flex";
-        setTimeout(function () {
+        setTimeout(() => {
           web.classList.add("active");
           webinput.focus();
         }, 40);
@@ -1154,42 +1213,32 @@ function opendesktop() {
       }
 
       document.onclick = function (e) {
-        if (
-          menu &&
-          pic &&
-          !menu.contains(e.target) &&
-          !pic.contains(e.target)
-        ) {
+        if (menu && pic && !menu.contains(e.target) && !pic.contains(e.target))
           menu.classList.remove("active");
-        }
         if (
           fastpanel &&
           fastbtn &&
           !fastpanel.contains(e.target) &&
           !fastbtn.contains(e.target)
-        ) {
+        )
           closefastpanel();
-        }
         if (
           powermenu &&
           png &&
           !powermenu.contains(e.target) &&
           !png.contains(e.target)
-        ) {
+        )
           powermenu.classList.remove("active");
-        }
-        if (langselect && !langselect.contains(e.target)) {
+        if (langselect && !langselect.contains(e.target))
           langselect.classList.remove("open");
-        }
         if (
           web &&
           edgebtn &&
           web.classList.contains("active") &&
           !web.contains(e.target) &&
           !edgebtn.contains(e.target)
-        ) {
+        )
           closeweb();
-        }
       };
 
       if (switchbtn) {
@@ -1224,7 +1273,7 @@ function opendesktop() {
         outbtn.onclick = function () {
           deleteactiveaccount(user);
           document.body.style.opacity = 0;
-          setTimeout(function () {
+          setTimeout(() => {
             location.reload();
           }, 400);
         };
