@@ -62,10 +62,8 @@ async function searchcloudedge(query, webresults, lang) {
 
   let q = encodeURIComponent(text);
   let ddgurl =
-    "https://api.duckduckgo.com/?q=" +
-    q +
-    "&format=json&no_html=1&skip_disambig=1";
-  let googleurl = "https://www.google.com/search?q=" + q;
+    "https://duckduckgo.com" + q + "&format=json&no_html=1&skip_disambig=1";
+  let googleurl = "https://google.com" + q;
   let wikiurl =
     "https://" +
     lang +
@@ -209,7 +207,7 @@ function opendesktop() {
                 <button type="button" class="fs-tile wifi active" id="wifibtn">
                   <img src="assets/wifi.png" alt=""><small>Wi-Fi</small>
                 </button>
-                <button type="button" class="wifi-arrow" id="wifiarrowbtn" title="Networks">⌄</button>
+                <button type="button" class="wifi-arrow" id="wifiarrowbtn" title="Networks">›</button>
               </div>
               <button type="button" class="fs-tile bluetooth" id="btbtn">
                 <img src="assets/bluetooth.png" alt=""><small>Bluetooth</small>
@@ -234,7 +232,7 @@ function opendesktop() {
             </div>
             <div class="wifi-nearby-list" id="wifinearby"></div>
             <button type="button" class="moresettings" id="opensettingsbtn">
-              <span>More</span>
+              <span>More Wi-Fi settings</span>
             </button>
           </div>
           <div class="os-clock" id="osclock">--:--</div>
@@ -340,6 +338,7 @@ function opendesktop() {
       let fastpanel = document.getElementById("fastsettingspanel");
       let wifiarrowbtn = document.getElementById("wifiarrowbtn");
       let nearbylist = document.getElementById("wifinearby");
+      let opensettingsbtn = document.getElementById("opensettingsbtn");
       let brightslider = document.getElementById("brightslider");
       let brightval = document.getElementById("brightval");
       let pic = document.querySelector(".accountview");
@@ -364,8 +363,7 @@ function opendesktop() {
       function closefastpanel() {
         if (!fastpanel) return;
         fastpanel.classList.remove("active");
-        fastpanel.classList.remove("expanded");
-        if (nearbylist) nearbylist.classList.remove("open");
+        fastpanel.classList.remove("wifi-view");
         if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
       }
 
@@ -395,12 +393,20 @@ function opendesktop() {
         };
       }
 
-      if (wifiarrowbtn && nearbylist && fastpanel) {
+      if (wifiarrowbtn && fastpanel) {
         wifiarrowbtn.onclick = function (e) {
           e.stopPropagation();
-          let expanded = fastpanel.classList.toggle("expanded");
-          wifiarrowbtn.classList.toggle("open", expanded);
-          nearbylist.classList.toggle("open", expanded);
+          let isOpen = fastpanel.classList.toggle("wifi-view");
+          wifiarrowbtn.classList.toggle("open", isOpen);
+        };
+      }
+
+      if (opensettingsbtn) {
+        opensettingsbtn.onclick = async function (e) {
+          e.stopPropagation();
+          try {
+            await fetch("http://localhost:8085/settings/wifi");
+          } catch (err) {}
         };
       }
 
@@ -560,6 +566,97 @@ function opendesktop() {
         if (desk) desk.appendChild(el);
       }
 
+      function renderWifiPanel(wifi) {
+        if (!nearbylist || !wifi) return;
+
+        let html =
+          '<div class="wifi-header">' +
+          '<button type="button" class="wifi-back-btn" id="wifibackbtn">← Wi-Fi</button>' +
+          '<span class="wifi-status-tag">' +
+          (wifi.enabled ? "On" : "Off") +
+          "</span>" +
+          "</div>";
+
+        if (wifi.enabled && wifi.ssid && wifi.ssid !== "Disconnected") {
+          html +=
+            '<div class="wifi-connected-card">' +
+            '<div class="wifi-net-info"><strong>' +
+            replace(wifi.ssid) +
+            "</strong><span>Connected • " +
+            replace(wifi.signal) +
+            "</span></div>" +
+            '<button type="button" class="wifi-disconnect-btn" id="wifidisconnectbtn">Disconnect</button>' +
+            "</div>";
+        }
+
+        if (
+          wifi.enabled &&
+          Array.isArray(wifi.nearby) &&
+          wifi.nearby.length > 0
+        ) {
+          html += '<div class="nearby-title">Available Networks</div>';
+          for (let i = 0; i < wifi.nearby.length; i++) {
+            let net = wifi.nearby[i];
+            html +=
+              '<button type="button" class="nearby-item" data-ssid="' +
+              replace(net.name) +
+              '">' +
+              '<div class="net-left"><span class="net-dot"></span><span>' +
+              replace(net.name) +
+              "</span></div>" +
+              "<b>" +
+              replace(net.signal) +
+              "</b>" +
+              "</button>";
+          }
+        } else if (wifi.enabled) {
+          html +=
+            '<div class="nearby-empty">Searching for nearby networks...</div>';
+        } else {
+          html +=
+            '<div class="nearby-empty">Turn on Wi-Fi to see networks</div>';
+        }
+
+        nearbylist.innerHTML = html;
+
+        let backBtn = document.getElementById("wifibackbtn");
+        if (backBtn) {
+          backBtn.onclick = function (e) {
+            e.stopPropagation();
+            fastpanel.classList.remove("wifi-view");
+            if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
+          };
+        }
+
+        let discBtn = document.getElementById("wifidisconnectbtn");
+        if (discBtn) {
+          discBtn.onclick = async function (e) {
+            e.stopPropagation();
+            try {
+              await fetch("http://localhost:8085/wifi/off");
+              setTimeout(updateHardwareInfo, 800);
+            } catch (err) {}
+          };
+        }
+
+        let netBtns = nearbylist.querySelectorAll(".nearby-item");
+        for (let i = 0; i < netBtns.length; i++) {
+          netBtns[i].onclick = async function (e) {
+            e.stopPropagation();
+            let target = this.getAttribute("data-ssid");
+            if (!target) return;
+            this.querySelector("b").textContent = "Connecting...";
+            try {
+              await fetch(
+                "http://localhost:8085/wifi/connect?ssid=" +
+                  encodeURIComponent(target),
+              );
+              setTimeout(updateHardwareInfo, 1500);
+            } catch (err) {}
+          };
+        }
+      }
+
       let hwInterval = null;
 
       async function updateHardwareInfo() {
@@ -586,66 +683,7 @@ function opendesktop() {
                 '<img src="assets/wifi.png" alt=""><small>Wi-Fi Off</small>';
             }
 
-            if (nearbylist) {
-              let html =
-                '<div class="wifi-header"><button type="button" class="wifi-back-btn" id="wifibackbtn">← Wi-Fi</button></div>';
-
-              if (
-                data.wifi.enabled &&
-                data.wifi.ssid &&
-                data.wifi.ssid !== "Disconnected"
-              ) {
-                html +=
-                  '<div class="wifi-connected-card">' +
-                  "<div><strong>" +
-                  replace(data.wifi.ssid) +
-                  '</strong><div class="nearby-title">Connected, secured</div></div>' +
-                  '<button type="button" class="wifi-disconnect-btn" id="wifidisconnectbtn">Disconnect</button>' +
-                  "</div>";
-              }
-
-              if (
-                data.wifi.enabled &&
-                data.wifi.nearby &&
-                data.wifi.nearby.length > 0
-              ) {
-                html += '<div class="nearby-title">Available Networks</div>';
-                for (let i = 0; i < data.wifi.nearby.length; i++) {
-                  let net = data.wifi.nearby[i];
-                  html +=
-                    '<div class="nearby-item"><span>' +
-                    replace(net.name) +
-                    "</span><b>" +
-                    replace(net.signal) +
-                    "</b></div>";
-                }
-              } else {
-                html += '<div class="nearby-title">No networks</div>';
-              }
-
-              nearbylist.innerHTML = html;
-
-              let backBtn = document.getElementById("wifibackbtn");
-              if (backBtn) {
-                backBtn.onclick = function (e) {
-                  e.stopPropagation();
-                  fastpanel.classList.remove("expanded");
-                  nearbylist.classList.remove("open");
-                  wifiarrowbtn.classList.remove("open");
-                };
-              }
-
-              let discBtn = document.getElementById("wifidisconnectbtn");
-              if (discBtn) {
-                discBtn.onclick = async function (e) {
-                  e.stopPropagation();
-                  try {
-                    await fetch("http://localhost:8085/wifi/off");
-                    setTimeout(updateHardwareInfo, 800);
-                  } catch (err) {}
-                };
-              }
-            }
+            renderWifiPanel(data.wifi);
           }
 
           let btbtn = document.getElementById("btbtn");
@@ -1124,7 +1162,7 @@ function opendesktop() {
       document.body.classList.add("noblur");
       const bar = document.querySelector(".taskbar");
       if (bar) {
-        bar.style.bottom = "20px";
+        bar.style.bottom = "18px";
         bar.style.opacity = 1;
       }
       const edgebtn = document.querySelector(".cloudedge");

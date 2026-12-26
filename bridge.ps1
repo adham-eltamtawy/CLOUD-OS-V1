@@ -1,116 +1,115 @@
-$listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add("http://localhost:8085/")
-$listener.Start()
-Write-Host "Cloud OS Bridge (Full Control) running on http://localhost:8085/" -ForegroundColor Cyan
+$server = New-Object System.Net.HttpListener
+$server.Prefixes.Add("http://localhost:8085/")
+$server.Start()
 
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
-    Write-Warning "Run powerShell as Administrator if you want wifi on and wifi off to work"
-}
+Write-Host "Cloud OS Bridge started on port 8085..."
 
-while ($listener.IsListening) {
+while ($server.IsListening) {
     try {
-        $context = $listener.GetContext()
-        $request = $context.Request
-        $response = $context.Response
+        $ctx = $server.GetContext()
+        $req = $ctx.Request
+        $res = $ctx.Response
 
-        $response.Headers.Add("Access-Control-Allow-Origin", "*")
-        $response.Headers.Add("Access-Control-Allow-Methods", "GET, OPTIONS")
-        $response.Headers.Add("Access-Control-Allow-Headers", "Content-Type")
+        $res.Headers.Add("Access-Control-Allow-Origin", "*")
+        $res.Headers.Add("Access-Control-Allow-Methods", "GET, OPTIONS")
+        $res.Headers.Add("Access-Control-Allow-Headers", "Content-Type")
 
-        if ($request.HttpMethod -eq "OPTIONS") {
-            $response.StatusCode = 204
-            $response.Close()
+        if ($req.HttpMethod -eq "OPTIONS") {
+            $res.StatusCode = 204
+            $res.Close()
             continue
         }
 
-        $response.ContentType = "application/json; charset=utf-8"
-        $path = $request.Url.AbsolutePath.TrimEnd("/")
-        if ($path -eq "") { $path = "/" }
+        $route = $req.Url.AbsolutePath.ToLower()
 
-        $wifiAdapter = Get-NetAdapter | Where-Object {
-            $_.InterfaceDescription -match "Wi-Fi|Wireless|802\.11" -or $_.Name -match "Wi-Fi|WLAN"
-        } | Select-Object -First 1
-
-        $wifiName = "Wi-Fi 2"
-        if ($wifiAdapter) { $wifiName = $wifiAdapter.Name }
-
-        if ($path -eq "/wifi/on") {
-            try { netsh interface set interface $wifiName enabled | Out-Null } catch {}
-        }
-        elseif ($path -eq "/wifi/off") {
-            try { netsh interface set interface $wifiName disabled | Out-Null } catch {}
+        $adapter = Get-NetAdapter | Where-Object { $_.Name -like "*Wi-Fi*" -or $_.InterfaceDescription -like "*Wireless*" } | Select-Object -First 1
+        $wifiName = "Wi-Fi"
+        if ($adapter) {
+            $wifiName = $adapter.Name
         }
 
-        $adapter = $wifiAdapter
-        $wifiEnabled = $false
-        if ($adapter -ne $null -and $adapter.Status -ne "Disabled") {
-            $wifiEnabled = $true
+        if ($route -eq "/wifi/on") {
+            netsh interface set interface "$wifiName" enabled | Out-Null
         }
-
-        $ssid = "Disconnected"
-        $signal = "0%"
-        $nearbyMap = @{}
-
-        if ($wifiEnabled) {
-            try {
-                $wifiRaw = netsh wlan show interfaces 2>$null
-                $ssidMatch = $wifiRaw | Select-String "^\s*SSID\s*:\s*(.+)$" | Select-Object -First 1
-                $sigMatch  = $wifiRaw | Select-String "^\s*Signal\s*:\s*(\d+%)" | Select-Object -First 1
-
-                if ($ssidMatch -and $ssidMatch.Matches.Count -gt 0) {
-                    $ssid = $ssidMatch.Matches[0].Groups[1].Value.Trim()
-                }
-                if ($sigMatch -and $sigMatch.Matches.Count -gt 0) {
-                    $signal = $sigMatch.Matches[0].Groups[1].Value.Trim()
-                }
-            } catch {}
-
-            try {
-                $networksRaw = netsh wlan show networks mode=bssid 2>$null
-                $currentNet = ""
-                foreach ($line in $networksRaw) {
-                    if ($line -match "^\s*SSID \d+\s*:\s*(.+)$") {
-                        $currentNet = $matches[1].Trim()
-                    }
-                    elseif ($line -match "^\s*Signal\s*:\s*(\d+%)" -and -not [string]::IsNullOrWhiteSpace($currentNet)) {
-                        $sigVal = [int]($matches[1].TrimEnd("%"))
-                        if (-not $nearbyMap.ContainsKey($currentNet) -or $sigVal -gt $nearbyMap[$currentNet]) {
-                            $nearbyMap[$currentNet] = $sigVal
-                        }
-                    }
-                }
-            } catch {}
+        elseif ($route -eq "/wifi/off") {
+            netsh interface set interface "$wifiName" disabled | Out-Null
         }
-
-        $nearby = @()
-        foreach ($key in $nearbyMap.Keys) {
-            $obj = @{ name = $key; signal = "$($nearbyMap[$key])%" }
-            $nearby += $obj
-        }
-
-        $btDevices = @(
-            Get-PnpDevice -Class Bluetooth -Status OK -ErrorAction SilentlyContinue |
-                Where-Object { $_.FriendlyName -notmatch "Adapter|Enumerator|RFCOMM|Protocol" } |
-                Select-Object -ExpandProperty FriendlyName
-        )
-
-        $payload = @{
-            wifi = @{
-                enabled = $wifiEnabled
-                ssid    = $ssid
-                signal  = $signal
-                nearby  = $nearby
+        elseif ($route -eq "/wifi/connect") {
+            $ssidName = $req.QueryString["ssid"]
+            if ($ssidName) {
+                netsh wlan connect name="$ssidName" | Out-Null
             }
-            bluetooth = $btDevices
-        } | ConvertTo-Json -Depth 4 -Compress
+        }
+        elseif ($route -eq "/settings/wifi") {
+            Start-Process "ms-settings:network-wifi"
+        }
 
-        $buffer = [System.Text.Encoding]::UTF8.GetBytes($payload)
-        $response.ContentLength64 = $buffer.Length
-        $response.OutputStream.Write($buffer, 0, $buffer.Length)
-        $response.OutputStream.Close()
+        $isWifiOn = $false
+        if ($adapter -and $adapter.Status -ne "Disabled") {
+            $isWifiOn = $true
+        }
+
+        $currentSsid = "Disconnected"
+        $signalStrength = "0%"
+        $nearbyList = @()
+
+        if ($isWifiOn) {
+            $info = netsh wlan show interfaces
+            foreach ($line in $info) {
+                if ($line -match "^\s*SSID\s*:\s*(.+)") {
+                    $currentSsid = $matches[1].Trim()
+                }
+                if ($line -match "^\s*Signal\s*:\s*(\d+%)") {
+                    $signalStrength = $matches[1].Trim()
+                }
+            }
+            $scan = netsh wlan show networks mode=bssid
+            $tempName = ""
+            $addedNames = @()
+
+            foreach ($line in $scan) {
+                if ($line -match "SSID \d+\s*:\s*(.+)") {
+                    $tempName = $matches[1].Trim()
+                }
+                elseif ($line -match "Signal\s*:\s*(\d+%)" -and $tempName -ne "") {
+                    $sig = $matches[1].Trim()
+                    if ($tempName -ne $currentSsid -and ($addedNames -notcontains $tempName)) {
+                        $nearbyList += @{
+                            name = $tempName
+                            signal = $sig
+                        }
+                        $addedNames += $tempName
+                    }
+                    $tempName = ""
+                }
+            }
+        }
+        $btList = @()
+        $devices = Get-PnpDevice -Class Bluetooth -Status OK -ErrorAction SilentlyContinue
+        foreach ($dev in $devices) {
+            if ($dev.FriendlyName -notlike "*Adapter*" -and $dev.FriendlyName -notlike "*Enumerator*" -and $dev.FriendlyName -notlike "*Protocol*") {
+                $btList += $dev.FriendlyName
+            }
+        }
+
+        $data = @{
+            wifi = @{
+                enabled = $isWifiOn
+                ssid = $currentSsid
+                signal = $signalStrength
+                nearby = $nearbyList
+            }
+            bluetooth = $btList
+        }
+
+        $json = $data | ConvertTo-Json -Depth 4 -Compress
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+
+        $res.ContentType = "application/json; charset=utf-8"
+        $res.ContentLength64 = $bytes.Length
+        $res.OutputStream.Write($bytes, 0, $bytes.Length)
+        $res.OutputStream.Close()
     }
     catch {
-        Write-Host "Bridge error: $($_.Exception.Message)" -ForegroundColor Yellow
     }
 }

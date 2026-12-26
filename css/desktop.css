@@ -10,21 +10,23 @@
 
 .taskbar {
   position: fixed;
-  bottom: 20px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   width: fit-content;
   max-width: 92vw;
   height: 64px;
-  padding: 0 24px;
-  -webkit-backdrop-filter: blur(11px);
-  backdrop-filter: blur(11px);
-  border-radius: 30px;
-  box-shadow: 0 10px 28px rgba(4, 10, 22, 0.52);
+  padding: 0 20px;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   z-index: 500;
   transition:
     bottom 0.5s ease,
@@ -46,20 +48,21 @@
 
 .iconbg {
   position: relative;
-  height: 49px;
-  width: 49px;
+  height: 46px;
+  width: 46px;
   display: flex;
   align-items: center;
-  background-color: rgba(244, 248, 255, 0.56);
   justify-content: center;
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.25s ease;
   border: 2px solid transparent;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .iconbg:hover {
-  transform: translateY(-6px) scale(1.05);
+  transform: translateY(-6px) scale(1.06);
   border-color: #38bdf8;
 }
 
@@ -284,23 +287,20 @@
 
 .deskimg {
   width: 54px;
-  background-color: rgba(241, 245, 249, 0.74);
   height: 54px;
+  background: rgba(255, 255, 255, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.36);
-  transition: 0.25s;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
+  transition: 0.25s ease;
 }
 
 .deskicon:hover .deskimg {
   transform: translateY(-4px);
   border-color: #38bdf8;
-  background: rgba(14, 165, 233, 0.24);
 }
 
 .deskimg img {
@@ -1190,67 +1190,6 @@
   transition: 0.3s;
 }
 
-.brightness-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(30, 41, 59, 0.68);
-  color: #f8fafc;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.brightness-btn:hover {
-  background: rgba(14, 165, 233, 0.3);
-  border-color: #38bdf8;
-}
-
-.brightness-popup {
-  position: fixed;
-  bottom: 84px;
-  right: 24px;
-  width: 220px;
-  padding: 14px 18px;
-  background: rgba(17, 29, 54, 0.85);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  border-radius: 20px;
-  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.58);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 600;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: 0.25s;
-}
-
-.brightness-popup.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.brightness-popup input[type="range"] {
-  flex: 1;
-  cursor: pointer;
-  accent-color: #38bdf8;
-}
-
-.brightness-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: #7dd3fc;
-  min-width: 36px;
-  text-align: right;
-}
-
 .os-clock {
   color: #f8fafc;
   font-size: 14px;
@@ -1484,83 +1423,77 @@
 
 .fastsettings-panel {
   position: fixed;
-  bottom: 82px;
+  bottom: 84px;
   right: 24px;
-  width: 246px;
-  padding: 11px;
-  background: rgba(15, 28, 56, 0.88);
+  width: 310px;
+  padding: 16px;
+  background: rgba(17, 25, 46, 0.85);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  border-radius: 18px;
-  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
   display: none;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   z-index: 600;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
 .fastsettings-panel.active {
   display: flex;
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
 }
 
-.fastsettings-panel.expanded {
-  width: 276px;
-  padding: 12px;
-  background: rgba(13, 25, 48, 0.94);
-}
-
-.fastsettings-panel.expanded .fastsettings-grid,
-.fastsettings-panel.expanded .fs-brightness,
-.fastsettings-panel.expanded .moresettings {
+.fastsettings-panel.wifi-view .fastsettings-grid,
+.fastsettings-panel.wifi-view .fs-brightness,
+.fastsettings-panel.wifi-view .moresettings {
   display: none;
 }
 
 .fastsettings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
+  gap: 10px;
 }
 
 .wifi-row {
   display: flex;
   align-items: stretch;
-  gap: 4px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 41, 59, 0.6);
   min-width: 0;
 }
 
 .wifi-row .fs-tile {
   flex: 1;
   min-width: 0;
+  border: none;
+  border-radius: 0;
 }
 
 .wifi-arrow {
-  width: 26px;
+  width: 32px;
   flex-shrink: 0;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  background: rgba(30, 41, 59, 0.68);
-  color: #e2e8f0;
-  font-size: 13px;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.75);
+  color: #f8fafc;
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: 0.2s ease;
 }
 
 .wifi-arrow:hover,
 .wifi-arrow.open {
-  background: rgba(13, 148, 136, 0.36);
-  border-color: #2dd4bf;
-  color: #ffffff;
+  background: rgba(56, 189, 248, 0.35);
 }
 
 .fs-tile {
@@ -1568,21 +1501,31 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 6px;
-  border-radius: 13px;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(30, 41, 59, 0.62);
-  color: #e2e8f0;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 41, 59, 0.6);
+  color: #f1f5f9;
   cursor: pointer;
-  transition: 0.2s ease;
   overflow: hidden;
+  transition: 0.2s ease;
+}
+
+.fs-tile:hover {
+  background: rgba(51, 65, 85, 0.75);
+}
+
+.fs-tile img,
+.fs-brightness img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .fs-tile small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -1590,62 +1533,47 @@
   max-width: 100%;
 }
 
-.fs-tile img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  display: block;
-}
-
-.fs-tile:hover {
-  background: rgba(51, 65, 85, 0.75);
-  border-color: rgba(125, 211, 252, 0.45);
-}
-
 .fs-tile.active {
-  background: rgba(3, 105, 161, 0.54);
-  border-color: #38bdf8;
+  background: #0284c7;
+  border-color: rgba(186, 230, 253, 0.6);
   color: #ffffff;
 }
 
 .fs-brightness {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
-  border-radius: 12px;
-  background: rgba(24, 36, 61, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-}
-
-.fs-brightness img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  display: block;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .fs-brightness input[type="range"] {
   flex: 1;
   min-width: 0;
+  accent-color: #38bdf8;
   cursor: pointer;
-  accent-color: #f59e0b;
+}
+
+.brightness-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  min-width: 34px;
+  text-align: right;
 }
 
 .wifi-nearby-list {
   display: none;
   flex-direction: column;
-  gap: 5px;
-  max-height: 260px;
+  gap: 8px;
+  max-height: 250px;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 9px;
-  border-radius: 12px;
-  background: rgba(12, 20, 38, 0.85);
-  border: 1px solid rgba(45, 212, 191, 0.28);
 }
 
-.wifi-nearby-list.open {
+.fastsettings-panel.wifi-view .wifi-nearby-list {
   display: flex;
 }
 
@@ -1653,21 +1581,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .wifi-back-btn {
   border: none;
   background: transparent;
-  color: #f8fafc;
-  font-size: 13px;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+}
+
+.wifi-status-tag {
+  scrollbar-width: none;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .wifi-connected-card {
@@ -1675,63 +1610,117 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px;
-  border-radius: 10px;
-  background: rgba(30, 41, 59, 0.72);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(2, 132, 199, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.wifi-net-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wifi-net-info strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.wifi-net-info span {
+  font-size: 11px;
+  color: #bae6fd;
 }
 
 .wifi-disconnect-btn {
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(51, 65, 85, 0.75);
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.6);
   color: #f8fafc;
   font-size: 11px;
   cursor: pointer;
 }
 
+.wifi-disconnect-btn:hover {
+  background: #e11d48;
+  border-color: #fb7185;
+}
+
 .nearby-title {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  color: rgba(203, 213, 225, 0.72);
-  text-transform: uppercase;
+  color: #94a3b8;
+  margin-top: 2px;
 }
 
 .nearby-item {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 6px 9px;
-  border-radius: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(30, 41, 59, 0.65);
-  font-size: 12px;
   color: #f8fafc;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nearby-item:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.net-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.net-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
 }
 
 .nearby-item b {
   font-size: 11px;
-  color: #5eead4;
+  color: #7dd3fc;
+}
+
+.nearby-empty {
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 16px 0;
+}
+
+.wifi-nearby-list::-webkit-scrollbar,
+.webresults::-webkit-scrollbar,
+.suggestions::-webkit-scrollbar,
+.todolist::-webkit-scrollbar,
+.camera-gallery::-webkit-scrollbar {
+  display: none;
 }
 
 .moresettings {
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.24);
+  padding: 9px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(30, 41, 59, 0.65);
-  color: #e2e8f0;
+  color: #f8fafc;
   font-size: 12px;
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.2s;
 }
 
 .moresettings:hover {
-  background: rgba(109, 40, 217, 0.34);
-  border-color: #a78bfa;
-  color: #ffffff;
+  background: rgba(51, 65, 85, 0.85);
 }
