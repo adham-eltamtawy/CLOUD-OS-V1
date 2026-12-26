@@ -195,46 +195,48 @@ function opendesktop() {
         "beforeend",
         `<div class="desktopicons" id="desktopicons"></div>
         <div class="righttaskbar">
-         <button
-        type="button"
-        class="fastsettings-btn"
-        id="fastsettingsbtn"
-        title="Quick Settings"
-      >
-      <img class="settings" src="assets/settings.png" alt="">
-      </button>
-      <div style="display:none ; width:fit-content;" class="fastsettings-panel" id="fastsettingspanel">
-        <div class="fastsettings-grid">
-          <button type="button" class="fs-tile wifi active" id="wifibtn">
-            <span><img src="assets/wifi.png" alt="" ></span>
+          <button
+            type="button"
+            class="fastsettings-btn"
+            id="fastsettingsbtn"
+            title="Quick Settings"
+          >
+            <img class="settings" src="assets/settings.png" alt="">
           </button>
-          <button type="button" class="fs-tile bluetooth" id="btbtn">
-            <small><img src="assets/bluetooth.png" alt="" ></small>
-          </button>
-          <button type="button" class="fs-tile energysaver" id="saverbtn">
-          <img src="assets/battery-saver.png" alt="" >
-          </button>
-          <button type="button" class="fs-tile mode" id="modebtn">
-            <img src="assets/dark-light-mode.png" alt="" >
-          </button>
-        </div>
-        <div class="fs-brightness" id="brightpopup">
-          <img src="assets/brightness.png" alt="" >
-          <input
-            type="range"
-            id="brightslider"
-            min="30"
-            max="120"
-            value="100"
-          />
-          <span class="brightness-val" id="brightval">100%</span>
-          <div class="wifi-nearby-list" id="wifinearby"></div>
-          <button type="button" class="moresettings" id="opensettingsbtn">
-          <span>More</span>
-          </button>
-        </div>
-
-      </div>
+          <div class="fastsettings-panel" id="fastsettingspanel">
+            <div class="fastsettings-grid">
+              <div class="wifi-row">
+                <button type="button" class="fs-tile wifi active" id="wifibtn">
+                  <img src="assets/wifi.png" alt=""><small>Wi-Fi</small>
+                </button>
+                <button type="button" class="wifi-arrow" id="wifiarrowbtn" title="Networks">⌄</button>
+              </div>
+              <button type="button" class="fs-tile bluetooth" id="btbtn">
+                <img src="assets/bluetooth.png" alt=""><small>Bluetooth</small>
+              </button>
+              <button type="button" class="fs-tile energysaver" id="saverbtn">
+                <img src="assets/battery-saver.png" alt=""><small>Saver</small>
+              </button>
+              <button type="button" class="fs-tile mode" id="modebtn">
+                <img src="assets/dark-light-mode.png" alt=""><small>Mode</small>
+              </button>
+            </div>
+            <div class="fs-brightness" id="brightpopup">
+              <img src="assets/brightness.png" alt="">
+              <input
+                type="range"
+                id="brightslider"
+                min="30"
+                max="100"
+                value="100"
+              />
+              <span class="brightness-val" id="brightval">100%</span>
+            </div>
+            <div class="wifi-nearby-list" id="wifinearby"></div>
+            <button type="button" class="moresettings" id="opensettingsbtn">
+              <span>More</span>
+            </button>
+          </div>
           <div class="os-clock" id="osclock">--:--</div>
           <div class="accountview">
             <img src="${replace(userpic)}" onerror="this.src='assets/default-user-img.png';" />
@@ -336,6 +338,8 @@ function opendesktop() {
       let rightbar = document.querySelector(".righttaskbar");
       let fastbtn = document.getElementById("fastsettingsbtn");
       let fastpanel = document.getElementById("fastsettingspanel");
+      let wifiarrowbtn = document.getElementById("wifiarrowbtn");
+      let nearbylist = document.getElementById("wifinearby");
       let brightslider = document.getElementById("brightslider");
       let brightval = document.getElementById("brightval");
       let pic = document.querySelector(".accountview");
@@ -357,7 +361,21 @@ function opendesktop() {
       let locktimeel = document.getElementById("locktime");
       let lockdateel = document.getElementById("lockdate");
 
-      let savedbright = localStorage.getItem("cloudbrightness") || "100";
+      function closefastpanel() {
+        if (!fastpanel) return;
+        fastpanel.classList.remove("active");
+        fastpanel.classList.remove("expanded");
+        if (nearbylist) nearbylist.classList.remove("open");
+        if (wifiarrowbtn) wifiarrowbtn.classList.remove("open");
+      }
+
+      let rawBright = parseInt(
+        localStorage.getItem("cloudbrightness") || "100",
+        10,
+      );
+      let savedbright = String(
+        Math.min(100, Math.max(30, isNaN(rawBright) ? 100 : rawBright)),
+      );
       if (brightslider && brightval) {
         brightslider.value = savedbright;
         brightval.textContent = savedbright + "%";
@@ -369,20 +387,20 @@ function opendesktop() {
         fastbtn.onclick = function (e) {
           e.stopPropagation();
           if (menu) menu.classList.remove("active");
-          if (
-            fastpanel.style.display === "none" ||
-            !fastpanel.classList.contains("active")
-          ) {
-            fastpanel.style.display = "flex";
-            setTimeout(function () {
-              fastpanel.classList.add("active");
-            }, 10);
+          if (fastpanel.classList.contains("active")) {
+            closefastpanel();
           } else {
-            fastpanel.classList.remove("active");
-            setTimeout(function () {
-              fastpanel.style.display = "none";
-            }, 250);
+            fastpanel.classList.add("active");
           }
+        };
+      }
+
+      if (wifiarrowbtn && nearbylist && fastpanel) {
+        wifiarrowbtn.onclick = function (e) {
+          e.stopPropagation();
+          let expanded = fastpanel.classList.toggle("expanded");
+          wifiarrowbtn.classList.toggle("open", expanded);
+          nearbylist.classList.toggle("open", expanded);
         };
       }
 
@@ -414,10 +432,13 @@ function opendesktop() {
       if (brightslider) {
         brightslider.oninput = function () {
           document.documentElement.style.transition = "none";
-          let val = this.value;
+          let val = Math.min(
+            100,
+            Math.max(30, parseInt(this.value, 10) || 100),
+          );
           if (brightval) brightval.textContent = val + "%";
           document.documentElement.style.filter = "brightness(" + val + "%)";
-          localStorage.setItem("cloudbrightness", val);
+          localStorage.setItem("cloudbrightness", String(val));
         };
       }
 
@@ -547,7 +568,6 @@ function opendesktop() {
           let data = await res.json();
 
           let wifibtn = document.getElementById("wifibtn");
-          let nearbylist = document.getElementById("wifinearby");
 
           if (wifibtn && data.wifi) {
             if (data.wifi.enabled) {
@@ -555,9 +575,9 @@ function opendesktop() {
               let label =
                 data.wifi.ssid !== "Disconnected"
                   ? data.wifi.ssid + " (" + data.wifi.signal + ")"
-                  : "Wi-Fi On (Not Connected)";
+                  : "Wi-Fi On";
               wifibtn.innerHTML =
-                `<img src="assets/wifi.png" alt=""><small>` +
+                '<img src="assets/wifi.png" alt=""><small>' +
                 replace(label) +
                 "</small>";
             } else {
@@ -567,24 +587,63 @@ function opendesktop() {
             }
 
             if (nearbylist) {
+              let html =
+                '<div class="wifi-header"><button type="button" class="wifi-back-btn" id="wifibackbtn">← Wi-Fi</button></div>';
+
+              if (
+                data.wifi.enabled &&
+                data.wifi.ssid &&
+                data.wifi.ssid !== "Disconnected"
+              ) {
+                html +=
+                  '<div class="wifi-connected-card">' +
+                  "<div><strong>" +
+                  replace(data.wifi.ssid) +
+                  '</strong><div class="nearby-title">Connected, secured</div></div>' +
+                  '<button type="button" class="wifi-disconnect-btn" id="wifidisconnectbtn">Disconnect</button>' +
+                  "</div>";
+              }
+
               if (
                 data.wifi.enabled &&
                 data.wifi.nearby &&
                 data.wifi.nearby.length > 0
               ) {
-                let html = '<div class="nearby-title">Available Networks</div>';
+                html += '<div class="nearby-title">Available Networks</div>';
                 for (let i = 0; i < data.wifi.nearby.length; i++) {
                   let net = data.wifi.nearby[i];
                   html +=
-                    '<div class="nearby-item"><span> ' +
+                    '<div class="nearby-item"><span>' +
                     replace(net.name) +
+                    "</span><b>" +
                     replace(net.signal) +
                     "</b></div>";
                 }
-                nearbylist.innerHTML = html;
-                nearbylist.style.display = "flex";
               } else {
-                nearbylist.style.display = "none";
+                html += '<div class="nearby-title">No networks</div>';
+              }
+
+              nearbylist.innerHTML = html;
+
+              let backBtn = document.getElementById("wifibackbtn");
+              if (backBtn) {
+                backBtn.onclick = function (e) {
+                  e.stopPropagation();
+                  fastpanel.classList.remove("expanded");
+                  nearbylist.classList.remove("open");
+                  wifiarrowbtn.classList.remove("open");
+                };
+              }
+
+              let discBtn = document.getElementById("wifidisconnectbtn");
+              if (discBtn) {
+                discBtn.onclick = async function (e) {
+                  e.stopPropagation();
+                  try {
+                    await fetch("http://localhost:8085/wifi/off");
+                    setTimeout(updateHardwareInfo, 800);
+                  } catch (err) {}
+                };
               }
             }
           }
@@ -592,7 +651,7 @@ function opendesktop() {
           let btbtn = document.getElementById("btbtn");
           if (btbtn && data.bluetooth) {
             let btText =
-              data.bluetooth.length > 0 ? data.bluetooth[0] : "Bluetooth On";
+              data.bluetooth.length > 0 ? data.bluetooth[0] : "Bluetooth";
             btbtn.innerHTML =
               '<img src="assets/bluetooth.png" alt=""><small>' +
               replace(btText) +
@@ -656,8 +715,7 @@ function opendesktop() {
           powermenu.classList.remove("active");
           web.classList.remove("active");
           menu.classList.remove("active");
-          fastpanel.classList.remove("active");
-          fastpanel.style.display = "none";
+          closefastpanel();
           blackscreen.classList.add("active");
         };
       }
@@ -675,8 +733,7 @@ function opendesktop() {
           powermenu.classList.remove("active");
           web.classList.remove("active");
           menu.classList.remove("active");
-          fastpanel.classList.remove("active");
-          fastpanel.style.display = "none";
+          closefastpanel();
           blackscreen.classList.add("active");
           setTimeout(function () {
             cleanupdesktop();
@@ -981,8 +1038,7 @@ function opendesktop() {
       if (pic && menu) {
         pic.onclick = function (e) {
           e.stopPropagation();
-          fastpanel.classList.remove("active");
-          fastpanel.style.display = "none";
+          closefastpanel();
           menu.classList.toggle("active");
         };
       }
@@ -1002,8 +1058,7 @@ function opendesktop() {
           !fastpanel.contains(e.target) &&
           !fastbtn.contains(e.target)
         ) {
-          fastpanel.classList.remove("active");
-          fastpanel.style.display = "none";
+          closefastpanel();
         }
         if (
           powermenu &&
@@ -1030,8 +1085,7 @@ function opendesktop() {
       if (switchbtn) {
         switchbtn.onclick = function () {
           menu.classList.remove("active");
-          fastpanel.classList.remove("active");
-          fastpanel.style.display = "none";
+          closefastpanel();
           web.classList.remove("active");
           document.body.classList.remove("noblur");
           bar.style.bottom = "-100px";

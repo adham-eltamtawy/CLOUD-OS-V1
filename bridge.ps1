@@ -5,7 +5,7 @@ Write-Host "Cloud OS Bridge (Full Control) running on http://localhost:8085/" -F
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
-    Write-Warning "Run PowerShell as Administrator if you want /wifi/on and /wifi/off to work."
+    Write-Warning "Run powerShell as Administrator if you want wifi on and wifi off to work"
 }
 
 while ($listener.IsListening) {
@@ -28,15 +28,25 @@ while ($listener.IsListening) {
         $path = $request.Url.AbsolutePath.TrimEnd("/")
         if ($path -eq "") { $path = "/" }
 
+        $wifiAdapter = Get-NetAdapter | Where-Object {
+            $_.InterfaceDescription -match "Wi-Fi|Wireless|802\.11" -or $_.Name -match "Wi-Fi|WLAN"
+        } | Select-Object -First 1
+
+        $wifiName = "Wi-Fi 2"
+        if ($wifiAdapter) { $wifiName = $wifiAdapter.Name }
+
         if ($path -eq "/wifi/on") {
-            try { netsh interface set interface "Wi-Fi" enabled | Out-Null } catch {}
+            try { netsh interface set interface $wifiName enabled | Out-Null } catch {}
         }
         elseif ($path -eq "/wifi/off") {
-            try { netsh interface set interface "Wi-Fi" disabled | Out-Null } catch {}
+            try { netsh interface set interface $wifiName disabled | Out-Null } catch {}
         }
 
-        $adapter = Get-NetAdapter -Name "Wi-Fi" -ErrorAction SilentlyContinue
-        $wifiEnabled = ($null -ne $adapter -and $adapter.Status -ne "Disabled")
+        $adapter = $wifiAdapter
+        $wifiEnabled = $false
+        if ($adapter -ne $null -and $adapter.Status -ne "Disabled") {
+            $wifiEnabled = $true
+        }
 
         $ssid = "Disconnected"
         $signal = "0%"
@@ -75,7 +85,8 @@ while ($listener.IsListening) {
 
         $nearby = @()
         foreach ($key in $nearbyMap.Keys) {
-            $nearby += @{ name = $key; signal = "$($nearbyMap[$key])%" }
+            $obj = @{ name = $key; signal = "$($nearbyMap[$key])%" }
+            $nearby += $obj
         }
 
         $btDevices = @(
