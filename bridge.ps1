@@ -50,9 +50,81 @@ while ($server.IsListening) {
         }
         elseif ($route -eq "/wifi/connect") {
             $ssidName = $req.QueryString["ssid"]
+            $pass = $req.QueryString["pass"]
+            $connectSuccess = $false
+            $connectError = ""
+
             if ($ssidName) {
+                if ($pass) {
+                    $safeSsid = [System.Security.SecurityElement]::Escape($ssidName)
+                    $safePass = [System.Security.SecurityElement]::Escape($pass)
+                    $xml = @"
+<?xml version="1.0"?>
+<WLANProfile xmlns="http://microsoft.com">
+    <name>$safeSsid</name>
+    <SSIDConfig>
+        <SSID>
+            <name>$safeSsid</name>
+        </SSID>
+    </SSIDConfig>
+    <connectionType>ESS</connectionType>
+    <connectionMode>auto</connectionMode>
+    <MSM>
+        <security>
+            <authEncryption>
+                <authentication>WPA2PSK</authentication>
+                <encryption>AES</encryption>
+                <useOneX>false</useOneX>
+            </authEncryption>
+            <sharedKey>
+                <keyType>passPhrase</keyType>
+                <protected>false</protected>
+                <keyMaterial>$safePass</keyMaterial>
+            </sharedKey>
+        </security>
+    </MSM>
+</WLANProfile>
+"@
+                    $tempXml = "$env:TEMP\cloudos_wifi.xml"
+                    $xml | Out-File -FilePath $tempXml -Encoding UTF8
+                    netsh wlan add profile filename="$tempXml" user=all | Out-Null
+                    Remove-Item $tempXml -Force -ErrorAction SilentlyContinue
+                }
+
                 netsh wlan connect name="$ssidName" | Out-Null
+                Start-Sleep -Seconds 4
+
+                $checkInfo = netsh wlan show interfaces
+                $stateLine = ($checkInfo | Select-String "^\s*State\s*:\s*(.+)")
+                $ssidLine = ($checkInfo | Select-String "^\s*SSID\s*:\s*(.+)")
+
+                if ($stateLine -and $ssidLine) {
+                    $st = $stateLine.Matches[0].Groups[1].Value.Trim()
+                    $cur = $ssidLine.Matches[0].Groups[1].Value.Trim()
+                    if ($st -eq "connected" -and $cur -eq $ssidName) {
+                        $connectSuccess = $true
+                    }
+                }
+
+                if (-not $connectSuccess) {
+                    $connectError = "Wrong password or connection failed"
+                    if ($pass) {
+                        netsh wlan delete profile name="$ssidName" | Out-Null
+                    }
+                }
             }
+
+            $resObj = @{
+                success = $connectSuccess
+                error = $connectError
+            } | ConvertTo-Json -Compress
+
+            $bytes = [System.Text.Encoding]::UTF8.GetBytes($resObj)
+            $res.ContentType = "application/json; charset=utf-8"
+            $res.ContentLength64 = $bytes.Length
+            $res.OutputStream.Write($bytes, 0, $bytes.Length)
+            $res.OutputStream.Close()
+            continue
         }
         elseif ($route -eq "/settings/wifi") {
             Start-Process "ms-settings:network-wifi"
@@ -65,6 +137,13 @@ while ($server.IsListening) {
             if ($btRadio) {
                 Await ($btRadio.SetStateAsync($targetState)) ([Windows.Devices.Radios.RadioAccessStatus]) | Out-Null
             }
+        }
+        elseif ($route -eq "/bluetooth/connect") {
+            $devId = $req.QueryString["id"]
+            if ($devId) {
+                Enable-PnpDevice -InstanceId $devId -Confirm:$false -ErrorAction SilentlyContinue
+            }
+            Start-Process "ms-settings:bluetooth"
         }
         elseif ($route -eq "/settings/bluetooth") {
             Start-Process "ms-settings:bluetooth"
@@ -121,10 +200,15 @@ while ($server.IsListening) {
 
         $btList = @()
         if ($isBtOn) {
-            $devices = Get-PnpDevice -Class Bluetooth -Status OK -ErrorAction SilentlyContinue
+            $devices = Get-PnpDevice -Class Bluetooth -ErrorAction SilentlyContinue
             foreach ($dev in $devices) {
                 if ($dev.FriendlyName -and $dev.FriendlyName -notlike "*Adapter*" -and $dev.FriendlyName -notlike "*Enumerator*" -and $dev.FriendlyName -notlike "*Protocol*" -and $dev.FriendlyName -notlike "*Radio*") {
-                    $btList += $dev.FriendlyName
+                    $isConnected = ($dev.Status -eq "OK")
+                    $btList += @{
+                        name = $dev.FriendlyName
+                        id = $dev.InstanceId
+                        connected = $isConnected
+                    }
                 }
             }
         }
