@@ -1724,3 +1724,31 @@
 .moresettings:hover {
   background: rgba(51, 65, 85, 0.85);
 }
+
+.fastsettings-panel.bt-view .fastsettings-grid,
+.fastsettings-panel.bt-view .fs-brightness,
+.fastsettings-panel.bt-view #wifinearby {
+  display: none;
+}
+
+.fastsettings-panel.bt-view #btnearby {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slidePanelIn 0.25s ease forwards;
+}
+
+#btnearby {
+  display: none;
+}
+
+@keyframes slidePanelIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

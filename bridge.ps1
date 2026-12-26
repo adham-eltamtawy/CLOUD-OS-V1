@@ -4,6 +4,20 @@ $server.Start()
 
 Write-Host "Cloud OS Bridge started on port 8085..."
 
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
+
+function Await($WinRtTask, $ResultType) {
+    $asTask = $asTaskGeneric.MakeGenericMethod($ResultType)
+    $netTask = $asTask.Invoke($null, @($WinRtTask))
+    $netTask.Wait(-1) | Out-Null
+    $netTask.Result
+}
+
+[Windows.Devices.Radios.Radio,Windows.System.Devices,ContentType=WindowsRuntime] | Out-Null
+[Windows.Devices.Radios.RadioAccessStatus,Windows.System.Devices,ContentType=WindowsRuntime] | Out-Null
+[Windows.Devices.Radios.RadioState,Windows.System.Devices,ContentType=WindowsRuntime] | Out-Null
+
 while ($server.IsListening) {
     try {
         $ctx = $server.GetContext()
@@ -43,6 +57,18 @@ while ($server.IsListening) {
         elseif ($route -eq "/settings/wifi") {
             Start-Process "ms-settings:network-wifi"
         }
+        elseif ($route -eq "/bluetooth/on" -or $route -eq "/bluetooth/off") {
+            $targetState = if ($route -eq "/bluetooth/on") { [Windows.Devices.Radios.RadioState]::On } else { [Windows.Devices.Radios.RadioState]::Off }
+            Await ([Windows.Devices.Radios.Radio]::RequestAccessAsync()) ([Windows.Devices.Radios.RadioAccessStatus]) | Out-Null
+            $radios = Await ([Windows.Devices.Radios.Radio]::GetRadiosAsync()) ([System.Collections.Generic.IReadOnlyList[Windows.Devices.Radios.Radio]])
+            $btRadio = $radios | Where-Object { $_.Kind -eq 'Bluetooth' } | Select-Object -First 1
+            if ($btRadio) {
+                Await ($btRadio.SetStateAsync($targetState)) ([Windows.Devices.Radios.RadioAccessStatus]) | Out-Null
+            }
+        }
+        elseif ($route -eq "/settings/bluetooth") {
+            Start-Process "ms-settings:bluetooth"
+        }
 
         $isWifiOn = $false
         if ($adapter -and $adapter.Status -ne "Disabled") {
@@ -63,6 +89,7 @@ while ($server.IsListening) {
                     $signalStrength = $matches[1].Trim()
                 }
             }
+
             $scan = netsh wlan show networks mode=bssid
             $tempName = ""
             $addedNames = @()
@@ -84,11 +111,21 @@ while ($server.IsListening) {
                 }
             }
         }
+
+        $isBtOn = $false
+        $radiosCheck = Await ([Windows.Devices.Radios.Radio]::GetRadiosAsync()) ([System.Collections.Generic.IReadOnlyList[Windows.Devices.Radios.Radio]])
+        $btCheck = $radiosCheck | Where-Object { $_.Kind -eq 'Bluetooth' } | Select-Object -First 1
+        if ($btCheck -and $btCheck.State -eq [Windows.Devices.Radios.RadioState]::On) {
+            $isBtOn = $true
+        }
+
         $btList = @()
-        $devices = Get-PnpDevice -Class Bluetooth -Status OK -ErrorAction SilentlyContinue
-        foreach ($dev in $devices) {
-            if ($dev.FriendlyName -notlike "*Adapter*" -and $dev.FriendlyName -notlike "*Enumerator*" -and $dev.FriendlyName -notlike "*Protocol*") {
-                $btList += $dev.FriendlyName
+        if ($isBtOn) {
+            $devices = Get-PnpDevice -Class Bluetooth -Status OK -ErrorAction SilentlyContinue
+            foreach ($dev in $devices) {
+                if ($dev.FriendlyName -and $dev.FriendlyName -notlike "*Adapter*" -and $dev.FriendlyName -notlike "*Enumerator*" -and $dev.FriendlyName -notlike "*Protocol*" -and $dev.FriendlyName -notlike "*Radio*") {
+                    $btList += $dev.FriendlyName
+                }
             }
         }
 
@@ -99,7 +136,10 @@ while ($server.IsListening) {
                 signal = $signalStrength
                 nearby = $nearbyList
             }
-            bluetooth = $btList
+            bluetooth = @{
+                enabled = $isBtOn
+                devices = $btList
+            }
         }
 
         $json = $data | ConvertTo-Json -Depth 4 -Compress
@@ -110,6 +150,5 @@ while ($server.IsListening) {
         $res.OutputStream.Write($bytes, 0, $bytes.Length)
         $res.OutputStream.Close()
     }
-    catch {
-    }
+    catch {}
 }
