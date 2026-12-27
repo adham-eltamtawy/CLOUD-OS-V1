@@ -40,6 +40,8 @@ let defaultapps = [
   { id: "todo", name: "Tasks", icon: "assets/tasks.png" },
   { id: "clock", name: "Clock", icon: "assets/clock.png" },
   { id: "camera", name: "Camera", icon: "assets/camera.png" },
+  { id: "settings", name: "Settings", icon: "assets/settings.png" },
+  { id: "filexplorer", name: "File Explorer", icon: "assets/explorer.png" },
   {
     name: "Ghost",
     icon: "assets/G.png",
@@ -240,6 +242,46 @@ function savetasks(user, tasks) {
   localStorage.setItem(getuserkey("cloudtodo", user), JSON.stringify(tasks));
 }
 
+function getgallery(user) {
+  let savedpic = localStorage.getItem(getuserkey("cloudgallery", user));
+
+  if (savedpic) {
+    return JSON.parse(savedpic);
+  } else {
+    return [];
+  }
+
+  function savegalleryphoto(user, name, source, dataurl) {
+    let list = getgallery(user);
+    let newphoto = {
+      id: String(Date.now()),
+      name: name,
+      source: source,
+      dataurl: dataurl,
+    };
+    list.unshift(newphoto);
+    if (list.length > 20) {
+      list = list.slice(0, 20);
+    }
+    localStorage.setItem(
+      getuserkey("cloudgallery", user),
+      JSON.stringify(list),
+    );
+    function deletegalleryphoto(user, id) {
+      let list = getgallery(user);
+      let newlist = [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id != id) {
+          newlist.push(list[i]);
+        }
+      }
+    }
+    localStorage.setItem(
+      getuserkey("cloudgallery", user),
+      JSON.stringify(newlist),
+    );
+  }
+}
 let builtinapps = [
   { id: "notes", name: "Notes", img: "assets/notes.png" },
   { id: "calc", name: "Calculator", img: "assets/calculator.png" },
@@ -249,4 +291,5 @@ let builtinapps = [
   { id: "clock", name: "Clock", img: "assets/clock.png" },
   { id: "camera", name: "Camera", img: "assets/camera.png" },
   { id: "settings", name: "Settings", img: "assets/settings.png" },
+  { id: "explorer", name: "File Explorer", img: "assets/explorer.png" },
 ];
