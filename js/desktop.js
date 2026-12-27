@@ -388,7 +388,7 @@ function opendesktop() {
             wifiarrowbtn.classList.add("open");
             if (opensettingsbtn)
               opensettingsbtn.querySelector("span").textContent =
-                "More Wi-Fi settings";
+                "More settings";
           } else {
             wifiarrowbtn.classList.remove("open");
           }
@@ -405,9 +405,6 @@ function opendesktop() {
           let open = fastpanel.classList.toggle("bt-view");
           if (open) {
             btarrowbtn.classList.add("open");
-            if (opensettingsbtn)
-              opensettingsbtn.querySelector("span").textContent =
-                "Add or manage Bluetooth";
           } else {
             btarrowbtn.classList.remove("open");
           }
@@ -415,14 +412,10 @@ function opendesktop() {
       }
 
       if (opensettingsbtn) {
-        opensettingsbtn.onclick = async function (e) {
+        opensettingsbtn.onclick = function (e) {
           e.stopPropagation();
-          let route = fastpanel.classList.contains("bt-view")
-            ? "/settings/bluetooth"
-            : "/settings/wifi";
-          try {
-            await fetch("http://localhost:8085" + route);
-          } catch (err) {}
+          closefastpanel();
+          openappwindow("settings", user);
         };
       }
 

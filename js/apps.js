@@ -402,6 +402,96 @@ function buildcam(body) {
   };
 }
 
+function buildsettings(body, user) {
+  let savedb = localStorage.getItem("cloudbrightness") || "100";
+  let userpic = (user && user.picture) || "assets/default-user-img.png";
+  let username = (user && user.name) || "Guest";
+  let useremail = (user && user.email) || "guest account";
+
+  body.innerHTML =
+    '<div class="settings-app">' +
+    '<div class="settings-sidebar">' +
+    '<button type="button" class="set-tab active" data-tab="general">Display</button>' +
+    '<button type="button" class="set-tab" data-tab="account">Account</button>' +
+    '<button type="button" class="set-tab" data-tab="about">About OS</button>' +
+    "</div>" +
+    '<div class="settings-content">' +
+    '<div class="set-pane active" id="pane-general">' +
+    "<h3>Display & Brightness</h3>" +
+    '<div class="settings-card">' +
+    '<label>Screen Brightness: <b id="setbrightval">' +
+    savedb +
+    "%</b></label>" +
+    '<input type="range" id="setbrightslider" min="30" max="100" value="' +
+    savedb +
+    '" />' +
+    "</div>" +
+    "</div>" +
+    '<div class="set-pane" id="pane-account">' +
+    "<h3>User Profile</h3>" +
+    '<div class="settings-card settings-profile">' +
+    '<img src="' +
+    replace(userpic) +
+    '" onerror="this.src=\'assets/default-user-img.png\';" alt="User" />' +
+    '<div class="settings-user-info">' +
+    '<div class="settings-username">' +
+    replace(username) +
+    "</div>" +
+    '<div class="settings-useremail">' +
+    replace(useremail) +
+    "</div>" +
+    "</div>" +
+    "</div>" +
+    "</div>" +
+    '<div class="set-pane" id="pane-about">' +
+    "<h3>Cloud OS Specifications</h3>" +
+    '<div class="settings-card settings-specs">' +
+    "<div><b>System:</b> Cloud OS Web Edition</div>" +
+    "<div><b>CPU Cores:</b> " +
+    (navigator.hardwareConcurrency || "N/A") +
+    "</div>" +
+    "<div><b>Memory:</b> " +
+    (navigator.deviceMemory || "N/A") +
+    " GB</div>" +
+    "<div><b>Resolution:</b> " +
+    window.screen.width +
+    " × " +
+    window.screen.height +
+    "</div>" +
+    "</div>" +
+    "</div>" +
+    "</div>" +
+    "</div>";
+
+  let tabs = body.querySelectorAll(".set-tab");
+  let panes = body.querySelectorAll(".set-pane");
+  for (let i = 0; i < tabs.length; i++) {
+    tabs[i].onclick = function () {
+      for (let j = 0; j < tabs.length; j++) {
+        tabs[j].style.background = "transparent";
+        panes[j].style.display = "none";
+      }
+      this.style.background = "rgba(255,255,255,0.15)";
+      let target = body.querySelector("#pane-" + this.getAttribute("data-tab"));
+      if (target) target.style.display = "block";
+    };
+  }
+  let slider = body.querySelector("#setbrightslider");
+  let valtext = body.querySelector("#setbrightval");
+  if (slider) {
+    slider.oninput = function () {
+      let v = this.value;
+      valtext.textContent = v + "%";
+      document.documentElement.style.filter = "brightness(" + v + "%)";
+      localStorage.setItem("cloudbrightness", v);
+      let quickSlider = document.getElementById("brightslider");
+      let quickVal = document.getElementById("brightval");
+      if (quickSlider) quickSlider.value = v;
+      if (quickVal) quickVal.textContent = v + "%";
+    };
+  }
+}
+
 function addpoint(id, isopen) {
   let icon = document.querySelector('.iconbg[data-app="' + id + '"]');
   if (icon) {
@@ -455,13 +545,54 @@ function openappwindow(id, user) {
     '<div class="winbody"></div>';
 
   let winsize = {
-    notes: { w: "50vw", h: "70vh" },
-    calc: { w: "50vw", h: "70vh" },
-    clock: { w: "50vw", h: "70vh" },
-    todo: { w: "50vw", h: "70vh" },
-    paint: { w: "50vw", h: "70vh" },
-    timer: { w: "50vw", h: "70vh" },
-    camera: { w: "50vw", h: "70vh" },
+    notes: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    calc: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    clock: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    todo: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    paint: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    timer: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    camera: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
+    settings: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+    },
   };
 
   let size = winsize[id] || { w: "50vw", h: "70vh" };
@@ -486,6 +617,7 @@ function openappwindow(id, user) {
   if (id == "paint") buildpaint(body);
   if (id == "timer") buildtimer(body);
   if (id == "camera") buildcam(body);
+  if (id == "settings") buildsettings(body, user);
   openwins[id] = { el: win };
 
   let ismax = false;

@@ -248,4 +248,5 @@ let builtinapps = [
   { id: "todo", name: "Tasks", img: "assets/tasks.png" },
   { id: "clock", name: "Clock", img: "assets/clock.png" },
   { id: "camera", name: "Camera", img: "assets/camera.png" },
+  { id: "settings", name: "Settings", img: "assets/settings.png" },
 ];
