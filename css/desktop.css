@@ -227,7 +227,7 @@ body::-webkit-scrollbar {
   box-shadow: 0 8px 24px rgba(2, 5, 18, 0.45);
   color: #f4f8fc;
   cursor: pointer;
-  z-index: 550;
+  z-index: 10;
   transition: 0.3s ease;
 }
 

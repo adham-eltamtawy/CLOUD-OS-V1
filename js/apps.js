@@ -550,48 +550,56 @@ function openappwindow(id, user) {
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     calc: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     clock: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     todo: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     paint: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     timer: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     camera: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
     settings: {
       w: "100vw",
       h: "calc(100vh - 85px)",
       top: "0px",
       left: "0px",
+      zIndex: "50",
     },
   };
 
@@ -601,8 +609,8 @@ function openappwindow(id, user) {
   win.style.width = size.w;
   win.style.height = size.h;
 
-  let startleft = 190 + step * 30 + "px";
-  let starttop = 110 + step * 30 + "px";
+  let startleft = size.left || 190 + step * 30 + "px";
+  let starttop = size.top || 110 + step * 30 + "px";
   win.style.left = startleft;
   win.style.top = starttop;
 
