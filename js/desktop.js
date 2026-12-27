@@ -58,8 +58,10 @@ async function searchcloudedge(query, webresults, lang) {
 
   let q = encodeURIComponent(txt);
   let ddgurl =
-    "https://duckduckgo.com" + q + "&format=json&no_html=1&skip_disambig=1";
-  let googleurl = "https://google.com" + q;
+    "https://api.duckduckgo.com/?q=" +
+    q +
+    "&format=json&no_html=1&skip_disambig=1";
+  let googleurl = "https://www.google.com/search?q=" + q;
   let wikiurl =
     "https://" +
     lang +
