@@ -254,7 +254,7 @@ function getgallery(user) {
   function savegalleryphoto(user, name, source, dataurl) {
     let list = getgallery(user);
     let newphoto = {
-      id: String(Date.now()),
+      id: String(Date.now()) + "_" + Math.floor(Math.random() * 1000),
       name: name,
       source: source,
       dataurl: dataurl,
@@ -263,21 +263,23 @@ function getgallery(user) {
     if (list.length > 20) {
       list = list.slice(0, 20);
     }
-    localStorage.setItem(
-      getuserkey("cloudgallery", user),
-      JSON.stringify(list),
-    );
-    function deletegalleryphoto(user, id) {
-      let list = getgallery(user);
-      let newlist = [];
-      for (let i = 0; i < list.length; i++) {
-        if (list[i].id != id) {
-          newlist.push(list[i]);
-        }
+    try {
+      localStorage.setItem(
+        getuserkey("cloudgallery", user),
+        JSON.stringify(list),
+      );
+    } catch (e) {}
+  }
+  function deletegalleryphoto(user, id) {
+    let list = getgallery(user);
+    let newlist = [];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].id != id) {
+        newlist.push(list[i]);
       }
     }
-    localStorage.setItem(
-      getuserkey("cloudgallery", user),
+    localStorage.getItem(
+      getItem("cloudgallery", user),
       JSON.stringify(newlist),
     );
   }

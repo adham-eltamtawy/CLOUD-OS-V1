@@ -375,390 +375,387 @@ function buildfilexplorer(body, user) {
   const searchEl = body.querySelector("#explorerSearch");
   let currentView = "home";
 
-
-function getStorageItems() {
+  function getStorageItems() {
     const protectedKeys = new Set([
       typeof accountskey !== "undefined" ? accountskey : "accounts",
       typeof lastkey !== "undefined" ? lastkey : "last",
       typeof olderkey !== "undefined" ? olderkey : "older",
       typeof activekey !== "undefined" ? activekey : "activeaccount",
     ]);
+  }
 
+  function buildcam(body) {
+    body.innerHTML =
+      '<div class="camera-app">' +
+      '<video id="video" autoplay playsinline></video>' +
+      '<canvas id="photocanvas" style="display: none;"></canvas>' +
+      '<p class="cammsg" style="color: #ff6b6b; text-align: center; padding: 20px; display: none;">Unable to connect with camera</p>' +
+      '<div class="camera-controls">' +
+      '<button type="button" id="captureBtn" disabled>Take Photo</button>' +
+      "</div>" +
+      '<div id="gallery" class="camera-gallery"></div>' +
+      "</div>";
 
+    let video = body.querySelector("#video");
+    let canvas = body.querySelector("#photocanvas");
+    let capturebtn = body.querySelector("#captureBtn");
+    let gallery = body.querySelector("#gallery");
+    let msg = body.querySelector(".cammsg");
 
+    let timer = setInterval(function () {
+      navigator.mediaDevices
+        .getUserMedia({ video: true, audio: false })
+        .then(function (stream) {
+          video.style.display = "block";
+          msg.style.display = "none";
+          video.srcObject = stream;
+          capturebtn.disabled = false;
+          body._camStream = stream;
+          clearInterval(timer);
+          body._camTimer = null;
+        })
+        .catch(function (err) {
+          video.style.display = "none";
+          msg.style.display = "block";
+          console.error(err);
+        });
+    }, 1000);
 
+    body._camTimer = timer;
 
-}
+    capturebtn.onclick = function () {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      let ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-function buildcam(body) {
-  body.innerHTML =
-    '<div class="camera-app">' +
-    '<video id="video" autoplay playsinline></video>' +
-    '<canvas id="photocanvas" style="display: none;"></canvas>' +
-    '<p class="cammsg" style="color: #ff6b6b; text-align: center; padding: 20px; display: none;">Unable to connect with camera</p>' +
-    '<div class="camera-controls">' +
-    '<button type="button" id="captureBtn" disabled>Take Photo</button>' +
-    "</div>" +
-    '<div id="gallery" class="camera-gallery"></div>' +
-    "</div>";
-
-  let video = body.querySelector("#video");
-  let canvas = body.querySelector("#photocanvas");
-  let capturebtn = body.querySelector("#captureBtn");
-  let gallery = body.querySelector("#gallery");
-  let msg = body.querySelector(".cammsg");
-
-  let timer = setInterval(function () {
-    navigator.mediaDevices
-      .getUserMedia({ video: true, audio: false })
-      .then(function (stream) {
-        video.style.display = "block";
-        msg.style.display = "none";
-        video.srcObject = stream;
-        capturebtn.disabled = false;
-        body._camStream = stream;
-        clearInterval(timer);
-        body._camTimer = null;
-      })
-      .catch(function (err) {
-        video.style.display = "none";
-        msg.style.display = "block";
-        console.error(err);
-      });
-  }, 1000);
-
-  body._camTimer = timer;
-
-  capturebtn.onclick = function () {
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    let ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-    let img = document.createElement("img");
-    img.src = canvas.toDataURL("image/png");
-    img.onclick = function () {
-      let link = document.createElement("a");
-      link.href = img.src;
-      link.download = "photo.png";
-      link.click();
+      let img = document.createElement("img");
+      img.src = canvas.toDataURL("image/png");
+      img.onclick = function () {
+        let link = document.createElement("a");
+        link.href = img.src;
+        link.download = "photo.png";
+        link.click();
+      };
+      gallery.prepend(img);
     };
-    gallery.prepend(img);
-  };
-}
+  }
 
-function buildsettings(body, user) {
-  let savedb = localStorage.getItem("cloudbrightness") || "100";
-  let userpic = (user && user.picture) || "assets/default-user-img.png";
-  let username = (user && user.name) || "Guest";
-  let useremail = (user && user.email) || "guest account";
+  function buildsettings(body, user) {
+    let savedb = localStorage.getItem("cloudbrightness") || "100";
+    let userpic = (user && user.picture) || "assets/default-user-img.png";
+    let username = (user && user.name) || "Guest";
+    let useremail = (user && user.email) || "guest account";
 
-  body.innerHTML =
-    '<div class="settings-app">' +
-    '<div class="settings-sidebar">' +
-    '<button type="button" class="set-tab active" data-tab="general">Display</button>' +
-    '<button type="button" class="set-tab" data-tab="account">Account</button>' +
-    '<button type="button" class="set-tab" data-tab="about">About OS</button>' +
-    "</div>" +
-    '<div class="settings-content">' +
-    '<div class="set-pane active" id="pane-general">' +
-    "<h3>Display & Brightness</h3>" +
-    '<div class="settings-card">' +
-    '<label>Screen Brightness: <b id="setbrightval">' +
-    savedb +
-    "%</b></label>" +
-    '<input type="range" id="setbrightslider" min="30" max="100" value="' +
-    savedb +
-    '" />' +
-    "</div>" +
-    "</div>" +
-    '<div class="set-pane" id="pane-account">' +
-    "<h3>User Profile</h3>" +
-    '<div class="settings-card settings-profile">' +
-    '<img src="' +
-    replace(userpic) +
-    '" onerror="this.src=\'assets/default-user-img.png\';" alt="User" />' +
-    '<div class="settings-user-info">' +
-    '<div class="settings-username">' +
-    replace(username) +
-    "</div>" +
-    '<div class="settings-useremail">' +
-    replace(useremail) +
-    "</div>" +
-    "</div>" +
-    "</div>" +
-    "</div>" +
-    '<div class="set-pane" id="pane-about">' +
-    "<h3>Cloud OS Specifications</h3>" +
-    '<div class="settings-card settings-specs">' +
-    "<div><b>System:</b> Cloud OS Web Edition</div>" +
-    "<div><b>CPU Cores:</b> " +
-    (navigator.hardwareConcurrency || "N/A") +
-    "</div>" +
-    "<div><b>Memory:</b> " +
-    (navigator.deviceMemory || "N/A") +
-    " GB</div>" +
-    "<div><b>Resolution:</b> " +
-    window.screen.width +
-    " × " +
-    window.screen.height +
-    "</div>" +
-    "</div>" +
-    "</div>" +
-    "</div>" +
-    "</div>";
+    body.innerHTML =
+      '<div class="settings-app">' +
+      '<div class="settings-sidebar">' +
+      '<button type="button" class="set-tab active" data-tab="general">Display</button>' +
+      '<button type="button" class="set-tab" data-tab="account">Account</button>' +
+      '<button type="button" class="set-tab" data-tab="about">About OS</button>' +
+      "</div>" +
+      '<div class="settings-content">' +
+      '<div class="set-pane active" id="pane-general">' +
+      "<h3>Display & Brightness</h3>" +
+      '<div class="settings-card">' +
+      '<label>Screen Brightness: <b id="setbrightval">' +
+      savedb +
+      "%</b></label>" +
+      '<input type="range" id="setbrightslider" min="30" max="100" value="' +
+      savedb +
+      '" />' +
+      "</div>" +
+      "</div>" +
+      '<div class="set-pane" id="pane-account">' +
+      "<h3>User Profile</h3>" +
+      '<div class="settings-card settings-profile">' +
+      '<img src="' +
+      replace(userpic) +
+      '" onerror="this.src=\'assets/default-user-img.png\';" alt="User" />' +
+      '<div class="settings-user-info">' +
+      '<div class="settings-username">' +
+      replace(username) +
+      "</div>" +
+      '<div class="settings-useremail">' +
+      replace(useremail) +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="set-pane" id="pane-about">' +
+      "<h3>Cloud OS Specifications</h3>" +
+      '<div class="settings-card settings-specs">' +
+      "<div><b>System:</b> Cloud OS Web Edition</div>" +
+      "<div><b>CPU Cores:</b> " +
+      (navigator.hardwareConcurrency || "N/A") +
+      "</div>" +
+      "<div><b>Memory:</b> " +
+      (navigator.deviceMemory || "N/A") +
+      " GB</div>" +
+      "<div><b>Resolution:</b> " +
+      window.screen.width +
+      " × " +
+      window.screen.height +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>";
 
-  let tabs = body.querySelectorAll(".set-tab");
-  let panes = body.querySelectorAll(".set-pane");
-  for (let i = 0; i < tabs.length; i++) {
-    tabs[i].onclick = function () {
-      for (let j = 0; j < tabs.length; j++) {
-        tabs[j].style.background = "transparent";
-        panes[j].style.display = "none";
+    let tabs = body.querySelectorAll(".set-tab");
+    let panes = body.querySelectorAll(".set-pane");
+    for (let i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function () {
+        for (let j = 0; j < tabs.length; j++) {
+          tabs[j].style.background = "transparent";
+          panes[j].style.display = "none";
+        }
+        this.style.background = "rgba(255,255,255,0.15)";
+        let target = body.querySelector(
+          "#pane-" + this.getAttribute("data-tab"),
+        );
+        if (target) target.style.display = "block";
+      };
+    }
+    let slider = body.querySelector("#setbrightslider");
+    let valtext = body.querySelector("#setbrightval");
+    if (slider) {
+      slider.oninput = function () {
+        let v = this.value;
+        valtext.textContent = v + "%";
+        document.documentElement.style.filter = "brightness(" + v + "%)";
+        localStorage.setItem("cloudbrightness", v);
+        let quickSlider = document.getElementById("brightslider");
+        let quickVal = document.getElementById("brightval");
+        if (quickSlider) quickSlider.value = v;
+        if (quickVal) quickVal.textContent = v + "%";
+      };
+    }
+  }
+
+  function addpoint(id, isopen) {
+    let icon = document.querySelector('.iconbg[data-app="' + id + '"]');
+    if (icon) {
+      if (isopen == true) {
+        icon.classList.add("running");
+      } else {
+        icon.classList.remove("running");
       }
-      this.style.background = "rgba(255,255,255,0.15)";
-      let target = body.querySelector("#pane-" + this.getAttribute("data-tab"));
-      if (target) target.style.display = "block";
-    };
-  }
-  let slider = body.querySelector("#setbrightslider");
-  let valtext = body.querySelector("#setbrightval");
-  if (slider) {
-    slider.oninput = function () {
-      let v = this.value;
-      valtext.textContent = v + "%";
-      document.documentElement.style.filter = "brightness(" + v + "%)";
-      localStorage.setItem("cloudbrightness", v);
-      let quickSlider = document.getElementById("brightslider");
-      let quickVal = document.getElementById("brightval");
-      if (quickSlider) quickSlider.value = v;
-      if (quickVal) quickVal.textContent = v + "%";
-    };
-  }
-}
-
-function addpoint(id, isopen) {
-  let icon = document.querySelector('.iconbg[data-app="' + id + '"]');
-  if (icon) {
-    if (isopen == true) {
-      icon.classList.add("running");
-    } else {
-      icon.classList.remove("running");
     }
   }
-}
 
-function openappwindow(id, user) {
-  addpoint(id, true);
-  if (openwins[id]) {
-    openwins[id].el.style.display = "flex";
-    bringtofront(openwins[id].el);
-    return;
-  }
-
-  let app = null;
-  for (let i = 0; i < builtinapps.length; i++) {
-    if (builtinapps[i].id == id) {
-      app = builtinapps[i];
-      break;
+  function openappwindow(id, user) {
+    addpoint(id, true);
+    if (openwins[id]) {
+      openwins[id].el.style.display = "flex";
+      bringtofront(openwins[id].el);
+      return;
     }
-  }
-  if (!app) return;
 
-  let win = document.createElement("div");
-  win.className = "appwin";
+    let app = null;
+    for (let i = 0; i < builtinapps.length; i++) {
+      if (builtinapps[i].id == id) {
+        app = builtinapps[i];
+        break;
+      }
+    }
+    if (!app) return;
 
-  let iconhtml = app.img
-    ? '<img src="' + app.img + '" alt="" />'
-    : app.svg || "";
-  let tintstyle = app.tint ? ' style="color:' + app.tint + '"' : "";
+    let win = document.createElement("div");
+    win.className = "appwin";
 
-  win.innerHTML =
-    '<div class="wintitle">' +
-    '<span class="winicon"' +
-    tintstyle +
-    ">" +
-    iconhtml +
-    "</span>" +
-    '<span class="wintext">' +
-    app.name +
-    "</span>" +
-    '<button type="button" class="winsmallclose">-</button>' +
-    '<button type="button" class="winmax">□</button>' +
-    '<button type="button" class="winclose">×</button>' +
-    "</div>" +
-    '<div class="winbody"></div>';
+    let iconhtml = app.img
+      ? '<img src="' + app.img + '" alt="" />'
+      : app.svg || "";
+    let tintstyle = app.tint ? ' style="color:' + app.tint + '"' : "";
 
-  let winsize = {
-    notes: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    calc: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    clock: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    todo: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    paint: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    timer: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    camera: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-    settings: {
-      w: "100vw",
-      h: "calc(100vh - 85px)",
-      top: "0px",
-      left: "0px",
-      zIndex: "50",
-    },
-  };
+    win.innerHTML =
+      '<div class="wintitle">' +
+      '<span class="winicon"' +
+      tintstyle +
+      ">" +
+      iconhtml +
+      "</span>" +
+      '<span class="wintext">' +
+      app.name +
+      "</span>" +
+      '<button type="button" class="winsmallclose">-</button>' +
+      '<button type="button" class="winmax">□</button>' +
+      '<button type="button" class="winclose">×</button>' +
+      "</div>" +
+      '<div class="winbody"></div>';
 
-  let size = winsize[id] || { w: "50vw", h: "70vh" };
-  let step = windowcount % 6;
-  windowcount = windowcount + 1;
-  win.style.width = size.w;
-  win.style.height = size.h;
+    let winsize = {
+      notes: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      calc: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      clock: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      todo: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      paint: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      timer: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      camera: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+      settings: {
+        w: "100vw",
+        h: "calc(100vh - 85px)",
+        top: "0px",
+        left: "0px",
+        zIndex: "50",
+      },
+    };
 
-  let startleft = size.left || 190 + step * 30 + "px";
-  let starttop = size.top || 110 + step * 30 + "px";
-  win.style.left = startleft;
-  win.style.top = starttop;
+    let size = winsize[id] || { w: "50vw", h: "70vh" };
+    let step = windowcount % 6;
+    windowcount = windowcount + 1;
+    win.style.width = size.w;
+    win.style.height = size.h;
 
-  document.body.appendChild(win);
-  bringtofront(win);
+    let startleft = size.left || 190 + step * 30 + "px";
+    let starttop = size.top || 110 + step * 30 + "px";
+    win.style.left = startleft;
+    win.style.top = starttop;
 
-  let body = win.querySelector(".winbody");
-  if (id == "notes") buildnotes(body, user);
-  if (id == "calc") buildcalc(body);
-  if (id == "clock") buildclock(body);
-  if (id == "todo") buildtodo(body, user);
-  if (id == "paint") buildpaint(body);
-  if (id == "timer") buildtimer(body);
-  if (id == "camera") buildcam(body);
-  if (id == "settings") buildsettings(body, user);
-  openwins[id] = { el: win };
-
-  let ismax = false;
-
-  win.onmousedown = function () {
+    document.body.appendChild(win);
     bringtofront(win);
-  };
 
-  win.querySelector(".winclose").onclick = function () {
-    closeappwindow(id);
-  };
+    let body = win.querySelector(".winbody");
+    if (id == "notes") buildnotes(body, user);
+    if (id == "calc") buildcalc(body);
+    if (id == "clock") buildclock(body);
+    if (id == "todo") buildtodo(body, user);
+    if (id == "paint") buildpaint(body);
+    if (id == "timer") buildtimer(body);
+    if (id == "camera") buildcam(body);
+    if (id == "settings") buildsettings(body, user);
+    openwins[id] = { el: win };
 
-  win.querySelector(".winmax").onclick = function () {
-    if (!ismax) {
-      win.style.top = "0px";
-      win.style.left = "0px";
-      win.style.height = "100vh";
-      win.style.width = "100vw";
+    let ismax = false;
+
+    win.onmousedown = function () {
       bringtofront(win);
-      ismax = true;
-    } else {
-      win.style.top = starttop;
-      win.style.left = startleft;
-      win.style.width = size.w;
-      win.style.height = size.h;
-      ismax = false;
-    }
-  };
-
-  win.querySelector(".winsmallclose").onclick = function () {
-    win.style.display = "none";
-  };
-
-  let titlebar = win.querySelector(".wintitle");
-  titlebar.onmousedown = function (e) {
-    if (e.target.tagName == "BUTTON" || ismax) return;
-    let startx = e.clientX - win.offsetLeft;
-    let starty = e.clientY - win.offsetTop;
-    document.onmousemove = function (ev) {
-      win.style.left = ev.clientX - startx + "px";
-      win.style.top = ev.clientY - starty + "px";
     };
-    document.onmouseup = function () {
-      document.onmousemove = null;
-      document.onmouseup = null;
+
+    win.querySelector(".winclose").onclick = function () {
+      closeappwindow(id);
     };
-  };
 
-  setTimeout(function () {
-    win.classList.add("open");
-  }, 10);
-}
-
-function closeappwindow(id) {
-  let item = openwins[id];
-  if (!item) return;
-  addpoint(id, false);
-  if (id == "clock" && clocktimer) {
-    clearInterval(clocktimer);
-    clocktimer = null;
-  }
-  if (id == "timer" && mytimer) {
-    clearInterval(mytimer);
-    mytimer = null;
-  }
-  if (id == "camera") {
-    let body = item.el.querySelector(".winbody");
-    if (body && body._camTimer) {
-      clearInterval(body._camTimer);
-      body._camTimer = null;
-    }
-    if (body && body._camStream) {
-      let tracks = body._camStream.getTracks();
-      for (let i = 0; i < tracks.length; i++) {
-        tracks[i].stop();
+    win.querySelector(".winmax").onclick = function () {
+      if (!ismax) {
+        win.style.top = "0px";
+        win.style.left = "0px";
+        win.style.height = "100vh";
+        win.style.width = "100vw";
+        bringtofront(win);
+        ismax = true;
+      } else {
+        win.style.top = starttop;
+        win.style.left = startleft;
+        win.style.width = size.w;
+        win.style.height = size.h;
+        ismax = false;
       }
-      body._camStream = null;
-    }
-  }
-  delete openwins[id];
-  item.el.classList.remove("open");
-  setTimeout(function () {
-    item.el.remove();
-  }, 260);
-}
+    };
 
-function closeallappwindows() {
-  for (let id in openwins) {
-    closeappwindow(id);
+    win.querySelector(".winsmallclose").onclick = function () {
+      win.style.display = "none";
+    };
+
+    let titlebar = win.querySelector(".wintitle");
+    titlebar.onmousedown = function (e) {
+      if (e.target.tagName == "BUTTON" || ismax) return;
+      let startx = e.clientX - win.offsetLeft;
+      let starty = e.clientY - win.offsetTop;
+      document.onmousemove = function (ev) {
+        win.style.left = ev.clientX - startx + "px";
+        win.style.top = ev.clientY - starty + "px";
+      };
+      document.onmouseup = function () {
+        document.onmousemove = null;
+        document.onmouseup = null;
+      };
+    };
+
+    setTimeout(function () {
+      win.classList.add("open");
+    }, 10);
+  }
+
+  function closeappwindow(id) {
+    let item = openwins[id];
+    if (!item) return;
+    addpoint(id, false);
+    if (id == "clock" && clocktimer) {
+      clearInterval(clocktimer);
+      clocktimer = null;
+    }
+    if (id == "timer" && mytimer) {
+      clearInterval(mytimer);
+      mytimer = null;
+    }
+    if (id == "camera") {
+      let body = item.el.querySelector(".winbody");
+      if (body && body._camTimer) {
+        clearInterval(body._camTimer);
+        body._camTimer = null;
+      }
+      if (body && body._camStream) {
+        let tracks = body._camStream.getTracks();
+        for (let i = 0; i < tracks.length; i++) {
+          tracks[i].stop();
+        }
+        body._camStream = null;
+      }
+    }
+    delete openwins[id];
+    item.el.classList.remove("open");
+    setTimeout(function () {
+      item.el.remove();
+    }, 260);
+  }
+
+  function closeallappwindows() {
+    for (let id in openwins) {
+      closeappwindow(id);
+    }
   }
 }
