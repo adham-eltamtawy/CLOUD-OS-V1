@@ -19,7 +19,7 @@ body::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--gap);
   width: fit-content;
   max-width: 92vw;
   height: 64px;

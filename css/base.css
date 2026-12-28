@@ -5,7 +5,7 @@ body {
   color: #f0e6e6;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   min-height: 100vh;
-  background-color: black;
+  background-color: var(--cloudbgcolor);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -23,9 +23,9 @@ body.background::before {
   background-image: url("../assets/bg.jpg");
   background-size: cover;
   background-position: center;
-  filter: blur(28px);
+  filter: var(--defaultblur);
   z-index: -10;
-  transition: filter 0.8s ease;
+  transition: var(--transition);
 }
 
 body.noblur::before {
@@ -39,7 +39,7 @@ body.noblur::before {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: var(--fullheight);
   overflow: hidden;
   opacity: 0;
 }
@@ -64,20 +64,11 @@ img.logo {
   margin-top: 10px;
   display: block;
   border-radius: 50px;
-  background-color: rgba(255, 255, 255, 0.08);
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(2, 208, 245, 0.25) 30%,
-    #03acfa 50%,
-    #22b6b6 60%,
-    rgba(13, 197, 230, 0.25) 75%,
-    transparent 100%
-  );
+  background-color: var(--cloudbgcolor);
+  background-image: var(--linear);
   background-size: 200% 100%;
   background-repeat: no-repeat;
-  box-shadow: 0 0 8px rgba(13, 197, 230, 0.18);
-  animation: move 2.2s ease-in-out infinite;
+  animation: move 2.3s ease-in-out infinite;
 }
 
 .moving {
@@ -101,36 +92,4 @@ img.logo {
 .smallogo {
   width: 100%;
   display: block;
-}
-
-@keyframes move {
-  0% {
-    background-position: 200% 0;
-  }
-  30% {
-    background-position: -50% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes accountPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
-}
-
-@keyframes cloudFloat {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-6px) scale(1.03);
-  }
 }

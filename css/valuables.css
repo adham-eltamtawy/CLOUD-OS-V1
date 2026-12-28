@@ -1,0 +1,56 @@
+:root {
+  --cloudbgcolor: rgba(0, 0, 0, 0.98);
+  --defaultblur: blur(20px);
+  --transition: all 0.4s ease;
+  --fullheight: 100vh;
+  --fullwidth: 100vw;
+  --linear: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 208, 245, 0.25) 30%,
+    #03acfa 50%,
+    #22b6b6 60%,
+    rgba(13, 197, 230, 0.25) 75%,
+    transparent 100%
+  );
+  --shadow: 0 0 8px rgba(13, 197, 230, 0.18);
+  --border: 1px solid #03ebf3;
+  --textcolorlight: rgba(252, 247, 247, 0.87);
+  --textcolordark: black;
+  --gap: 15px;
+  --fontsize: 18px;
+  --bigerfontsize: 25px;
+  --ultrabigfontsize: 50px;
+}
+
+@keyframes move {
+  0% {
+    background-position: 200% 0;
+  }
+  30% {
+    background-position: -50% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes accountPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cloudFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
