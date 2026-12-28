@@ -1,494 +1,99 @@
-.content {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: var(--fullheight);
-}
-
-.add {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: var(--border);
-  cursor: pointer;
-  color: var(--textcolordark);
-  background: var(--accentbright);
-  font-size: var(--ultrabigfontsize);
-  font-weight: 300;
-  box-shadow: var(--shadow);
-  transition: var(--transation);
-}
-
-.add:hover {
-  box-shadow: var(--shadowdeep);
-}
-
-.add:hover .wru {
-  transform: translateY(-2px) rotate(90deg);
-}
-
-.add:active {
-  transform: translate(-50%, -50%) scale(0.93);
-}
-
-.add.small {
-  top: 76%;
-  left: 50%;
-  width: auto;
-  height: 48px;
-  padding: 0 24px 0 18px;
-  border-radius: var(--radiuspill);
-  gap: var(--gap);
-  font-size: var(--bigerfontsize);
-  background-color: var(--cardbg);
-  border: var(--border);
-  color: var(--textcolorlight);
-  transform: translate(-50%, -50%) scale(1);
-  box-shadow: var(--shadow);
-  transition: var(--transation);
-}
-
-.add.small::after {
-  content: "Add new account";
-  font-size: var(--fontsize);
-  font-weight: 500;
-  color: var(--textcolorlight);
-  white-space: nowrap;
-}
-
-.add.small:hover {
-  transform: translate(-50%, -50%) translateY(-3px) scale(1.02);
-  background-color: var(--accenthover);
-}
-
-.add.small:hover .wru {
-  transform: rotate(90deg) scale(1.08);
-}
-
-.addhint {
-  display: none;
-}
-
-.mainaccount {
-  position: fixed;
-  top: 28%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: var(--transation);
-}
-
-.youraccount {
-  position: relative;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  overflow: hidden;
-  cursor: pointer;
-  border: var(--border);
-  box-shadow: var(--shadow);
-  animation: accountPulse 3s ease-in-out infinite;
-  background-color: var(--cardbg);
-  transition: var(--transation);
-}
-
-.youraccount:hover {
-  transform: translateY(-3px) scale(1.03);
-  background-color: var(--accentbright);
-}
-
-.youraccount img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.accname {
-  margin-top: 12px;
-  margin-bottom: 3px;
-  font-size: var(--bigerfontsize);
-  font-weight: 600;
-  color: var(--textcolorlight);
-  text-transform: capitalize;
-}
-
-.acchint {
-  margin: 0;
-  font-size: var(--fontsize);
-  color: var(--textdim);
-}
-
-.oldersection {
-  position: fixed;
-  top: 56%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transition: var(--transation);
-}
-
-.olderaccounts {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gap);
-}
-
-.olderitem {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  overflow: hidden;
-  cursor: pointer;
-  border: var(--glassborder);
-  box-shadow: var(--shadowdeep);
-  background-color: var(--cardbg);
-  transition: var(--transation);
-}
-
-.olderitem:hover {
-  transform: scale(1.1) translateY(-3px);
-  border-color: var(--accentcolor);
-}
-
-.olderitem img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.subhint {
-  font-size: var(--smallfontsize);
-  color: var(--textdim);
-}
-
-.sign {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(100vw, -50%) scale(0.95);
-  opacity: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap);
-  border: var(--glassborder);
-  padding: 32px 40px;
-  width: 38%;
-  min-width: 360px;
-  max-width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-color: var(--glassbg);
-  -webkit-backdrop-filter: var(--defaultblur);
-  backdrop-filter: var(--defaultblur);
-  border-radius: var(--radiuslg);
-  box-shadow: var(--shadowdeep);
-}
-
-.sign .png {
-  display: block;
-  width: 90px;
-  margin: 0 auto;
-  cursor: pointer;
-  animation: cloudFloat 3.5s ease-in-out infinite;
-  transition: var(--transation);
-}
-
-.sign .png:hover {
-  animation-play-state: paused;
-  transform: scale(1.12) rotate(-3deg);
-}
-
-.name {
-  font-size: var(--smallfontsize);
-  display: block;
-  width: 100%;
-  padding: 4px 0;
-}
-
-.password {
-  width: 100%;
-}
-
-.name p,
-.password p {
-  padding: 6px 4px;
-  font-size: var(--fontsize);
-  font-weight: 500;
-  margin: 0;
-}
-
-.input {
+body {
   box-sizing: border-box;
-  background-color: var(--inputbg);
-  color: var(--textcolorlight);
-  height: 44px;
-  width: 100%;
-  border: var(--glassborder);
-  border-radius: var(--radius);
-  padding: 0 15px;
-  outline: none;
-  font-size: var(--fontsize);
-  transition: var(--transation);
-}
-
-.input:hover {
-  border-color: var(--accentcolor);
-  transform: scale(1.01);
-}
-
-.input:focus {
-  border-color: var(--accentcolor);
-  background-color: var(--textcolorlight);
-  color: var(--textcolordark);
-  transform: scale(1.02);
-}
-
-.input::placeholder {
-  font-size: var(--smallfontsize);
-  color: var(--textdim);
-}
-
-.loginbtn {
-  width: 85%;
-  height: 42px;
-  margin-top: 4px;
-  border-radius: var(--radius);
-  border: none;
-  background-color: var(--accentcolor);
-  color: var(--textcolordark);
-  font-size: var(--fontsize);
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transation);
-}
-
-.loginbtn:hover {
-  box-shadow: var(--shadow);
-  transform: scale(1.03);
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: var(--gap);
-}
-
-.br {
-  height: 1px;
-  background-color: var(--textdim);
-  flex: 1;
-}
-
-.google {
-  width: 85%;
-  height: 46px;
-}
-
-.google button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--gap);
-  width: 100%;
-  height: 100%;
-  padding: 8px 16px;
-  border: var(--glassborder);
-  border-radius: var(--radius);
-  background-color: var(--inputbg);
-  cursor: pointer;
-  transition: var(--transation);
-}
-
-.google button:hover {
-  border-color: var(--accentcolor);
-  background-color: var(--cardbg);
-  transform: scale(1.03);
-}
-
-.google button img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
-
-.google button p {
   margin: 0;
-  font-size: var(--smallfontsize);
+  font-weight: 400;
   color: var(--textcolorlight);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: var(--fullheight);
+  background-color: var(--cloudbgcolor);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  cursor: default;
 }
 
-.back {
+body::-webkit-scrollbar {
   display: none;
+}
+
+body.background::before {
+  content: "";
   position: fixed;
-  top: 25px;
-  left: 25px;
-  padding: 8px 18px;
-  border-radius: var(--radius);
-  border: var(--glassborder);
-  background-color: var(--glassbg);
-  color: var(--textcolorlight);
-  font-size: var(--smallfontsize);
-  font-weight: 500;
-  cursor: pointer;
-  z-index: 100;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+  background-image: url("../assets/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: var(--defaultblur);
+  z-index: -10;
   transition: var(--transation);
 }
 
-.back:hover {
-  border-color: var(--accentbright);
-  color: var(--accentcolor);
-  transform: scale(1.08);
+body.noblur::before {
+  filter: blur(0px);
 }
 
-.passoverlay {
-  position: fixed;
+.header {
+  transition: var(--transation);
   top: 0;
-  left: 0;
-  width: var(--fullwidth);
-  height: var(--fullheight);
-  background: var(--cloudbgcolor);
-  -webkit-backdrop-filter: var(--defaultblur);
-  backdrop-filter: var(--defaultblur);
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 900;
+  height: var(--fullheight);
+  overflow: hidden;
   opacity: 0;
-  transition: var(--transation);
 }
 
-.passoverlay.show {
-  opacity: 1;
-}
-
-.passbox {
-  width: 340px;
-  max-width: 88vw;
-  padding: 28px 30px;
-  background: var(--glassbg);
-  border: var(--border);
-  border-radius: var(--radiuslg);
-  box-shadow: var(--shadowdeep);
+.img-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap);
-  transform: scale(0.92) translateY(10px);
-  transition: var(--transation);
+  height: 45%;
 }
 
-.passoverlay.show .passbox {
-  transform: scale(1) translateY(0);
-}
-
-.passbox img {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: var(--border);
-}
-
-.passbox h3 {
-  margin: 0;
-  font-size: var(--bigerfontsize);
-  font-weight: 600;
-  color: var(--textcolorlight);
-  text-transform: capitalize;
-}
-
-.passhint {
-  margin: -6px 0 4px;
-  font-size: var(--smallfontsize);
-  color: var(--textmuted);
-}
-
-.passhint.err {
-  color: var(--dangertext);
-}
-
-.passactions {
-  display: flex;
-  gap: var(--gap);
-  width: 100%;
-  margin-top: 4px;
-}
-
-.passcancel {
-  flex: 1;
-  height: 42px;
-  border-radius: var(--radius);
-  border: var(--glassborder);
-  background: var(--cardbg);
-  color: var(--textmuted);
-  font-size: var(--smallfontsize);
-  cursor: pointer;
-  transition: var(--transation);
-}
-
-.passcancel:hover {
-  background: var(--cardhover);
-  color: var(--textcolorlight);
-}
-
-.passactions .loginbtn {
-  flex: 1;
+img.logo {
   width: auto;
-  margin-top: 0;
+  display: block;
+  height: 85%;
 }
 
-.passbox.shake {
-  animation: shakebox 0.35s ease;
+.moving,
+.smallmoving {
+  width: 100%;
+  height: 3px;
+  margin-top: 10px;
+  display: block;
+  border-radius: 50px;
+  background-color: var(--cloudbgcolor);
+  background-image: var(--linear);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: move 2.3s ease-in-out infinite;
 }
 
-.googlealert {
+.moving {
+  min-width: 160px;
+}
+
+.smallcontainer {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: none;
-  opacity: 0;
-  width: 340px;
-  max-width: 88vw;
-  padding: 24px;
-  border-radius: var(--radiuslg);
-  background-color: var(--glassbg);
-  -webkit-backdrop-filter: var(--defaultblur);
-  backdrop-filter: var(--defaultblur);
-  border: var(--border);
-  box-shadow: var(--shadowdeep);
-  font-size: var(--fontsize);
-  color: var(--textcolorlight);
-  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 7vw;
+  min-width: 85px;
+  margin: 0;
 }
 
-.OK {
-  background-color: var(--accentbright);
-  color: var(--textcolordark);
-  border: none;
-  border-radius: var(--radius);
-  padding: 6px 18px;
-  box-shadow: var(--shadow);
-  font-size: var(--fontsize);
-  cursor: pointer;
+.smallogo {
+  width: 100%;
+  display: block;
 }
