@@ -652,7 +652,12 @@ function opendesktop() {
             try {
               await fetch("http://localhost:8085/wifi/off");
               setTimeout(updatehardwareinfo, 800);
-            } catch (err) {}
+            } catch (e) {
+              if (hwint) {
+                clearInterval(hwint);
+                hwint = null;
+              }
+            }
           };
         }
 

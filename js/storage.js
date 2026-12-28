@@ -250,40 +250,37 @@ function getgallery(user) {
   } else {
     return [];
   }
-
-  function savegalleryphoto(user, name, source, dataurl) {
-    let list = getgallery(user);
-    let newphoto = {
-      id: String(Date.now()) + "_" + Math.floor(Math.random() * 1000),
-      name: name,
-      source: source,
-      dataurl: dataurl,
-    };
-    list.unshift(newphoto);
-    if (list.length > 20) {
-      list = list.slice(0, 20);
-    }
-    try {
-      localStorage.setItem(
-        getuserkey("cloudgallery", user),
-        JSON.stringify(list),
-      );
-    } catch (e) {}
-  }
-  function deletegalleryphoto(user, id) {
-    let list = getgallery(user);
-    let newlist = [];
-    for (let i = 0; i < list.length; i++) {
-      if (list[i].id != id) {
-        newlist.push(list[i]);
-      }
-    }
-    localStorage.getItem(
-      getItem("cloudgallery", user),
-      JSON.stringify(newlist),
-    );
-  }
 }
+function savegalleryphoto(user, name, source, dataurl) {
+  let list = getgallery(user);
+  let newphoto = {
+    id: String(Date.now()) + "_" + Math.floor(Math.random() * 1000),
+    name: name,
+    source: source,
+    dataurl: dataurl,
+  };
+  list.unshift(newphoto);
+  if (list.length > 20) {
+    list = list.slice(0, 20);
+  }
+  try {
+    localStorage.setItem(
+      getuserkey("cloudgallery", user),
+      JSON.stringify(list),
+    );
+  } catch (e) {}
+}
+function deletegalleryphoto(user, id) {
+  let list = getgallery(user);
+  let newlist = [];
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].id != id) {
+      newlist.push(list[i]);
+    }
+  }
+  localStorage.getItem(getItem("cloudgallery", user), JSON.stringify(newlist));
+}
+
 let builtinapps = [
   { id: "notes", name: "Notes", img: "assets/notes.png" },
   { id: "calc", name: "Calculator", img: "assets/calculator.png" },
