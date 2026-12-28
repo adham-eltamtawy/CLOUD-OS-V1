@@ -41,7 +41,7 @@ let defaultapps = [
   { id: "clock", name: "Clock", icon: "assets/clock.png" },
   { id: "camera", name: "Camera", icon: "assets/camera.png" },
   { id: "settings", name: "Settings", icon: "assets/settings.png" },
-  { id: "filexplorer", name: "File Explorer", icon: "assets/explorer.png" },
+  { id: "explorer", name: "File Explorer", icon: "assets/explorer.png" },
   {
     name: "Ghost",
     icon: "assets/G.png",
@@ -278,7 +278,10 @@ function deletegalleryphoto(user, id) {
       newlist.push(list[i]);
     }
   }
-  localStorage.getItem(getItem("cloudgallery", user), JSON.stringify(newlist));
+  localStorage.getItem(
+    getuserkey("cloudgallery", user),
+    JSON.stringify(newlist),
+  );
 }
 
 let builtinapps = [
