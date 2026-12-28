@@ -28,6 +28,13 @@
   --radiuslg: 24px;
   --radiuspill: 50px;
   --gap: 15px;
+  --accentbright: #03ebf3;
+  --accenthover: rgba(24, 168, 232, 0.25);
+  --cardhover: rgba(34, 52, 88, 0.78);
+  --textmuted: #b8c7dc;
+  --textdim: rgba(255, 255, 255, 0.45);
+  --dangertext: #f898a8;
+  --smallfontsize: 14px;
   --fontsize: 18px;
   --deepershadow: 0 18px 40px rgba(2, 5, 18, 0.68);
   --bigerfontsize: 25px;

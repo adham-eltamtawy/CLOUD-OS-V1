@@ -29,7 +29,7 @@ body.background::before {
   background-position: center;
   filter: var(--defaultblur);
   z-index: -10;
-  transition: var(--transition);
+  transition: var(--transation);
 }
 
 body.noblur::before {
