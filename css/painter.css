@@ -1,0 +1,43 @@
+.painttools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--cardbg);
+  border-bottom: var(--glassborder);
+}
+
+.paintcolor {
+  width: 30px;
+  height: 26px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.paintsize {
+  flex: 1;
+  cursor: pointer;
+}
+
+.paintbtn {
+  background: var(--cardhover);
+  color: var(--textcolorlight);
+  border: var(--glassborder);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.paintbtn:hover {
+  background: var(--accenthover);
+}
+
+.paintcanvas {
+  display: block;
+  margin: 10px auto;
+  background: var(--darkinputbg);
+  border: var(--glassborder);
+  border-radius: 12px;
+  cursor: crosshair;
+}

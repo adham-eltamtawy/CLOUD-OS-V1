@@ -1,0 +1,553 @@
+.settings {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.fastsettings-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--fontsize);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.fastsettings-btn:hover {
+  background: var(--accenthover);
+  border-color: var(--accentcolor);
+  transform: scale(1.06);
+}
+
+.fastsettings-btn img {
+  transition: var(--transation);
+}
+
+.fastsettings-btn:focus img,
+.fastsettings-btn:active img {
+  transform: rotate(90deg);
+}
+
+.fastsettings-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 315px;
+  padding: 16px;
+  background: var(--glassbg);
+  -webkit-backdrop-filter: var(--defaultblur);
+  backdrop-filter: var(--defaultblur);
+  border: var(--glassborder);
+  border-radius: var(--radiuslg);
+  box-shadow: var(--deepershadow);
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transation);
+}
+
+.fastsettings-panel.active {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fastsettings-panel.wifi-view .fastsettings-grid,
+.fastsettings-panel.wifi-view .fs-brightness,
+.fastsettings-panel.wifi-view #btnearby,
+.fastsettings-panel.bt-view .fastsettings-grid,
+.fastsettings-panel.bt-view .fs-brightness,
+.fastsettings-panel.bt-view #wifinearby {
+  display: none;
+}
+
+.fastsettings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wifi-row {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  min-width: 0;
+  transition: var(--transation);
+}
+
+.wifi-row:hover {
+  border-color: var(--accentcolor);
+}
+
+.wifi-row .fs-tile {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.wifi-arrow {
+  width: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-left: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transation);
+}
+
+.wifi-arrow:hover,
+.wifi-arrow.open {
+  background: var(--accenthover);
+}
+
+.fs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 8px;
+  border-radius: var(--radius);
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  cursor: pointer;
+  overflow: hidden;
+  transition: var(--transation);
+}
+
+.fs-tile:hover {
+  background: var(--cardhover);
+}
+
+.fs-tile img,
+.fs-brightness img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.fs-tile small {
+  font-size: var(--smallfontsize);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.fs-tile.active {
+  background: var(--accentcolor);
+  border-color: var(--accentbright);
+  color: var(--textcolordark);
+  box-shadow: var(--shadow);
+}
+
+.fs-brightness {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  background: var(--cardbg);
+  border: var(--glassborder);
+}
+
+.fs-brightness input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accentcolor);
+  cursor: pointer;
+}
+
+.brightness-val {
+  font-size: var(--smallfontsize);
+  font-weight: 600;
+  color: var(--textmuted);
+  min-width: 34px;
+  text-align: right;
+}
+
+.wifi-nearby-list {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 255px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.wifi-nearby-list::-webkit-scrollbar,
+.settings-content::-webkit-scrollbar {
+  display: none;
+}
+
+.fastsettings-panel.wifi-view #wifinearby,
+.fastsettings-panel.bt-view #btnearby {
+  display: flex;
+}
+
+.wifi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: var(--glassborder);
+}
+
+.wifi-back-btn {
+  border: none;
+  background: transparent;
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.wifi-back-btn:hover {
+  color: var(--accentsoft);
+}
+
+.wifi-status-tag {
+  font-size: var(--smallfontsize);
+  padding: 2px 9px;
+  border-radius: var(--radiuspill);
+  background: var(--accenthover);
+  color: var(--accentsoft);
+}
+
+.wifi-connected-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--accenthover);
+  border: var(--border);
+}
+
+.wifi-net-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wifi-net-info strong {
+  font-size: var(--smallfontsize);
+  color: var(--textcolorlight);
+}
+
+.wifi-net-info span {
+  font-size: var(--smallfontsize);
+  color: var(--accentsoft);
+}
+
+.wifi-disconnect-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.wifi-disconnect-btn:hover {
+  background: var(--dangercolor);
+  border-color: var(--dangertext);
+}
+
+.nearby-title {
+  font-size: var(--smallfontsize);
+  font-weight: 600;
+  color: var(--textmuted);
+  margin-top: 2px;
+}
+
+.nearby-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.nearby-item:hover {
+  background: var(--accenthover);
+  border-color: var(--accentcolor);
+}
+
+.net-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.net-left span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.net-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accentcolor);
+  box-shadow: var(--shadow);
+}
+
+.net-dot.connected {
+  background: var(--successcolor);
+}
+
+.nearby-item b {
+  font-size: var(--smallfontsize);
+  color: var(--accentsoft);
+  flex-shrink: 0;
+}
+
+.nearby-empty {
+  text-align: center;
+  font-size: var(--smallfontsize);
+  color: var(--textmuted);
+  padding: 16px 0;
+}
+
+.wifi-pass-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--glassbg);
+  border: var(--border);
+  margin-top: -2px;
+}
+
+.wifi-pass-box input {
+  width: 100%;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  outline: none;
+}
+
+.wifi-pass-box input:focus {
+  border-color: var(--accentcolor);
+}
+
+.wifi-pass-box input.input-error {
+  border-color: var(--dangercolor);
+}
+
+.wifi-err-text {
+  font-size: var(--smallfontsize);
+  color: var(--dangertext);
+  font-weight: 500;
+}
+
+.wifi-pass-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.wifi-cancel-btn,
+.wifi-connect-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: var(--smallfontsize);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wifi-cancel-btn {
+  background: var(--cardhover);
+  color: var(--textmuted);
+}
+
+.wifi-connect-btn {
+  background: var(--accentcolor);
+  color: var(--textcolordark);
+}
+
+.moresettings {
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  border: var(--glassborder);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.moresettings:hover {
+  background: var(--accenthover);
+  border-color: var(--accentcolor);
+}
+
+.settings-app {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  color: var(--textcolorlight);
+}
+
+.settings-sidebar {
+  width: 210px;
+  border-right: var(--glassborder);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--cardbg);
+}
+
+.set-tab {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--textmuted);
+  font-size: var(--smallfontsize);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.set-tab:hover {
+  background: var(--cardhover);
+  color: var(--textcolorlight);
+}
+
+.set-tab.active {
+  background: var(--accenthover);
+  color: var(--accentsoft);
+}
+
+.settings-content {
+  flex: 1;
+  padding: 28px 34px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.set-pane {
+  display: none;
+  max-width: 650px;
+}
+
+.set-pane.active {
+  display: block;
+}
+
+.set-pane h3 {
+  margin-top: 0;
+  margin-bottom: var(--gap);
+  font-size: var(--bigerfontsize);
+  font-weight: 600;
+}
+
+.settings-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--smallfontsize);
+  color: var(--textcolorlight);
+}
+
+.settings-specs b {
+  color: var(--accentsoft);
+  display: inline-block;
+  width: 110px;
+}
+
+.settings-card {
+  background: var(--cardbg);
+  border: var(--glassborder);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+.settings-card label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--smallfontsize);
+  color: var(--accentsoft);
+}
+
+.settings-card input[type="range"] {
+  width: 100%;
+  accent-color: var(--accentcolor);
+  cursor: pointer;
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.settings-profile img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: var(--border);
+}
+
+.settings-username {
+  font-size: var(--fontsize);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.settings-useremail {
+  font-size: var(--smallfontsize);
+  color: var(--textmuted);
+}

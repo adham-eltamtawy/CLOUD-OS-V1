@@ -1,0 +1,80 @@
+.todobox {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.todoinputrow {
+  display: flex;
+  gap: 8px;
+}
+
+.todoinput {
+  flex: 1;
+  background: var(--cardbg);
+  border: var(--glassborder);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--textcolorlight);
+  outline: none;
+}
+
+.todoinput:focus {
+  border-color: var(--accentcolor);
+}
+
+.todoadd {
+  background: var(--successcolor);
+  color: var(--textcolordark);
+  border: none;
+  border-radius: 10px;
+  width: 38px;
+  font-size: var(--bigerfontsize);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.todolist {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-width: none;
+}
+
+.todolist::-webkit-scrollbar {
+  display: none;
+}
+
+.todoitem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cardbg);
+  border: var(--glassborder);
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--textcolorlight);
+  cursor: pointer;
+}
+
+.todoitem:hover {
+  background: var(--cardhover);
+}
+
+.todoitem.done .todotext {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.tododel {
+  background: none;
+  border: none;
+  color: var(--dangercolor);
+  font-size: var(--fontsize);
+  cursor: pointer;
+}

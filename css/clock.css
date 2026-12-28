@@ -1,0 +1,58 @@
+.clocktime {
+  margin-top: auto;
+  text-align: center;
+  font-size: var(--ultrabigfontsize);
+  font-weight: 300;
+  color: var(--textcolorlight);
+}
+
+.clockdate {
+  margin-top: 6px;
+  margin-bottom: auto;
+  text-align: center;
+  font-size: var(--fontsize);
+  color: var(--textmuted);
+}
+
+.timerbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--gap);
+  color: var(--textcolorlight);
+}
+
+.timerdisplay {
+  font-size: var(--ultrabigfontsize);
+  font-weight: bold;
+}
+
+.timerpresets,
+.timercontrols {
+  display: flex;
+  gap: 8px;
+}
+
+.tpreset,
+.tbtn {
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  border: var(--glassborder);
+  border-radius: 10px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.tpreset:hover,
+.tbtn:hover {
+  border-color: var(--accentcolor);
+}
+
+.tbtn.start {
+  background: var(--dangercolor);
+  color: var(--textcolorlight);
+  font-weight: bold;
+  border: none;
+}

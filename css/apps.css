@@ -1,0 +1,97 @@
+.appwin {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--glassbg);
+  -webkit-backdrop-filter: var(--defaultblur);
+  backdrop-filter: var(--defaultblur);
+  border: var(--glassborder);
+  border-radius: var(--radiuslg);
+  box-shadow: var(--deepershadow);
+  color: var(--textcolorlight);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: var(--transation);
+}
+
+.appwin.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.wintitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--cardbg);
+  border-bottom: var(--glassborder);
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wintitle:active {
+  cursor: grabbing;
+}
+
+.winicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--cardhover);
+  border: var(--glassborder);
+}
+
+.winicon svg,
+.winicon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.wintext {
+  flex: 1;
+  font-size: var(--fontsize);
+  font-weight: 600;
+}
+
+.winclose,
+.winmax,
+.winsmallclose {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cardhover);
+  color: var(--textcolorlight);
+  font-size: var(--fontsize);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.winclose:hover {
+  background: var(--dangercolor);
+}
+
+.winmax:hover,
+.winsmallclose:hover {
+  background: var(--accenthover);
+}
+
+.winbody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 40vh;
+  overflow: hidden;
+}

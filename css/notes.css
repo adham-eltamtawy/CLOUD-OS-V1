@@ -1,0 +1,22 @@
+.notearea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--textcolorlight);
+  font-size: var(--fontsize);
+  line-height: 1.7;
+  padding: 16px 20px;
+}
+
+.notearea::placeholder {
+  color: var(--textdim);
+}
+
+.notestatus {
+  padding: 6px 18px 12px;
+  font-size: var(--smallfontsize);
+  text-align: right;
+  color: var(--textmuted);
+}

@@ -1,0 +1,75 @@
+.calcscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100px;
+  padding: 16px 22px 8px;
+  text-align: right;
+  direction: ltr;
+  background: var(--darkinputbg);
+  border-bottom: var(--glassborder);
+}
+
+.calcexpr {
+  min-height: 22px;
+  font-size: var(--smallfontsize);
+  color: var(--textmuted);
+}
+
+.calcout {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--ultrabigfontsize);
+  font-weight: 300;
+  color: var(--textcolorlight);
+}
+
+.calcpad {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+
+.calckey {
+  width: 22%;
+  flex-grow: 1;
+  border: var(--glassborder);
+  border-radius: var(--radius);
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  font-size: var(--bigerfontsize);
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.calckey:hover {
+  background: var(--cardhover);
+  border-color: var(--accentcolor);
+}
+
+.calckey:active {
+  transform: scale(0.96);
+}
+
+.calckey.fn {
+  background: var(--cardhover);
+}
+
+.calckey.op {
+  background: var(--accenthover);
+  color: var(--accentsoft);
+}
+
+.calckey.eq {
+  background: var(--accentcolor);
+  border-color: transparent;
+  color: var(--textcolordark);
+  font-weight: bold;
+}
+
+.calckey.zero {
+  width: 47%;
+}

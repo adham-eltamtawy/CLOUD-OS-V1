@@ -1,13 +1,37 @@
 :root {
-  --cloudbgcolor: rgba(0, 0, 0, 0.9999999);
-  --glassbg: rgba(13, 24, 48, 0.78);
+  --cloudbgcolor: rgba(0, 0, 0, 0.98);
+  --glassbg: rgba(11, 20, 42, 0.84);
   --cardbg: rgba(19, 32, 61, 0.65);
-  --hoverbg: rgba(24, 168, 232, 0.25);
+  --cardhover: rgba(34, 52, 88, 0.78);
+  --inputbg: #020308;
+  --accentcolor: #18a8e8;
+  --accentbright: #03ebf3;
+  --accentsoft: #5cc8f8;
+  --accenthover: rgba(24, 168, 232, 0.25);
+  --dangercolor: #d62848;
+  --dangertext: #f898a8;
+  --successcolor: #38d675;
+  --textcolorlight: rgba(252, 247, 247, 0.87);
+  --textmuted: #b8c7dc;
+  --textdim: rgba(255, 255, 255, 0.45);
+  --textcolordark: black;
   --defaultblur: blur(20px);
-  --transation: all 0.3s ease;
+  --transation: all 0.28s ease;
   --fullheight: 100vh;
   --fullwidth: 100vw;
-  --darkinputbg: #020308;
+  --border: 1px solid var(--accentbright);
+  --glassborder: 1px solid rgba(135, 160, 195, 0.25);
+  --shadow: 0 0 8px rgba(13, 197, 230, 0.18);
+  --shadowdeep: 0 18px 40px rgba(2, 5, 18, 0.68);
+  --deepershadow: 0 18px 40px rgba(2, 5, 18, 0.68);
+  --radius: 16px;
+  --radiuslg: 24px;
+  --radiuspill: 50px;
+  --gap: 15px;
+  --smallfontsize: 14px;
+  --fontsize: 18px;
+  --bigerfontsize: 25px;
+  --ultrabigfontsize: 50px;
   --linear: linear-gradient(
     90deg,
     transparent 0%,
@@ -17,28 +41,6 @@
     rgba(13, 197, 230, 0.25) 75%,
     transparent 100%
   );
-  --shadow: 0 2px 10px rgba(13, 197, 230, 0.18);
-  --border: 1px solid #03ebf3;
-  --glassborder: 1px solid rgba(135, 160, 195, 0.25);
-  --textcolorlight: rgba(252, 247, 247, 0.87);
-  --textcolordark: black;
-  --accentcolor: #0aabf0;
-  --dangercolor: #f53d83;
-  --radius: 16px;
-  --radiuslg: 24px;
-  --radiuspill: 50px;
-  --gap: 15px;
-  --accentbright: #03ebf3;
-  --accenthover: rgba(24, 168, 232, 0.25);
-  --cardhover: rgba(34, 52, 88, 0.78);
-  --textmuted: #b8c7dc;
-  --textdim: rgba(255, 255, 255, 0.45);
-  --dangertext: #f898a8;
-  --smallfontsize: 14px;
-  --fontsize: 18px;
-  --deepershadow: 0 18px 40px rgba(2, 5, 18, 0.68);
-  --bigerfontsize: 25px;
-  --ultrabigfontsize: 50px;
 }
 
 @keyframes move {
@@ -50,16 +52,6 @@
   }
   100% {
     background-position: -200% 0;
-  }
-}
-
-@keyframes softFloat {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
   }
 }
 
@@ -80,6 +72,16 @@
   }
   50% {
     transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
   }
 }
 
