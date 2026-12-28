@@ -182,6 +182,7 @@ function opendesktop() {
           <div class="fastsettings-panel" id="fastsettingspanel">
             <div class="fastsettings-grid">
               <div class="wifi-row">
+
                 <button type="button" class="fs-tile wifi active" id="wifibtn">
                   <img src="assets/wifi.png" alt=""><small>Wi-Fi</small>
                 </button>
