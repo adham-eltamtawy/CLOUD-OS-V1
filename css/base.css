@@ -2,15 +2,19 @@ body {
   box-sizing: border-box;
   margin: 0;
   font-weight: 400;
-  color: #f0e6e6;
+  color: var(--textcolorlight);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  min-height: 100vh;
+  min-height: var(--fullheight);
   background-color: var(--cloudbgcolor);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
   cursor: default;
+}
+
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body.background::before {
@@ -33,7 +37,7 @@ body.noblur::before {
 }
 
 .header {
-  transition: opacity 0.4s ease;
+  transition: var(--transition);
   top: 0;
   width: 100%;
   display: flex;

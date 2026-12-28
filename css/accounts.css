@@ -20,15 +20,15 @@
   border: var(--border);
   cursor: pointer;
   color: var(--textcolorlight);
-  background: rgb(0, 255, 255);
-  font-size: 60px;
+  background: var(--accentbright);
+  font-size: var(--ultrabigfontsize);
   font-weight: 300;
   box-shadow: var(--shadow);
   transition: var(--transation);
 }
 
 .add:hover {
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadowdeep);
 }
 
 .add:hover .wru {
@@ -45,15 +45,14 @@
   width: auto;
   height: 48px;
   padding: 0 24px 0 18px;
-  border-radius: 50px;
-  gap: 10px;
-  font-size: 24px;
-  background-color: rgba(0, 17, 24, 0.22);
+  border-radius: var(--radiuspill);
+  gap: var(--gap);
+  font-size: var(--biggerfontsize);
+  background-color: var(--cardbg);
   border: var(--border);
   color: var(--textcolorlight);
   box-shadow: 0 8px 20px rgba(4, 53, 185, 0.6);
   transform: translate(-50%, -50%) scale(1);
-  transform: (-50%, -50%) scale(1);
   box-shadow: var(--shadow);
   transition: var(--transation);
 }
@@ -68,7 +67,7 @@
 
 .add.small:hover {
   transform: translate(-50%, -50%) translateY(-3px) scale(1.02);
-  background-color: rgba(18, 168, 238, 0.35);
+  background-color: var(--accenthover);
 }
 
 .add.small:hover .wru {
@@ -87,7 +86,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: opacity 0.3s ease;
+  transition: var(--transation);
 }
 
 .youraccount {
@@ -100,13 +99,13 @@
   border: var(--border);
   box-shadow: var(--shadow);
   animation: accountPulse 3s ease-in-out infinite;
-  background-color: #eef3f8;
+  background-color: var(--cardbg);
   transform: var(--transation);
 }
 
 .youraccount:hover {
-  transform: translate(-50%, -50%) translateY(-3px) scale(1.02);
-  background-color: rgba(0, 255, 200, 0.877);
+  transform: translateY(-3px) scale(1.03);
+  background-color: var(--accentbright);
 }
 
 .youraccount img {
@@ -121,14 +120,14 @@
   margin-bottom: 3px;
   font-size: 24px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--textcolorlight);
   text-transform: capitalize;
 }
 
 .acchint {
   margin: 0;
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--textdim);
 }
 
 .oldersection {
@@ -140,14 +139,14 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  transition: opacity 0.3s ease;
+  transition: var(--transation);
 }
 
 .olderaccounts {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--gap);
 }
 
 .olderitem {
@@ -156,15 +155,15 @@
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid transparent;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
-  background-color: rgba(255, 255, 255, 0.12);
-  transition: all 0.25s ease;
+  border: var(--glassborder);
+  box-shadow: var(--shadowdeep);
+  background-color: var(--cardbg);
+  transition: var(--transation);
 }
 
 .olderitem:hover {
   transform: scale(1.1) translateY(-3px);
-  border-color: #06a8f5;
+  border-color: var(--accentcolor);
 }
 
 .olderitem img {
@@ -175,8 +174,8 @@
 }
 
 .subhint {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--smallfontsize);
+  color: var(--textdim);
 }
 
 .sign {
@@ -188,8 +187,8 @@
   display: none;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  gap: var(--gap);
+  border: var(--glassborder);
   padding: 32px 40px;
   width: 38%;
   min-width: 360px;
@@ -197,9 +196,11 @@
   max-height: 90vh;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: rgba(5, 7, 22, 0.92);
-  border-radius: 18px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  background-color: var(--glassbg);
+  -webkit-backdrop-filter: var(--defaultblur);
+  backdrop-filter: var(--defaultblur);
+  border-radius: var(--radiuslg);
+  box-shadow: var(--shadowdeep);
 }
 
 .sign .png {
@@ -208,7 +209,7 @@
   margin: 0 auto;
   cursor: pointer;
   animation: cloudFloat 3.5s ease-in-out infinite;
-  transition: transform 0.3s ease;
+  transition: var(--transation);
 }
 
 .sign .png:hover {
@@ -217,7 +218,7 @@
 }
 
 .name {
-  font-size: 15px;
+  font-size: var(--smallfontsize);
   display: block;
   width: 100%;
   padding: 4px 0;
@@ -230,40 +231,40 @@
 .name p,
 .password p {
   padding: 6px 4px;
-  font-size: 16px;
+  font-size: var(--fontsize);
   font-weight: 500;
   margin: 0;
 }
 
 .input {
   box-sizing: border-box;
-  background-color: #020308;
-  color: #ffffff;
+  background-color: var(--inputbg);
+  color: var(--textcolorlight);
   height: 44px;
   width: 100%;
-  border: 1.5px solid rgba(150, 150, 150, 0.25);
-  border-radius: 14px;
+  border: var(--glassborder);
+  border-radius: var("radius");
   padding: 0 15px;
   outline: none;
-  font-size: 16px;
-  transition: all 0.25s ease;
+  font-size: var(--fontsize);
+  transition: var(--transation);
 }
 
 .input:hover {
-  border-color: #11c0e0;
+  border-color: var(--accentcolor);
   transform: scale(1.01);
 }
 
 .input:focus {
-  border-color: #0ec3e3;
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #000000;
+  border-color: var(--accentcolor);
+  background-color: var(--textcolorlight);
+  color: var(--textcolordark);
   transform: scale(1.02);
 }
 
 .input::placeholder {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.35);
+  font-size: var(--smallfontsize);
+  color: var(--textdim);
 }
 
 .loginbtn {
@@ -482,10 +483,10 @@
   opacity: 0;
   width: 40vw;
   width: 40vh;
-  filter: blur(22px);
+  filter: var(--defaultblur);
   border: 1px solid rgba(255, 255, 255, 0.338);
   font-size: 19px;
-  color: #65636374;
+  color: var(--textcolorlight);
 }
 
 .OK {

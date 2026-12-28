@@ -1,9 +1,13 @@
 :root {
-  --cloudbgcolor: rgba(0, 0, 0, 0.98);
+  --cloudbgcolor: rgba(0, 0, 0, 0.9999999);
+  --glassbg: rgba(13, 24, 48, 0.78);
+  --cardbg: rgba(19, 32, 61, 0.65);
+  --hoverbg: rgba(24, 168, 232, 0.25);
   --defaultblur: blur(20px);
-  --transition: all 0.4s ease;
+  --transation: all 0.3s ease;
   --fullheight: 100vh;
   --fullwidth: 100vw;
+  --darkinputbg: #020308;
   --linear: linear-gradient(
     90deg,
     transparent 0%,
@@ -13,12 +17,19 @@
     rgba(13, 197, 230, 0.25) 75%,
     transparent 100%
   );
-  --shadow: 0 0 8px rgba(13, 197, 230, 0.18);
+  --shadow: 0 2px 10px rgba(13, 197, 230, 0.18);
   --border: 1px solid #03ebf3;
+  --glassborder: 1px solid rgba(135, 160, 195, 0.25);
   --textcolorlight: rgba(252, 247, 247, 0.87);
   --textcolordark: black;
+  --accentcolor: #0aabf0;
+  --dangercolor: #f53d83;
+  --radius: 16px;
+  --radiuslg: 24px;
+  --radiuspill: 50px;
   --gap: 15px;
   --fontsize: 18px;
+  --deepershadow: 0 18px 40px rgba(2, 5, 18, 0.68);
   --bigerfontsize: 25px;
   --ultrabigfontsize: 50px;
 }
@@ -32,6 +43,16 @@
   }
   100% {
     background-position: -200% 0;
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
   }
 }
 
@@ -52,5 +73,21 @@
   }
   50% {
     transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes shakebox {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
   }
 }
