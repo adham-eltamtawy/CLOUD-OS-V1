@@ -1,4 +1,4 @@
-function buildfilexplorer(body) {
+function buildexplorer(body) {
   body.innerHTML =
     '<div class="explorer-app">' +
     '<aside class="nav">' +

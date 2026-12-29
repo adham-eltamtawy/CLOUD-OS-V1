@@ -112,6 +112,13 @@ function openappwindow(id, user) {
       left: "0px",
       zIndex: "50",
     },
+    explorer: {
+      w: "100vw",
+      h: "calc(100vh - 85px)",
+      top: "0px",
+      left: "0px",
+      zIndex: "50",
+    },
   };
 
   let size = winsize[id] || { w: "50vw", h: "70vh" };
@@ -137,7 +144,7 @@ function openappwindow(id, user) {
   if (id == "timer") buildtimer(body);
   if (id == "camera") buildcam(body);
   if (id == "settings") buildsettings(body, user);
-  if (id == "settings") buildfilexplorer(body);
+  if (id == "explorer") buildexplorer(body);
   openwins[id] = { el: win };
 
   let ismax = false;
