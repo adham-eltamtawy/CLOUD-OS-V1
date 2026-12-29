@@ -1,0 +1,250 @@
+.app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--glassbg);
+  color: var(--textcolorlight);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app .nav {
+  display: flex;
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--cardbg);
+  flex-direction: column;
+  gap: 6px;
+  border-right: var(--glassborder);
+  padding: 14px 10px;
+}
+
+.app .nav-btn {
+  position: relative;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--textmuted);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.app .nav-btn:hover,
+.app .nav-btn.active {
+  background: var(--cardhover);
+  color: var(--textcolorlight);
+}
+
+.app .nav-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--accentbright);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-width: 0;
+}
+
+.topbar {
+  width: 100%;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 18px;
+  background: var(--cardbg);
+  border-bottom: var(--glassborder);
+  -webkit-backdrop-filter: var(--defaultblur);
+  backdrop-filter: var(--defaultblur);
+}
+
+.path {
+  font-size: var(--smallfontsize);
+  font-weight: 600;
+  color: var(--textcolorlight);
+  overflow: hidden;
+}
+
+.search {
+  width: 260px;
+  max-width: 40%;
+  padding: 8px 14px;
+  border: var(--glassborder);
+  border-radius: var(--radiuspill);
+  background: var(--inputbg);
+  color: var(--textcolorlight);
+  font-size: var(--smallfontsize);
+  margin-right: 50px;
+  transition: var(--transation);
+}
+
+.search::placeholder {
+  color: var(--textdim);
+}
+
+.search:focus {
+  border-color: var(--accentbright);
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  flex: 1;
+  height: calc(100% - 58px);
+  padding: var(--gap);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  grid-auto-rows: max-content;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--cardbg);
+  border: var(--glassborder);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transation);
+}
+
+.item:hover {
+  background: var(--cardhover);
+  border-color: var(--accentbright);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.item.selected {
+  background: var(--accenthover);
+  border-color: var(--accentbright);
+  box-shadow: var(--shadow);
+}
+
+.item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.item .item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--textcolorlight);
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  font-size: 11px;
+  color: var(--textmuted);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  color: var(--textmuted);
+  font-size: var(--smallfontsize);
+}
+
+.preview {
+  width: 270px;
+  flex-shrink: 0;
+  height: calc(100% - 58px);
+  padding: 18px;
+  background: var(--glassbg);
+  border-left: var(--glassborder);
+  -webkit-backdrop-filter: var(--defaultblur);
+  backdrop-filter: var(--defaultblur);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.preview img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--inputbg);
+  padding: 8px;
+}
+
+.preview h4 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--textcolorlight);
+  word-break: break-word;
+}
+
+.preview p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--textmuted);
+  line-height: 1.5;
+}
+
+.preview .preview-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.preview button {
+  width: 100%;
+  padding: 9px 12px;
+  border: var(--glassborder);
+  border-radius: 8px;
+  background: var(--cardbg);
+  color: var(--textcolorlight);
+  cursor: pointer;
+  transition: var(--transation);
+}
+
+.preview button:hover {
+  background: var(--accenthover);
+  border-color: var(--accentbright);
+  color: var(--accentbright);
+}
+
+.preview button.danger:hover {
+  background: rgba(219, 37, 70, 0.2);
+  border-color: var(--dangercolor);
+  color: var(--dangertext);
+}
