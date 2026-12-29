@@ -68,6 +68,69 @@ function buildexplorer(body, user) {
       return list;
     }
 
+    if (view == "desktop") {
+      let list = [];
+      for (let i = 0; i < builtinapps.length; i++) {
+        list.push({
+          id: builtinapps[i].id,
+          name: builtinapps[i].name,
+          icon: builtinapps[i].img,
+          kind: "app",
+        });
+      }
+      for (let i = 0; i < otherapps.length; i++) {
+        list.push({
+          id: otherapps[i].name,
+          name: otherapps[i].name,
+          icon: otherapps[i].icon,
+          kind: "webapp",
+          url: otherapps[i].url,
+        });
+      }
+      return list;
+    }
+
+    if (view == "home") {
+      let list = [];
+      let pics = getgallery(user);
+      for (let i = 0; i < pics.length; i++) {
+        list.push({
+          id: pics[i].id,
+          name: pics[i].name,
+          icon: pics[i].dataurl,
+          kind: "photo",
+        });
+      }
+      for (let i = 0; i < builtinapps.length; i++) {
+        list.push({
+          id: builtinapps[i].id,
+          name: builtinapps[i].name,
+          icon: builtinapps[i].img,
+          kind: "app",
+        });
+      }
+      return list;
+    }
+
+    if (view == "storage") {
+      let keys = [
+        getuserkey("cloudnotes", user),
+        getuserkey("cloudtodo", user),
+        getuserkey("cloudgallery", user),
+      ];
+      let list = [];
+      for (let i = 0; i < keys.length; i++) {
+        let raw = localStorage.getItem(keys[i]) || "";
+        list.push({
+          id: keys[i],
+          name: keys[i] + " (" + raw.length + " chars)",
+          icon: "assets/explorer.png",
+          kind: "storage",
+        });
+      }
+      return list;
+    }
+
     return [];
   }
 
