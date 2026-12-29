@@ -35,10 +35,39 @@ function buildexplorer(body, user) {
           id: pics[i].id,
           name: pics[i].name,
           icon: pics[i].dataurl,
+          kind: "photo",
         });
       }
       return list;
     }
+
+    if (view == "localapps") {
+      let list = [];
+      for (let i = 0; i < builtinapps.length; i++) {
+        list.push({
+          id: builtinapps[i].id,
+          name: builtinapps[i].name,
+          icon: builtinapps[i].img,
+          kind: "app",
+        });
+      }
+      return list;
+    }
+
+    if (view == "webapps") {
+      let list = [];
+      for (let i = 0; i < otherapps.length; i++) {
+        list.push({
+          id: otherapps[i].name,
+          name: otherapps[i].name,
+          icon: otherapps[i].icon,
+          kind: "webapp",
+          url: otherapps[i].url,
+        });
+      }
+      return list;
+    }
+
     return [];
   }
 
@@ -69,5 +98,6 @@ function buildexplorer(body, user) {
       rendergrid(getitems(currentview));
     };
   }
+
   rendergrid(getitems(currentview));
 }
