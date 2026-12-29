@@ -278,7 +278,7 @@ function deletegalleryphoto(user, id) {
       newlist.push(list[i]);
     }
   }
-  localStorage.getItem(
+  localStorage.setItem(
     getuserkey("cloudgallery", user),
     JSON.stringify(newlist),
   );

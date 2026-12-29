@@ -144,7 +144,7 @@ function openappwindow(id, user) {
   if (id == "timer") buildtimer(body);
   if (id == "camera") buildcam(body);
   if (id == "settings") buildsettings(body, user);
-  if (id == "explorer") buildexplorer(body);
+  if (id == "explorer") buildexplorer(body, user);
   openwins[id] = { el: win };
 
   let ismax = false;

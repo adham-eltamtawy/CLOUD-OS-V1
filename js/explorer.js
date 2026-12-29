@@ -1,4 +1,4 @@
-function buildexplorer(body) {
+function buildexplorer(body, user) {
   body.innerHTML = `<div class="app">
     <div class="nav">
     <button type="button" class="nav-btn home active" data-view="home">Home</button>
@@ -11,18 +11,18 @@ function buildexplorer(body) {
     <main class="main">
     <div class="topbar">
     <div class="path" id="explorerPath">Cloud OS / Home</div>
-    <input type="search" class=" search" id="explorerSearch" placeholder="Search files or apps" />
+    <input type="search" class="search" id="explorerSearch" placeholder="Search files or apps" />
     </div>
     <div class="grid" id="explorerGrid"></div>
     <div class="preview" id="explorerPreview" style="display:none;"></div>
     </main>
     </div>`;
 
-  let navbtns = document.querySelectorAll(".nav-btn");
-  let path = document.querySelector(".path");
-  let grid = document.querySelector(".grid");
-  let preview = document.querySelector(".preview");
-  let search = document.querySelector(".search");
+  let navbtns = body.querySelectorAll(".nav-btn");
+  let path = body.querySelector(".path");
+  let grid = body.querySelector(".grid");
+  let preview = body.querySelector(".preview");
+  let search = body.querySelector(".search");
   let currentview = "home";
   let selectId = null;
 
@@ -40,21 +40,34 @@ function buildexplorer(body) {
       return list;
     }
     return [];
-    function rendergrid(items) {
-      if (items.length == 0) {
-        grid.innerHTML = `<div class="empty">No items</div>`;
-        return;
-      }
-      let html = "";
-      for (let i = 0; i < items.length; i++) {
-        html += `
+  }
+
+  function rendergrid(items) {
+    if (items.length == 0) {
+      grid.innerHTML = `<div class="empty">No items</div>`;
+      return;
+    }
+    let html = "";
+    for (let i = 0; i < items.length; i++) {
+      html += `
         <button type="button" class="item">
           <img src="${items[i].icon}" alt="" />
           <span class="item-name">${items[i].name}</span>
         </button>
-         `;
-      }
-      grid.innerHTML = html;
+      `;
     }
+    grid.innerHTML = html;
   }
+
+  for (let i = 0; i < navbtns.length; i++) {
+    navbtns[i].onclick = function () {
+      let activebtn = body.querySelector(".nav-btn.active");
+      if (activebtn) activebtn.classList.remove("active");
+      this.classList.add("active");
+      currentview = this.getAttribute("data-view");
+      path.textContent = "Cloud OS/" + this.textContent;
+      rendergrid(getitems(currentview));
+    };
+  }
+  rendergrid(getitems(currentview));
 }
