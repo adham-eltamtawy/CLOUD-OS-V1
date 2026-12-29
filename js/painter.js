@@ -1,4 +1,4 @@
-function buildpaint(body) {
+function buildpaint(body, user) {
   let tools = document.createElement("div");
   tools.className = "painttools";
   tools.innerHTML =
