@@ -17,4 +17,44 @@ function buildexplorer(body) {
     <div class="preview" id="explorerPreview" style="display:none;"></div>
     </main>
     </div>`;
+
+  let navbtns = document.querySelectorAll(".nav-btn");
+  let path = document.querySelector(".path");
+  let grid = document.querySelector(".grid");
+  let preview = document.querySelector(".preview");
+  let search = document.querySelector(".search");
+  let currentview = "home";
+  let selectId = null;
+
+  function getitems(view) {
+    if (view == "gallery") {
+      let pics = getgallery(user);
+      let list = [];
+      for (let i = 0; i < pics.length; i++) {
+        list.push({
+          id: pics[i].id,
+          name: pics[i].name,
+          icon: pics[i].dataurl,
+        });
+      }
+      return list;
+    }
+    return [];
+    function rendergrid(items) {
+      if (items.length == 0) {
+        grid.innerHTML = `<div class="empty">No items</div>`;
+        return;
+      }
+      let html = "";
+      for (let i = 0; i < items.length; i++) {
+        html += `
+        <button type="button" class="item">
+          <img src="${items[i].icon}" alt="" />
+          <span class="item-name">${items[i].name}</span>
+        </button>
+         `;
+      }
+      grid.innerHTML = html;
+    }
+  }
 }
