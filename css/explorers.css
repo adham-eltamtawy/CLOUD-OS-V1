@@ -144,13 +144,10 @@
   transform: translateY(-2px);
 }
 
-.item {
+.item.selected {
   background: var(--accenthover);
   border-color: var(--accentbright);
   box-shadow: var(--shadow);
-}
-
-.item.selected {
 }
 
 .item img {

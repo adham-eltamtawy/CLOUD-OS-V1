@@ -199,6 +199,14 @@ function buildexplorer(body, user) {
     selectId = item.id;
     rendergrid(items);
   };
+  grid.ondblclick = function (e) {
+    let btn = e.target.closest(".item");
+    if (!btn) return;
 
+    let idx = btn.dataset.index;
+    let item = filter()[idx];
+    if (!item) return;
+    openappwindow(selectId, user);
+  };
   rendergrid(filter());
 }
