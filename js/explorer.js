@@ -126,7 +126,10 @@ function buildexplorer(body, user) {
       ];
       let list = [];
       for (let i = 0; i < keys.length; i++) {
-        let raw = localStorage.getItem(keys[i]) || "";
+        let raw = localStorage.getItem(keys[i]);
+        if (raw === null) {
+          continue;
+        }
         list.push({
           id: keys[i],
           name: keys[i] + " (" + raw.length + " chars)",
@@ -186,6 +189,7 @@ function buildexplorer(body, user) {
     }
     return filtered;
   }
+
   search.oninput = function () {
     selectId = null;
     selecteditem = null;
@@ -208,7 +212,7 @@ function buildexplorer(body, user) {
     if (old) {
       old.classList.remove("selected");
     }
-    let controlfilebtns = document.querySelectorAll(".controlfile img");
+    let controlfilebtns = body.querySelectorAll(".controlfile img");
     for (let i = 0; i < controlfilebtns.length; i++) {
       controlfilebtns[i].style.opacity = "1";
     }
@@ -216,6 +220,7 @@ function buildexplorer(body, user) {
     selecteditem = item;
     btn.classList.add("selected");
   };
+
   grid.ondblclick = function (e) {
     let btn = e.target.closest(".item");
     if (!btn) {
@@ -233,25 +238,32 @@ function buildexplorer(body, user) {
       window.open(item.url, "_blank");
     }
   };
+
+  function clear() {
+    selecteditem = null;
+    selectId = null;
+    preview.style.display = "none";
+    let imgs = body.querySelectorAll(".controlfile img");
+    for (let i = 0; i < imgs.length; i++) {
+      imgs[i].style.opacity = "0.3";
+    }
+  }
+
   let deletebtn = body.querySelector(".delete");
   let copybtn = body.querySelector(".copy");
+
   deletebtn.onclick = function () {
-    if (selecteditem) {
-      if (selecteditem.kind == "photo") {
-        deletegalleryphoto(user, selecteditem.id);
-        selecteditem = null;
-        selectId = null;
-        rendergrid(filter());
-      }
-      if (selecteditem.kind == "app" || "webapp") {
-        localStorage.removeItem(selecteditem.id);
-        selecteditem = null;
-        selectId = null;
-        deletebtn.style.opacity = "0.3";
-        copybtn.style.opacity = "0.3";
-        rendergrid(filter());
-      }
+    if (!selecteditem) return;
+
+    if (selecteditem.kind == "photo") {
+      deletegalleryphoto(user, selecteditem.id);
+      clear();
+      rendergrid(filter());
+    } else if (selecteditem.kind == "storage") {
+      localStorage.removeItem(selecteditem.id);
+      clear();
+      rendergrid(filter());
     }
+    rendergrid(filter());
   };
-  rendergrid(filter());
 }
