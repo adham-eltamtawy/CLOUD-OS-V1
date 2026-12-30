@@ -1,4 +1,6 @@
 function buildexplorer(body, user) {
+  let selectId = null;
+  let selecteditem = null;
   body.innerHTML = `<div class="app">
     <div class="nav">
     <button type="button" class="nav-btn home active" data-view="home">Home</button>
@@ -28,7 +30,6 @@ function buildexplorer(body, user) {
   let preview = body.querySelector(".preview");
   let search = body.querySelector(".search");
   let currentview = "home";
-  let selectId = null;
 
   function getitems(view) {
     if (view == "gallery") {
@@ -69,6 +70,7 @@ function buildexplorer(body, user) {
           url: otherapps[i].url,
         });
       }
+
       return list;
     }
 
@@ -154,6 +156,7 @@ function buildexplorer(body, user) {
               <img src="${items[i].icon}" alt="" />
              <span class="item-name">${items[i].name}</span>
            </button>
+
 `;
     }
     grid.innerHTML = html;
@@ -185,6 +188,7 @@ function buildexplorer(body, user) {
   }
   search.oninput = function () {
     selectId = null;
+    selecteditem = null;
     preview.style.display = "none";
     rendergrid(filter());
   };
@@ -208,20 +212,45 @@ function buildexplorer(body, user) {
     for (let i = 0; i < controlfilebtns.length; i++) {
       controlfilebtns[i].style.opacity = "1";
     }
-
+    selectId = item.id;
+    selecteditem = item;
     btn.classList.add("selected");
   };
   grid.ondblclick = function (e) {
     let btn = e.target.closest(".item");
-    if (!btn) return;
+    if (!btn) {
+      return;
+    }
     let idx = btn.dataset.index;
     let item = filter()[idx];
-    if (!item) return;
+    if (!item) {
+      return;
+    }
     if (item.kind === "app") {
       openappwindow(item.id, user);
     }
     if (item.kind === "webapp") {
       window.open(item.url, "_blank");
+    }
+  };
+  let deletebtn = body.querySelector(".delete");
+  let copybtn = body.querySelector(".copy");
+  deletebtn.onclick = function () {
+    if (selecteditem) {
+      if (selecteditem.kind == "photo") {
+        deletegalleryphoto(user, selecteditem.id);
+        selecteditem = null;
+        selectId = null;
+        rendergrid(filter());
+      }
+      if (selecteditem.kind == "app" || "webapp") {
+        localStorage.removeItem(selecteditem.id);
+        selecteditem = null;
+        selectId = null;
+        deletebtn.style.opacity = "0.3";
+        copybtn.style.opacity = "0.3";
+        rendergrid(filter());
+      }
     }
   };
   rendergrid(filter());
