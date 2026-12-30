@@ -24,9 +24,13 @@ function buildtimer(body) {
   function drawtime() {
     let mins = Math.floor(secondsleft / 60);
     let secs = secondsleft % 60;
-    let mtext = mins < 10 ? "0" + mins : mins;
-    let stext = secs < 10 ? "0" + secs : secs;
-    display.textContent = mtext + ":" + stext;
+    if (mins < 10) {
+      mins = "0" + mins;
+    }
+    if (secs < 10) {
+      secs = "0" + secs;
+    }
+    display.textContent = mins + ":" + secs;
   }
 
   for (let i = 0; i < presetbtns.length; i++) {

@@ -283,7 +283,6 @@ function deletegalleryphoto(user, id) {
     JSON.stringify(newlist),
   );
 }
-
 let builtinapps = [
   { id: "notes", name: "Notes", img: "assets/notes.png" },
   { id: "calc", name: "Calculator", img: "assets/calculator.png" },

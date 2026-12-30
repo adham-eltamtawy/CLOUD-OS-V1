@@ -136,17 +136,21 @@ function buildexplorer(body, user) {
 
   function rendergrid(items) {
     if (items.length == 0) {
-      grid.innerHTML = `<div class="empty">No items</div>`;
+      grid.innerHTML = `<div class="empty">No item</div>`;
       return;
     }
     let html = "";
     for (let i = 0; i < items.length; i++) {
+      let selected = "";
+      if (items[i].id === selectId) {
+        selected = " selected";
+      }
       html += `
-        <button type="button" class="item">
-          <img src="${items[i].icon}" alt="" />
-          <span class="item-name">${items[i].name}</span>
-        </button>
-      `;
+            <button type="button" class="item${selected}" data-index="${i}">
+              <img src="${items[i].icon}" alt="" />
+             <span class="item-name">${items[i].name}</span>
+           </button>
+`;
     }
     grid.innerHTML = html;
   }
@@ -162,5 +166,39 @@ function buildexplorer(body, user) {
     };
   }
 
-  rendergrid(getitems(currentview));
+  function filter() {
+    let items = getitems(currentview);
+    let searched = (search.value || "").trim().toLowerCase();
+    if (!searched) return items;
+    let filtered = [];
+    for (let i = 0; i < items.length; i++) {
+      let name = String(items[i].name || "").toLowerCase();
+      if (name.includes(searched)) {
+        filtered.push(items[i]);
+      }
+    }
+    return filtered;
+  }
+  search.oninput = function () {
+    selectId = null;
+    preview.style.display = "none";
+    rendergrid(filter());
+  };
+
+  grid.onclick = function (e) {
+    let btn = e.target.closest(".item");
+    if (!btn) {
+      return;
+    }
+    let idx = btn.dataset.index;
+    let items = filter();
+    let item = items[idx];
+    if (!item) {
+      return;
+    }
+    selectId = item.id;
+    rendergrid(items);
+  };
+
+  rendergrid(filter());
 }

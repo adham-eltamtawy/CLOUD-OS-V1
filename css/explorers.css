@@ -41,8 +41,7 @@
   transition: var(--transation);
 }
 
-.app .nav-btn:hover,
-.app .nav-btn.active {
+.app .nav-btn:hover {
   background: var(--cardhover);
   color: var(--textcolorlight);
 }
@@ -145,10 +144,13 @@
   transform: translateY(-2px);
 }
 
-.item.selected {
+.item {
   background: var(--accenthover);
   border-color: var(--accentbright);
   box-shadow: var(--shadow);
+}
+
+.item.selected {
 }
 
 .item img {
