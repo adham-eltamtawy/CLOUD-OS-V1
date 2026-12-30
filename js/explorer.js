@@ -196,17 +196,21 @@ function buildexplorer(body, user) {
     if (!item) {
       return;
     }
-    selectId = item.id;
-    rendergrid(items);
+    let old = grid.querySelector(".item.selected");
+    if (old) {
+      old.classList.remove("selected");
+    }
+    btn.classList.add("selected");
   };
   grid.ondblclick = function (e) {
     let btn = e.target.closest(".item");
     if (!btn) return;
-
     let idx = btn.dataset.index;
     let item = filter()[idx];
     if (!item) return;
-    openappwindow(selectId, user);
+    if (item.kind === "app") {
+      openappwindow(item.id, user);
+    }
   };
   rendergrid(filter());
 }
