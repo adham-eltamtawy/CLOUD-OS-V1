@@ -10,7 +10,11 @@ function buildexplorer(body, user) {
     </div>
     <main class="main">
     <div class="topbar">
-    <div class="path" id="explorerPath">Cloud OS / Home</div>
+    <div class="path" id="explorerPath" style="min-width:200px">Cloud OS / Home</div>
+    <div class="controlfile">
+      <button class="delete"><img src="assets/delete.png" alt="" /></button>
+      <button class="copy"><img src="assets/copy.png" alt="" /></button>
+    </div>
     <input type="search" class="search" id="explorerSearch" placeholder="Search files or apps" />
     </div>
     <div class="grid" id="explorerGrid"></div>
@@ -200,6 +204,11 @@ function buildexplorer(body, user) {
     if (old) {
       old.classList.remove("selected");
     }
+    let controlfilebtns = document.querySelectorAll(".controlfile img");
+    for (let i = 0; i < controlfilebtns.length; i++) {
+      controlfilebtns[i].style.opacity = "1";
+    }
+
     btn.classList.add("selected");
   };
   grid.ondblclick = function (e) {

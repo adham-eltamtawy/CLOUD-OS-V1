@@ -247,3 +247,29 @@
   border-color: var(--dangercolor);
   color: var(--dangertext);
 }
+
+.controlfile {
+  display: flex;
+  width: 100%;
+  gap: 30px;
+  height: fit-content;
+}
+
+.controlfile button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  height: 16px;
+  width: 16px;
+  cursor: pointer;
+}
+
+.controlfile img {
+  height: 25px;
+  width: 25px;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
