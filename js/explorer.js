@@ -211,6 +211,9 @@ function buildexplorer(body, user) {
     if (item.kind === "app") {
       openappwindow(item.id, user);
     }
+    if (item.kind === "webapp") {
+      window.open(item.url, "_blank");
+    }
   };
   rendergrid(filter());
 }
