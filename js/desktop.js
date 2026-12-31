@@ -11,7 +11,7 @@ async function searchcloudedge(query, webresults, lang) {
     '<div class="moving" style="width:60%; margin: 0 20%;"></div>';
 
   let q = encodeURIComponent(txt);
-  let googleurl = "https://google.com" + q;
+  let googleurl = "https://www.google.com/search?q=" + q;
   let wikiurl =
     "https://" +
     lang +
