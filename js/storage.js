@@ -1,4 +1,5 @@
 // ##############################acount.js###########################
+let body = document.querySelector("body");
 let accountskey = "accounts";
 let lastkey = "last";
 let olderkey = "older";

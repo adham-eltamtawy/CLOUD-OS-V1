@@ -152,11 +152,11 @@ function renderaccount() {
   maindiv.innerHTML =
     '<div class="youraccount">' +
     '<img src="' +
-    replace(last.picture) +
+    last.picture +
     '" onerror="this.src=\'assets/default-user-img.png\'">' +
     "</div>" +
     '<h2 class="accname">' +
-    replace(last.name) +
+    last.name +
     "</h2>" +
     '<p class="acchint">' +
     hinttext +
