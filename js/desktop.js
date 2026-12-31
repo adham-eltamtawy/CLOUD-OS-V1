@@ -728,7 +728,9 @@ function opendesktop() {
                   encodeURIComponent(id),
               );
               setTimeout(updatehardwareinfo, 1500);
-            } catch (err) {}
+            } catch (err) {
+              return [];
+            }
           };
         }
       }
@@ -781,7 +783,9 @@ function opendesktop() {
             }
             renderbluetoothpanel(data.bluetooth);
           }
-        } catch (e) {}
+        } catch (e) {
+          return [];
+        }
       }
 
       if (wifibtn) {
@@ -791,7 +795,9 @@ function opendesktop() {
           try {
             await fetch("http://localhost:8085/wifi/" + act);
             setTimeout(updatehardwareinfo, 1000);
-          } catch (error) {}
+          } catch (error) {
+            return [];
+          }
         };
       }
 
@@ -801,8 +807,10 @@ function opendesktop() {
           let act = this.classList.contains("active") ? "off" : "on";
           try {
             await fetch("http://localhost:8085/bluetooth/" + act);
-            setTimeout(updatehardwareinfo, 1000);
-          } catch (err) {}
+            setTimeout(updatehardwareinfo, 10000);
+          } catch (err) {
+            return [];
+          }
         };
       }
 

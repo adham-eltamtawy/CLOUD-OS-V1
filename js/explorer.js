@@ -145,15 +145,13 @@ function buildexplorer(body, user) {
     for (let i = 0; i < items.length; i++) {
       let selected = "";
       if (items[i].id === selectId) {
-        selected = " selected";
+        selected = "selected";
       }
       html += `
             <button type="button" class="item${selected}" data-index="${i}">
               <img src="${items[i].icon}" alt="" />
              <span class="item-name">${items[i].name}</span>
-           </button>
-
-`;
+           </button>`;
     }
     grid.innerHTML = html;
   }
@@ -183,7 +181,7 @@ function buildexplorer(body, user) {
     return filtered;
   }
 
-  search.oninput = function () {
+  search.on = function () {
     selectId = null;
     selecteditem = null;
     preview.style.display = "none";
@@ -243,7 +241,6 @@ function buildexplorer(body, user) {
   }
 
   let deletebtn = body.querySelector(".delete");
-  let copybtn = body.querySelector(".copy");
 
   deletebtn.onclick = function () {
     if (!selecteditem) return;
