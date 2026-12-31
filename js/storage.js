@@ -27,13 +27,6 @@ let stop = false;
 let pulsetimer;
 let center = "translate(-50%, -50%)";
 
-// ############################ explorer.js ##########################
-let path = body.querySelector(".path");
-let grid = body.querySelector(".grid");
-let preview = body.querySelector(".preview");
-let search = body.querySelector(".search");
-let currentview = "home";
-
 // ############################ apps ####################################
 let topz = 200;
 let clocktimer = null;

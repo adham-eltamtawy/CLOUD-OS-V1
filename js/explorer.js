@@ -23,7 +23,12 @@ function buildexplorer(body, user) {
     <div class="preview" id="explorerPreview" style="display:none;"></div>
     </main>
     </div>`;
-
+  let path = body.querySelector(".path");
+  let grid = body.querySelector(".grid");
+  let preview = body.querySelector(".preview");
+  let search = body.querySelector(".search");
+  let navbtns = body.querySelectorAll(".nav-btn");
+  let currentview = "home";
   function getitems(view) {
     if (view == "gallery") {
       let pics = getgallery(user);
@@ -181,7 +186,7 @@ function buildexplorer(body, user) {
     return filtered;
   }
 
-  search.on = function () {
+  search.oninput = function () {
     selectId = null;
     selecteditem = null;
     preview.style.display = "none";
