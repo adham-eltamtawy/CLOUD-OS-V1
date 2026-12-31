@@ -100,6 +100,62 @@ async function searchcloudedge(query, webresults, lang) {
     webresults.scrollTop = 0;
   }
 }
+
+function renderdeskic() {
+  let desk = document.getElementById("desktopicons");
+  desk.innerHTML = "";
+  let user = getactiveaccount();
+  let userapps = getotherapps(user);
+  let web = document.querySelector(".web");
+  let edgebtn = document.querySelector(".cloudedge");
+
+  let deskitems = [];
+
+  for (let i = 0; i < builtinapps.length; i++) {
+    deskitems.push(builtinapps[i]);
+  }
+  for (let i = 0; i < userapps.length; i++) {
+    let a = userapps[i];
+    deskitems.push({
+      id: a.id,
+      name: a.name,
+      url: a.url,
+      icon: a.icon,
+      web: true,
+      tint: a.tint,
+    });
+  }
+  for (let i = 0; i < deskitems.length; i++) {
+    let item = deskitems[i];
+    let el = document.createElement("button");
+    el.type = "button";
+    el.className = "deskicon";
+    let icon = document.createElement("span");
+    icon.className = "deskimg";
+    if (icon.tint) {
+      icon.style.color = item.tint;
+    } else {
+      icon.innerHTML =
+        '<img src="' + replace(it.img || it.icon) + '" alt="app" />';
+    }
+
+    let label = document.createElement("span");
+    label.className = "desklabel";
+    label.textContent = item.name;
+
+    el.appendChild(icon);
+    el.appendChild(label);
+
+    el.onclick = function () {
+      if (item.web) {
+        openapp(item);
+      } else {
+        openappwindow(item.id, user);
+      }
+    };
+    desk.appendChild(el);
+  }
+}
 function opendesktop() {
   setTimeout(function () {
     if (content) content.style.display = "none";
@@ -165,6 +221,8 @@ function opendesktop() {
             <p>${replace(user.email || "guest account")}</p>
             <span class="cloudbadge">${badge}</span>
           </div>
+
+
           <div class="sysinfo" id="sysinfo">Loading device info...</div>
           <div class="menuactions">
             <button class="menubtn" id="switchaccbtn">+ change account</button>
@@ -456,56 +514,7 @@ function opendesktop() {
         }, 1000);
       }
       renderdeviceinfo();
-
-      let deskitems = [];
-      for (let i = 0; i < builtinapps.length; i++)
-        deskitems.push(builtinapps[i]);
-      for (let i = 0; i < otherapps.length; i++) {
-        let a = otherapps[i];
-        deskitems.push({
-          id: a.id,
-          name: a.name,
-          url: a.url,
-          icon: a.icon,
-          img: a.img,
-          tint: a.tint,
-          web: true,
-        });
-      }
-
-      for (let i = 0; i < deskitems.length; i++) {
-        let it = deskitems[i];
-        let el = document.createElement("button");
-        el.type = "button";
-        el.className = "deskicon";
-
-        let tile = document.createElement("span");
-        tile.className = "deskimg";
-        if (it.tint) {
-          tile.style.color = it.tint;
-        } else {
-          tile.innerHTML =
-            '<img src="' + replace(it.img || it.icon) + '" alt="app" />';
-        }
-
-        let lbl = document.createElement("span");
-        lbl.className = "desklabel";
-        lbl.textContent = it.name;
-
-        el.appendChild(tile);
-        el.appendChild(lbl);
-
-        el.onclick = function () {
-          if (it.web) openapp(it);
-          else if (it.id == "edge") {
-            if (!web.classList.contains("active")) edgebtn.click();
-          } else {
-            openappwindow(it.id, user);
-          }
-        };
-        if (desk) desk.appendChild(el);
-      }
-
+      renderdeskic();
       function renderwifipanel(wifi) {
         if (!nearbylist || !wifi) return;
         if (
@@ -1238,8 +1247,7 @@ function opendesktop() {
       }
       let edgebtn = document.querySelector(".cloudedge");
       if (edgebtn) edgebtn.style.opacity = 1;
-      let deskel = document.getElementById("desktopicons");
-      if (deskel) deskel.classList.add("show");
+      renderdeskic();
     }, 500);
   }, 200);
 }

@@ -1,6 +1,7 @@
 function buildexplorer(body, user) {
   let selectId = null;
   let selecteditem = null;
+  let newapps = [];
   body.innerHTML = `<div class="app">
     <div class="nav">
     <button type="button" class="nav-btn home active" data-view="home">Home</button>
@@ -264,6 +265,7 @@ function buildexplorer(body, user) {
         }
       }
       saveotherapps(user, newapps);
+      renderdeskic();
     }
 
     clear();
