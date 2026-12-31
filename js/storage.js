@@ -53,7 +53,7 @@ let defaultapps = [
   },
 ];
 
-const otherapps = [
+let otherapps = [
   {
     name: "Google",
     icon: "https://www.google.com/s2/favicons?domain=google.com&sz=128",
@@ -328,6 +328,19 @@ function deletegalleryphoto(user, id) {
     getuserkey("cloudgallery", user),
     JSON.stringify(newlist),
   );
+}
+
+function getotherapps(user) {
+  let saved = localStorage.getItem(getuserkey("otherapps", user));
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  return otherapps.slice();
+}
+
+function saveotherapps(user, list) {
+  localStorage.setItem(getuserkey("otherapps", user));
+  JSON.parse(list);
 }
 let builtinapps = [
   { id: "notes", name: "Notes", img: "assets/notes.png" },

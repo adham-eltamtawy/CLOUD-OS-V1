@@ -58,14 +58,15 @@ function buildexplorer(body, user) {
     }
 
     if (view == "webapps") {
+      let apps = getotherapps(user);
       let list = [];
-      for (let i = 0; i < otherapps.length; i++) {
+      for (let i = 0; i < apps.length; i++) {
         list.push({
-          id: otherapps[i].name,
-          name: otherapps[i].name,
-          icon: otherapps[i].icon,
+          id: apps[i].name,
+          name: apps[i].name,
+          icon: apps[i].icon,
           kind: "webapp",
-          url: otherapps[i].url,
+          url: apps[i].url,
         });
       }
 
@@ -73,6 +74,7 @@ function buildexplorer(body, user) {
     }
 
     if (view == "desktop") {
+      let apps = getotherapps(user);
       let list = [];
       for (let i = 0; i < builtinapps.length; i++) {
         list.push({
@@ -82,13 +84,13 @@ function buildexplorer(body, user) {
           kind: "app",
         });
       }
-      for (let i = 0; i < otherapps.length; i++) {
+      for (let i = 0; i < apps.length; i++) {
         list.push({
-          id: otherapps[i].name,
-          name: otherapps[i].name,
-          icon: otherapps[i].icon,
+          id: apps[i].name,
+          name: apps[i].name,
+          icon: apps[i].icon,
           kind: "webapp",
-          url: otherapps[i].url,
+          url: apps[i].url,
         });
       }
       return list;
@@ -153,7 +155,7 @@ function buildexplorer(body, user) {
         selected = "selected";
       }
       html += `
-            <button type="button" class="item${selected}" data-index="${i}">
+            <button type="button" class="item ${selected}" data-index="${i}">
               <img src="${items[i].icon}" alt="" />
              <span class="item-name">${items[i].name}</span>
            </button>`;
@@ -252,13 +254,20 @@ function buildexplorer(body, user) {
 
     if (selecteditem.kind == "photo") {
       deletegalleryphoto(user, selecteditem.id);
-      clear();
-      rendergrid(filter());
     } else if (selecteditem.kind == "storage") {
       localStorage.removeItem(selecteditem.id);
-      clear();
-      rendergrid(filter());
+    } else if (selecteditem.kind == "webapp") {
+      let apps = getotherapps(user);
+      for (let i = 0; i < apps.length; i++) {
+        if (apps[i].name !== selecteditem.name) {
+          newapps.push(apps[i]);
+        }
+      }
+      saveotherapps(user, newapps);
     }
+
+    clear();
     rendergrid(filter());
   };
+  rendergrid(filter());
 }
