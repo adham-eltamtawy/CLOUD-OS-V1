@@ -24,13 +24,6 @@ function buildexplorer(body, user) {
     </main>
     </div>`;
 
-  let navbtns = body.querySelectorAll(".nav-btn");
-  let path = body.querySelector(".path");
-  let grid = body.querySelector(".grid");
-  let preview = body.querySelector(".preview");
-  let search = body.querySelector(".search");
-  let currentview = "home";
-
   function getitems(view) {
     if (view == "gallery") {
       let pics = getgallery(user);

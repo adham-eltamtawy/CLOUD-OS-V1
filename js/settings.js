@@ -72,8 +72,7 @@ function buildsettings(body, user) {
       if (target) target.style.display = "block";
     };
   }
-  let slider = body.querySelector("#setbrightslider");
-  let valtext = body.querySelector("#setbrightval");
+
   if (slider) {
     slider.oninput = function () {
       let v = this.value;

@@ -1,26 +1,4 @@
 function buildcalc(body) {
-  let buttons = [
-    ["C", "fn"],
-    ["±", "fn"],
-    ["%", "fn"],
-    ["÷", "op"],
-    ["7", ""],
-    ["8", ""],
-    ["9", ""],
-    ["×", "op"],
-    ["4", ""],
-    ["5", ""],
-    ["6", ""],
-    ["−", "op"],
-    ["1", ""],
-    ["2", ""],
-    ["3", ""],
-    ["+", "op"],
-    ["0", "zero"],
-    [".", ""],
-    ["=", "eq"],
-  ];
-
   body.innerHTML =
     '<div class="calcscreen">' +
     '<div class="calcexpr"></div>' +

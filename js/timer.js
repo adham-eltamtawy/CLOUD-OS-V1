@@ -14,13 +14,6 @@ function buildtimer(body) {
     "</div>" +
     "</div>";
 
-  let display = body.querySelector(".timerdisplay");
-  let startbtn = body.querySelector(".start");
-  let resetbtn = body.querySelector(".reset");
-  let presetbtns = body.querySelectorAll(".tpreset");
-  let total = 300;
-  let secondsleft = 300;
-
   function drawtime() {
     let mins = Math.floor(secondsleft / 60);
     let secs = secondsleft % 60;

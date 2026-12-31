@@ -3,7 +3,9 @@ function startpulse() {
   add.style.transition = "box-shadow 0.35s ease, opacity 0.2s ease";
 
   pulsetimer = setInterval(function () {
-    if (stop == true) return;
+    if (stop == true) {
+      return;
+    }
 
     if (growing) {
       scale += 0.003;

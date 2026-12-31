@@ -1,3 +1,4 @@
+// ##############################acount.js###########################
 let accountskey = "accounts";
 let lastkey = "last";
 let olderkey = "older";
@@ -16,6 +17,7 @@ let inputpassword = document.querySelector(".password input");
 let googlebutton = document.getElementById("googlebutton");
 let loginbtn = document.getElementById("loginbtn");
 let profile = document.querySelector(".user-profile");
+let navbtns = body.querySelectorAll(".nav-btn");
 let googlelogin = null;
 let scale = 1;
 let growing = true;
@@ -24,6 +26,14 @@ let stop = false;
 let pulsetimer;
 let center = "translate(-50%, -50%)";
 
+// ############################ explorer.js ##########################
+let path = body.querySelector(".path");
+let grid = body.querySelector(".grid");
+let preview = body.querySelector(".preview");
+let search = body.querySelector(".search");
+let currentview = "home";
+
+// ############################ apps ####################################
 let topz = 200;
 let clocktimer = null;
 let mytimer = null;
@@ -80,6 +90,48 @@ const otherapps = [
     icon: "https://www.google.com/s2/favicons?domain=netflix.com&sz=128",
     url: "https://netflix.com",
   },
+];
+
+let display = body.querySelector(".timerdisplay");
+let startbtn = body.querySelector(".start");
+let resetbtn = body.querySelector(".reset");
+let presetbtns = body.querySelectorAll(".tpreset");
+let total = 300;
+let secondsleft = 300;
+
+let input = body.querySelector(".todoinput");
+let addbtn = body.querySelector(".todoadd");
+let list = body.querySelector(".todolist");
+
+let video = body.querySelector("#video");
+let canvas = body.querySelector("#photocanvas");
+let capturebtn = body.querySelector("#captureBtn");
+let gallery = body.querySelector("#gallery");
+let msg = body.querySelector(".cammsg");
+
+let slider = body.querySelector("#setbrightslider");
+let valtext = body.querySelector("#setbrightval");
+
+let buttons = [
+  ["C", "fn"],
+  ["±", "fn"],
+  ["%", "fn"],
+  ["÷", "op"],
+  ["7", ""],
+  ["8", ""],
+  ["9", ""],
+  ["×", "op"],
+  ["4", ""],
+  ["5", ""],
+  ["6", ""],
+  ["−", "op"],
+  ["1", ""],
+  ["2", ""],
+  ["3", ""],
+  ["+", "op"],
+  ["0", "zero"],
+  [".", ""],
+  ["=", "eq"],
 ];
 
 let noframe = [
