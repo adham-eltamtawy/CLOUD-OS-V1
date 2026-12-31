@@ -339,7 +339,7 @@ function getotherapps(user) {
 }
 
 function saveotherapps(user, list) {
-  localStorage.setItem(getuserkey("otherapps", user), JSON.parse(list));
+  localStorage.setItem(getuserkey("otherapps", user), JSON.stringify(list));
 }
 let builtinapps = [
   { id: "notes", name: "Notes", img: "assets/notes.png" },

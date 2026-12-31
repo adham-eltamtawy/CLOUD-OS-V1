@@ -1,7 +1,6 @@
 function buildexplorer(body, user) {
   let selectId = null;
   let selecteditem = null;
-  let newapps = [];
   body.innerHTML = `<div class="app">
     <div class="nav">
     <button type="button" class="nav-btn home active" data-view="home">Home</button>
@@ -252,7 +251,7 @@ function buildexplorer(body, user) {
 
   deletebtn.onclick = function () {
     if (!selecteditem) return;
-
+    let newapps = [];
     if (selecteditem.kind == "photo") {
       deletegalleryphoto(user, selecteditem.id);
     } else if (selecteditem.kind == "storage") {
@@ -267,7 +266,6 @@ function buildexplorer(body, user) {
       saveotherapps(user, newapps);
       renderdeskic();
     }
-
     clear();
     rendergrid(filter());
   };

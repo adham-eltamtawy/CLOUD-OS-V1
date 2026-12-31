@@ -11,11 +11,7 @@ async function searchcloudedge(query, webresults, lang) {
     '<div class="moving" style="width:60%; margin: 0 20%;"></div>';
 
   let q = encodeURIComponent(txt);
-  let ddgurl =
-    "https://api.duckduckgo.com/?q=" +
-    q +
-    "&format=json&no_html=1&skip_disambig=1";
-  let googleurl = "https://www.google.com/search?q=" + q;
+  let googleurl = "https://google.com" + q;
   let wikiurl =
     "https://" +
     lang +
@@ -25,89 +21,84 @@ async function searchcloudedge(query, webresults, lang) {
 
   let items = [];
 
-  if (lang == "en" || "") {
-    try {
-      let r2 = await fetch(wikiurl);
-      let w = await r2.json();
-      if (myid != lastsearchid) return;
-      if (w.query && w.query.pages) {
-        let pages = [];
-        for (let k in w.query.pages) {
-          pages.push(w.query.pages[k]);
-        }
-        pages.sort(function (a, b) {
-          return a.index - b.index;
-        });
+  try {
+    let r2 = await fetch(wikiurl);
+    let w = await r2.json();
+    if (myid != lastsearchid) return;
+    if (w.query && w.query.pages) {
+      let pages = [];
+      for (let k in w.query.pages) {
+        pages.push(w.query.pages[k]);
+      }
+      pages.sort(function (a, b) {
+        return a.index - b.index;
+      });
 
-        for (let i = 0; i < pages.length; i++) {
-          let p = pages[i];
-          let found = false;
-          for (let j = 0; j < items.length; j++) {
-            if (items[j].title.toLowerCase() == p.title.toLowerCase()) {
-              found = true;
-              break;
-            }
+      for (let i = 0; i < pages.length; i++) {
+        let p = pages[i];
+        let found = false;
+        for (let j = 0; j < items.length; j++) {
+          if (items[j].title.toLowerCase() == p.title.toLowerCase()) {
+            found = true;
+            break;
           }
-          if (!found) {
-            let pic = p.thumbnail ? p.thumbnail.source : "";
-            items.push({
-              title: p.title,
-              link: "https://" + lang + ".wikipedia.org/?curid=" + p.pageid,
-              displaylink: lang + ".wikipedia.org",
-              snippet: p.extract || "",
-              image: pic,
-            });
-          }
+        }
+        if (!found) {
+          let pic = p.thumbnail ? p.thumbnail.source : "";
+          items.push({
+            title: p.title,
+            link: "https://" + lang + ".wikipedia.org/?curid=" + p.pageid,
+            displaylink: lang + ".wikipedia.org",
+            snippet: p.extract || "",
+            image: pic,
+          });
         }
       }
-    } catch (e) {}
-
-    let out = "";
-    if (items.length == 0) {
-      out +=
-        '<div class="webstatus">No results found here, try Google below.</div>';
     }
+  } catch (e) {}
 
-    for (let i = 0; i < items.length; i++) {
-      let it = items[i];
-      let img = it.image
-        ? '<img src="' + replace(it.image) + '" alt="" />'
-        : "";
-      out +=
-        '<a class="webcard" href="' +
-        replace(it.link) +
-        '" target="_blank">' +
-        img +
-        '<div class="cardbody"><h4>' +
-        replace(it.title) +
-        "</h4><span>" +
-        replace(it.displaylink) +
-        "</span><p>" +
-        replace(it.snippet) +
-        "</p></div></a>";
-    }
-
+  let out = "";
+  if (items.length == 0) {
     out +=
-      '<a class="webcard" data-external="1" href="' +
-      googleurl +
-      '" target="_blank">' +
-      '<div class="cardbody"><h4>Search "' +
-      replace(txt) +
-      '" on Google</h4>' +
-      "<span>google.com</span><p>Open full web results in a new tab.</p></div></a>";
-
-    webresults.innerHTML = out;
-    webresults.scrollTop = 0;
+      '<div class="webstatus">No results found here, try Google below.</div>';
   }
+
+  for (let i = 0; i < items.length; i++) {
+    let it = items[i];
+    let img = it.image ? '<img src="' + replace(it.image) + '" alt="" />' : "";
+    out +=
+      '<a class="webcard" href="' +
+      replace(it.link) +
+      '" target="_blank">' +
+      img +
+      '<div class="cardbody"><h4>' +
+      replace(it.title) +
+      "</h4><span>" +
+      replace(it.displaylink) +
+      "</span><p>" +
+      replace(it.snippet) +
+      "</p></div></a>";
+  }
+
+  out +=
+    '<a class="webcard" data-external="1" href="' +
+    googleurl +
+    '" target="_blank">' +
+    '<div class="cardbody"><h4>Search "' +
+    replace(txt) +
+    '" on Google</h4>' +
+    "<span>google.com</span><p>Open full web results in a new tab.</p></div></a>";
+
+  webresults.innerHTML = out;
+  webresults.scrollTop = 0;
 }
 
 function renderdeskic() {
   let desk = document.getElementById("desktopicons");
+  if (!desk) return;
   desk.innerHTML = "";
   let user = getactiveaccount();
   let userapps = getotherapps(user);
-  let web = document.querySelector(".web");
-  let edgebtn = document.querySelector(".cloudedge");
 
   let deskitems = [];
 
@@ -122,9 +113,9 @@ function renderdeskic() {
       url: a.url,
       icon: a.icon,
       web: true,
-      tint: a.tint,
     });
   }
+
   for (let i = 0; i < deskitems.length; i++) {
     let item = deskitems[i];
     let el = document.createElement("button");
@@ -132,12 +123,8 @@ function renderdeskic() {
     el.className = "deskicon";
     let icon = document.createElement("span");
     icon.className = "deskimg";
-    if (icon.tint) {
-      icon.style.color = item.tint;
-    } else {
-      icon.innerHTML =
-        '<img src="' + replace(it.img || it.icon) + '" alt="app" />';
-    }
+    icon.innerHTML =
+      '<img src="' + replace(item.img || item.icon) + '" alt="app" />';
 
     let label = document.createElement("span");
     label.className = "desklabel";
@@ -156,6 +143,7 @@ function renderdeskic() {
     desk.appendChild(el);
   }
 }
+
 function opendesktop() {
   setTimeout(function () {
     if (content) content.style.display = "none";
@@ -178,7 +166,6 @@ function opendesktop() {
           <div class="fastsettings-panel" id="fastsettingspanel">
             <div class="fastsettings-grid">
               <div class="wifi-row">
-
                 <button type="button" class="fs-tile wifi active" id="wifibtn">
                   <img src="assets/wifi.png" alt=""><small>Wi-Fi</small>
                 </button>
@@ -221,7 +208,6 @@ function opendesktop() {
             <p>${replace(user.email || "guest account")}</p>
             <span class="cloudbadge">${badge}</span>
           </div>
-
 
           <div class="sysinfo" id="sysinfo">Loading device info...</div>
           <div class="menuactions">
@@ -514,7 +500,7 @@ function opendesktop() {
         }, 1000);
       }
       renderdeviceinfo();
-      renderdeskic();
+
       function renderwifipanel(wifi) {
         if (!nearbylist || !wifi) return;
         if (
@@ -737,9 +723,7 @@ function opendesktop() {
                   encodeURIComponent(id),
               );
               setTimeout(updatehardwareinfo, 1500);
-            } catch (err) {
-              return [];
-            }
+            } catch (err) {}
           };
         }
       }
@@ -792,9 +776,7 @@ function opendesktop() {
             }
             renderbluetoothpanel(data.bluetooth);
           }
-        } catch (e) {
-          return [];
-        }
+        } catch (e) {}
       }
 
       if (wifibtn) {
@@ -804,9 +786,7 @@ function opendesktop() {
           try {
             await fetch("http://localhost:8085/wifi/" + act);
             setTimeout(updatehardwareinfo, 1000);
-          } catch (error) {
-            return [];
-          }
+          } catch (error) {}
         };
       }
 
@@ -817,9 +797,7 @@ function opendesktop() {
           try {
             await fetch("http://localhost:8085/bluetooth/" + act);
             setTimeout(updatehardwareinfo, 10000);
-          } catch (err) {
-            return [];
-          }
+          } catch (err) {}
         };
       }
 
@@ -965,8 +943,9 @@ function opendesktop() {
 
       function showhome() {
         let tiles = "";
-        for (let i = 0; i < otherapps.length; i++) {
-          let a = otherapps[i];
+        let userapps = getotherapps(user);
+        for (let i = 0; i < userapps.length; i++) {
+          let a = userapps[i];
           tiles +=
             '<a class="quicktile" href="' +
             replace(a.url) +
@@ -1021,17 +1000,29 @@ function opendesktop() {
           html +=
             '<div class="sugheader"><span>Recent searches</span><span class="sugclear">Clear</span></div>';
         }
+
         for (let i = 0; i < list.length; i++) {
-          let ic = ishist ? "🕘" : "🔍";
-          html +=
+          let ic = "";
+          if (ishist) {
+            ic = "🕘";
+          } else {
+            ic = "🔍";
+          }
+
+          html =
+            html +
             '<div class="sugitem" data-i="' +
             i +
-            '"><span>' +
+            '">' +
+            "<span>" +
             ic +
-            "</span><span>" +
+            "</span>" +
+            "<span>" +
             replace(list[i]) +
-            "</span></div>";
+            "</span>" +
+            "</div>";
         }
+
         sug.innerHTML = html;
         sug.classList.add("show");
       }
@@ -1248,6 +1239,8 @@ function opendesktop() {
       let edgebtn = document.querySelector(".cloudedge");
       if (edgebtn) edgebtn.style.opacity = 1;
       renderdeskic();
+      let deskel = document.getElementById("desktopicons");
+      if (deskel) deskel.classList.add("show");
     }, 500);
   }, 200);
 }
