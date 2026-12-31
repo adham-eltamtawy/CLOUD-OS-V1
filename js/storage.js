@@ -1,4 +1,3 @@
-// ##############################acount.js###########################
 let body = document.querySelector("body");
 let accountskey = "accounts";
 let lastkey = "last";
@@ -26,11 +25,6 @@ let enough = false;
 let stop = false;
 let pulsetimer;
 let center = "translate(-50%, -50%)";
-
-// ############################ apps ####################################
-let topz = 200;
-let clocktimer = null;
-let mytimer = null;
 
 let openwins = {};
 let windowcount = 0;
@@ -86,25 +80,11 @@ let otherapps = [
   },
 ];
 
-let display = body.querySelector(".timerdisplay");
-let startbtn = body.querySelector(".start");
-let resetbtn = body.querySelector(".reset");
-let presetbtns = body.querySelectorAll(".tpreset");
 let total = 300;
 let secondsleft = 300;
-
-let input = body.querySelector(".todoinput");
-let addbtn = body.querySelector(".todoadd");
-let list = body.querySelector(".todolist");
-
-let video = body.querySelector("#video");
-let canvas = body.querySelector("#photocanvas");
-let capturebtn = body.querySelector("#captureBtn");
-let gallery = body.querySelector("#gallery");
-let msg = body.querySelector(".cammsg");
-
-let slider = body.querySelector("#setbrightslider");
-let valtext = body.querySelector("#setbrightval");
+let topz = 200;
+let mytimer = null;
+let clocktimer = null;
 
 let buttons = [
   ["C", "fn"],

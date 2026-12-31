@@ -59,6 +59,8 @@ function buildsettings(body, user) {
     "</div>" +
     "</div>";
 
+  let slider = body.querySelector("#setbrightslider");
+  let valtext = body.querySelector("#setbrightval");
   let tabs = body.querySelectorAll(".set-tab");
   let panes = body.querySelectorAll(".set-pane");
   for (let i = 0; i < tabs.length; i++) {

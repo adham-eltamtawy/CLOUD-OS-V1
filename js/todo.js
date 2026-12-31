@@ -9,6 +9,9 @@ function buildtodo(body, user) {
     "</div>" +
     '<div class="todolist"></div>' +
     "</div>";
+  let input = body.querySelector(".todoinput");
+  let addbtn = body.querySelector(".todoadd");
+  let list = body.querySelector(".todolist");
 
   function showtasks() {
     list.innerHTML = "";

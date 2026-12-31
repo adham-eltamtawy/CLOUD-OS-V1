@@ -9,7 +9,11 @@ function buildcam(body) {
     "</div>" +
     '<div id="gallery" class="camera-gallery"></div>' +
     "</div>";
-
+  let video = body.querySelector("#video");
+  let canvas = body.querySelector("#photocanvas");
+  let capturebtn = body.querySelector("#captureBtn");
+  let gallery = body.querySelector("#gallery");
+  msg = body.querySelector(".cammsg");
   let timer = setInterval(function () {
     navigator.mediaDevices
       .getUserMedia({ video: true, audio: false })
