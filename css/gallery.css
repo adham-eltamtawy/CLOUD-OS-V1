@@ -1,0 +1,43 @@
+.refreshbtn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  margin: 10px;
+  background: rgb(10, 10, 10);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.gallery-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  width: 90px;
+  height: 70px;
+}
+
+.gallery-gallery span {
+  display: none;
+}
+
+.gallery-gallery img {
+  width: 70px;
+  height: 70px;
+  border-radius: 25px;
+  object-fit: cover;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.refreshbtn:hover {
+  background: var(--accenthover);
+}
+
+.refresh-icon {
+  width: 20px;
+  height: 20px;
+}

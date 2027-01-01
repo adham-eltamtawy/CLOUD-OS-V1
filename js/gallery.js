@@ -2,14 +2,15 @@ function buildgallery(body, user) {
   body.innerHTML =
     '<div class="gallery-app">' +
     '<div class="gallery-controls">' +
-    '<button type="button" id="refreshBtn">Refresh</button>' +
+    '<button type="button" id="refreshBtn" class="refreshbtn">' +
+    '<img src="assets/refreshbtn.png" alt="Refresh" class="refresh-icon" />' +
+    "</button>" +
     "</div>" +
     '<div id="gallery" class="gallery-gallery"></div>' +
     "</div>";
 
   let gallery = body.querySelector("#gallery");
   let refreshbtn = body.querySelector("#refreshBtn");
-  let currentuser = user || getactiveaccount();
   function rendergallery() {
     let pics = getgallery(user);
     gallery.innerHTML = "";
