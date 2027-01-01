@@ -253,6 +253,7 @@ function buildexplorer(body, user) {
   }
 
   let deletebtn = body.querySelector(".delete");
+  let copybtn = body.querySelector(".copy");
 
   deletebtn.onclick = function () {
     if (!selecteditem) return;
@@ -274,6 +275,27 @@ function buildexplorer(body, user) {
     }
     clear();
     rendergrid(filter());
+  };
+
+  copybtn.onclick = function () {
+    if (!selecteditem) {
+      return;
+    }
+    let text = selecteditem.name;
+    if (selecteditem.kind == "webapp") {
+      text = selecteditem.url;
+      console.log(text);
+    } else if (selecteditem.kind === "storage") {
+      text = localStorage.getItem(selecteditem.id);
+      console.log(text);
+    } else if (selecteditem.kind == "photo") {
+      text = selecteditem.icon;
+      console.log(text);
+    } else if (selecteditem.kind == "app") {
+      text = selecteditem.url || selecteditem.name;
+      console.log(text);
+    }
+    navigator.clipboard.writeText(text);
   };
   rendergrid(filter());
 }
