@@ -49,6 +49,8 @@ function buildcam(body) {
       link.download = "photo.png";
       link.click();
     };
+    localStorage.setItem("photo", img.src);
+    console.log(localStorage.getItem("photo"));
     gallery.prepend(img);
   };
 }

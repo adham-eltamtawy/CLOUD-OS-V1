@@ -20,7 +20,6 @@ function startpulse() {
         enough = false;
       }
     }
-
     add.style.transform = center + " scale(" + scale + ")";
   }, 15);
 }

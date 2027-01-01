@@ -356,11 +356,14 @@ function opendesktop() {
         fastbtn.onclick = function (e) {
           e.stopPropagation();
           if (menu) menu.classList.remove("active");
-          if (fastpanel.classList.contains("active")) closefastpanel();
-          else fastpanel.classList.add("active");
+          if (fastpanel.classList.contains("active")) {
+            closefastpanel();
+          } else {
+            fastpanel.classList.add("active");
+            updatehardwareinfo();
+          }
         };
       }
-
       if (wifiarrowbtn && fastpanel) {
         wifiarrowbtn.onclick = function (e) {
           e.stopPropagation();
@@ -644,8 +647,8 @@ function opendesktop() {
                 updatehardwareinfo();
               }
             } catch (err) {
-              wifierr = "Bridge connection error";
               updatehardwareinfo();
+              return;
             }
           };
         }
@@ -723,17 +726,20 @@ function opendesktop() {
                   encodeURIComponent(id),
               );
               setTimeout(updatehardwareinfo, 1500);
-            } catch (err) {}
+            } catch (err) {
+              return;
+            }
           };
         }
       }
 
       let hwint = null;
-
+      let enabled = false;
       async function updatehardwareinfo() {
         try {
           let r = await fetch("http://localhost:8085/");
           let data = await r.json();
+          enabled = true;
 
           if (wifibtn && data.wifi) {
             if (data.wifi.enabled) {
@@ -776,33 +782,43 @@ function opendesktop() {
             }
             renderbluetoothpanel(data.bluetooth);
           }
-        } catch (e) {}
-      }
+          if (wifibtn) {
+            wifibtn.onclick = async function (e) {
+              e.stopPropagation();
+              let act = this.classList.contains("active") ? "off" : "on";
+              try {
+                await fetch("http://localhost:8085/wifi/" + act);
+                setTimeout(updatehardwareinfo, 1000);
+              } catch (error) {
+                return;
+              }
+            };
+          }
 
-      if (wifibtn) {
-        wifibtn.onclick = async function (e) {
-          e.stopPropagation();
-          let act = this.classList.contains("active") ? "off" : "on";
-          try {
-            await fetch("http://localhost:8085/wifi/" + act);
-            setTimeout(updatehardwareinfo, 1000);
-          } catch (error) {}
-        };
+          if (btbtn) {
+            btbtn.onclick = async function (e) {
+              e.stopPropagation();
+              let act = this.classList.contains("active") ? "off" : "on";
+              try {
+                await fetch("http://localhost:8085/bluetooth/" + act);
+                setTimeout(updatehardwareinfo, 10000);
+              } catch (err) {
+                return;
+              }
+            };
+          }
+          if (!hwint) {
+            hwint = setInterval(updatehardwareinfo, 3000);
+          }
+        } catch (e) {
+          enabled = false;
+          if (hwint) {
+            clearInterval(hwint);
+            hwint = null;
+          }
+          return;
+        }
       }
-
-      if (btbtn) {
-        btbtn.onclick = async function (e) {
-          e.stopPropagation();
-          let act = this.classList.contains("active") ? "off" : "on";
-          try {
-            await fetch("http://localhost:8085/bluetooth/" + act);
-            setTimeout(updatehardwareinfo, 10000);
-          } catch (err) {}
-        };
-      }
-
-      updatehardwareinfo();
-      hwint = setInterval(updatehardwareinfo, 3000);
 
       function cleanupdesktop() {
         clearInterval(clockint);
