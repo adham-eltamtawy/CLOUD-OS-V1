@@ -38,7 +38,8 @@ function openappwindow(id, user) {
   if (app.img) {
     iconhtml = '<img src="' + app.img + '" style="width: 20px; height: 20px;">';
   } else if (app.icon) {
-    iconhtml = '<i class="' + app.icon + '"></i>';
+    iconhtml =
+      '<img src="' + app.icon + '" style="width: 20px; height: 20px;">';
   }
 
   let tintstyle = "";
