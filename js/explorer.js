@@ -235,6 +235,9 @@ function buildexplorer(body, user) {
     if (item.kind === "webapp") {
       window.open(item.url, "_blank");
     }
+    if (item.kind === "photo") {
+      preview.innerHTML = `<img style="max-width:100%,max-height:300px;border-radius:15px;" src="${item.icon}" alt="" />`;
+    }
   };
 
   function clear() {
@@ -265,6 +268,7 @@ function buildexplorer(body, user) {
       }
       saveotherapps(user, newapps);
       renderdeskic();
+    } else if (selecteditem.kind == "gallery") {
     }
     clear();
     rendergrid(filter());

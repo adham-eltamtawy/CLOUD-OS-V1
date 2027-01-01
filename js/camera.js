@@ -14,6 +14,7 @@ function buildcam(body) {
   let capturebtn = body.querySelector("#captureBtn");
   let gallery = body.querySelector("#gallery");
   msg = body.querySelector(".cammsg");
+  getgallery(getactiveaccount());
   let timer = setInterval(function () {
     navigator.mediaDevices
       .getUserMedia({ video: true, audio: false })
@@ -49,8 +50,12 @@ function buildcam(body) {
       link.download = "photo.png";
       link.click();
     };
-    localStorage.setItem("photo", img.src);
-    console.log(localStorage.getItem("photo"));
+    let photoname =
+      "Photo_" +
+      String(Date.now()) +
+      "_" +
+      Math.floor(Math.random() * 384792876584);
+    savegallery(getactiveaccount(), photoname, "Camera", img.src);
     gallery.prepend(img);
   };
 }

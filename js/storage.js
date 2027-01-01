@@ -268,15 +268,15 @@ function savetasks(user, tasks) {
   localStorage.setItem(getuserkey("cloudtodo", user), JSON.stringify(tasks));
 }
 
-function getgallery() {
-  let savedpic = localStorage.getItem("photo");
+function getgallery(user) {
+  let savedpic = localStorage.getItem(getuserkey("cloudgallery", user));
   if (savedpic) {
     return JSON.parse(savedpic);
   } else {
     return [];
   }
 }
-function savegalleryphoto(user, name, source, dataurl) {
+function savegallery(user, name, source, dataurl) {
   let list = getgallery(user);
   let newphoto = {
     id: String(Date.now()) + "_" + Math.floor(Math.random() * 384792876584),
