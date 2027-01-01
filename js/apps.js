@@ -34,11 +34,17 @@ function openappwindow(id, user) {
   let win = document.createElement("div");
   win.className = "appwin";
 
-  let iconhtml = app.img
-    ? '<img src="' + app.img + '" alt="" />'
-    : app.svg || "";
-  let tintstyle = app.tint ? ' style="color:' + app.tint + '"' : "";
+  let iconhtml = "";
+  if (app.img) {
+    iconhtml = '<img src="' + app.img + '" style="width: 20px; height: 20px;">';
+  } else if (app.icon) {
+    iconhtml = '<i class="' + app.icon + '"></i>';
+  }
 
+  let tintstyle = "";
+  if (app.tint) {
+    tintstyle = ' style="color: ' + app.tint + ';"';
+  }
   win.innerHTML =
     '<div class="wintitle">' +
     '<span class="winicon"' +
@@ -119,6 +125,13 @@ function openappwindow(id, user) {
       left: "0px",
       zIndex: "50",
     },
+    gallery: {
+      w: "50vw",
+      h: "calc(80vh - 85px)",
+      top: "40%",
+      left: "50%",
+      zIndex: "51",
+    },
   };
 
   let size = winsize[id] || { w: "50vw", h: "70vh" };
@@ -145,6 +158,7 @@ function openappwindow(id, user) {
   if (id == "camera") buildcam(body);
   if (id == "settings") buildsettings(body, user);
   if (id == "explorer") buildexplorer(body, user);
+  if (id == "gallery") buildgallery(body, user);
   openwins[id] = { el: win };
 
   let ismax = false;

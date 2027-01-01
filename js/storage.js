@@ -40,6 +40,7 @@ let defaultapps = [
   { id: "camera", name: "Camera", icon: "assets/camera.png" },
   { id: "settings", name: "Settings", icon: "assets/settings.png" },
   { id: "explorer", name: "File Explorer", icon: "assets/explorer.png" },
+  { id: "gallery", name: "Gallery", icon: "assets/gallery.png" },
   {
     name: "Ghost",
     icon: "assets/G.png",
@@ -330,4 +331,5 @@ let builtinapps = [
   { id: "camera", name: "Camera", img: "assets/camera.png" },
   { id: "settings", name: "Settings", img: "assets/settings.png" },
   { id: "explorer", name: "File Explorer", img: "assets/explorer.png" },
+  { id: "gallery", name: "Gallery", icon: "assets/gallery.png" },
 ];

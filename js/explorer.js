@@ -185,6 +185,7 @@ function buildexplorer(body, user) {
         filtered.push(items[i]);
       }
     }
+
     return filtered;
   }
 
@@ -237,6 +238,7 @@ function buildexplorer(body, user) {
     }
     if (item.kind === "photo") {
       preview.innerHTML = `<img style="max-width:100%,max-height:300px;border-radius:15px;" src="${item.icon}" alt="" />`;
+      preview.style.display = "block";
     }
   };
 
