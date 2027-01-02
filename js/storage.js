@@ -258,7 +258,7 @@ function getgallery(user) {
 function savegallery(user, name, source, dataurl) {
   let list = getgallery(user);
   let newphoto = {
-    id: String(Date.now()) + "_" + Math.floor(Math.random() * 384792876584),
+    id: Math.floor(Math.random() * 67676767),
     name: name,
     source: source,
     dataurl: dataurl,
