@@ -96,7 +96,6 @@
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  border: var(--border);
   box-shadow: var(--shadow);
   animation: accountPulse 3s ease-in-out infinite;
   background-color: var(--cardbg);

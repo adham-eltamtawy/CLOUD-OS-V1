@@ -109,27 +109,6 @@ let buttons = [
   ["=", "eq"],
 ];
 
-let noframe = [
-  "google.com",
-  "youtube.com",
-  "github.com",
-  "facebook.com",
-  "instagram.com",
-  "x.com",
-  "twitter.com",
-  "netflix.com",
-  "whatsapp.com",
-  "chatgpt.com",
-  "openai.com",
-  "linkedin.com",
-  "reddit.com",
-  "amazon.com",
-  "tiktok.com",
-  "bing.com",
-  "duckduckgo.com",
-  "discord.com",
-];
-
 let lastsearchid = 0;
 
 function getaccounts() {
@@ -204,7 +183,6 @@ function getactiveaccount() {
   if (active) {
     return JSON.parse(active);
   }
-
   return {
     name: "Cloud User",
     email: "Guest Mode",
