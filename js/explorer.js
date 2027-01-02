@@ -104,7 +104,7 @@ function buildexplorer(body, user) {
         if (raw != null) {
           list.push({
             id: keys[i],
-            name: keys[i] + " (" + raw.length + " chars)",
+            name: keys[i],
             icon: "assets/explorer.png",
             kind: "storage",
           });
@@ -306,17 +306,12 @@ function buildexplorer(body, user) {
         JSON.stringify(pics),
       );
     } else if (selecteditem.kind == "storage") {
-      if (data === null) {
-        showtoast("Could not rename this storage item");
-        return;
-      }
-      if (data !== null) {
-        let data = localStorage.getItem(selecteditem.id);
-        let newkey = getuserkey(newname, user);
-        localStorage.setItem(newkey, data);
-      }
+      let data = localStorage.getItem(selecteditem.id);
+      if (data === null) return;
+      localStorage.setItem(newname, data);
+      localStorage.removeItem(selecteditem.id);
+      console.log("Renamed storage item from", selecteditem.id, "to", newname);
     }
-
     showtoast("Renamed");
     clear();
     rendergrid(filter());

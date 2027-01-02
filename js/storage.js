@@ -225,8 +225,12 @@ function savecloudedgelang(val) {
 }
 
 function getuserkey(appname, user) {
-  if (user && user.email) return appname + ":" + user.email;
-  if (user && user.name) return appname + ":" + user.name;
+  if (user && user.email) {
+    return appname + ":" + user.email;
+  }
+  if (user && user.name) {
+    return appname + ":" + user.name;
+  }
   return appname + ":guest";
 }
 
