@@ -313,5 +313,5 @@ let builtinapps = [
   { id: "camera", name: "Camera", img: "assets/camera.png" },
   { id: "settings", name: "Settings", img: "assets/settings.png" },
   { id: "explorer", name: "File Explorer", img: "assets/explorer.png" },
-  { id: "gallery", name: "Gallery", icon: "assets/gallery.png" },
+  { id: "gallery", name: "Gallery", img: "assets/gallery.png" },
 ];
